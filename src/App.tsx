@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { NavLink, Route, Routes } from 'react-router-dom';
 import { useSettings } from './hooks/useSettings';
 import { useApplyTheme } from './hooks/useTheme';
@@ -12,6 +13,11 @@ import { ReviewPage } from './features/review/ReviewPage';
 import { GeneratorsPage } from './features/generators/GeneratorsPage';
 import { ExercisePage } from './features/generators/ExercisePage';
 
+// Code practice pulls in sql.js and its WebAssembly file: load it only when needed.
+const CodePage = lazy(() => import('./features/code/CodePage'));
+const SqlExercisePage = lazy(() => import('./features/code/SqlExercisePage'));
+const PaperExercisePage = lazy(() => import('./features/code/PaperExercisePage'));
+
 const NAV = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/temario', label: 'Temario' },
@@ -20,6 +26,7 @@ const NAV = [
   { to: '/falladas', label: 'Falladas' },
   { to: '/repaso', label: 'Repaso' },
   { to: '/ejercicios', label: 'Ejercicios' },
+  { to: '/codigo', label: 'Código' },
   { to: '/ajustes', label: 'Ajustes' },
 ];
 
@@ -53,19 +60,24 @@ export function App() {
         </nav>
       </header>
       <main id="main" className="mx-auto max-w-4xl px-4 py-6">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/temario" element={<SyllabusPage />} />
-          <Route path="/practica" element={<PracticePage />} />
-          <Route path="/simulacro" element={<MockPage />} />
-          <Route path="/falladas" element={<FailedPage />} />
-          <Route path="/examen-errores" element={<ErrorsExamPage />} />
-          <Route path="/repaso" element={<ReviewPage />} />
-          <Route path="/ejercicios" element={<GeneratorsPage />} />
-          <Route path="/ejercicios/:id" element={<ExercisePage />} />
-          <Route path="/ajustes" element={<SettingsPage />} />
-          <Route path="*" element={<p>Página no encontrada.</p>} />
-        </Routes>
+        <Suspense fallback={<p className="muted">Cargando…</p>}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/temario" element={<SyllabusPage />} />
+            <Route path="/practica" element={<PracticePage />} />
+            <Route path="/simulacro" element={<MockPage />} />
+            <Route path="/falladas" element={<FailedPage />} />
+            <Route path="/examen-errores" element={<ErrorsExamPage />} />
+            <Route path="/repaso" element={<ReviewPage />} />
+            <Route path="/ejercicios" element={<GeneratorsPage />} />
+            <Route path="/ejercicios/:id" element={<ExercisePage />} />
+            <Route path="/codigo" element={<CodePage />} />
+            <Route path="/codigo/sql/:id" element={<SqlExercisePage />} />
+            <Route path="/codigo/papel/:id" element={<PaperExercisePage />} />
+            <Route path="/ajustes" element={<SettingsPage />} />
+            <Route path="*" element={<p>Página no encontrada.</p>} />
+          </Routes>
+        </Suspense>
       </main>
     </div>
   );

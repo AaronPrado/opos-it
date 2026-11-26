@@ -118,7 +118,7 @@ export async function recordExercise(
 }
 
 export async function resetProgress(db: OposDb): Promise<void> {
-  const tables = [db.answers, db.sessions, db.failed, db.leitner, db.exercises];
+  const tables = [db.answers, db.sessions, db.failed, db.leitner, db.exercises, db.paperAttempts];
   await db.transaction('rw', tables, async () => {
     await Promise.all(tables.map((t) => t.clear()));
   });

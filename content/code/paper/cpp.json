@@ -1,0 +1,55 @@
+{
+  "lang": "cpp",
+  "exercises": [
+    {
+      "id": "cpp-01",
+      "title": "Clase Punto con operadores",
+      "difficulty": 1,
+      "minutes": 20,
+      "topics": ["clases", "sobrecarga de operadores"],
+      "prompt": "Escribe en C++ una clase `Punto` con coordenadas `x` e `y` (double) que tenga:\n\n- Un constructor con valores por defecto (0, 0).\n- El operador `+` para sumar dos puntos.\n- El operador `==`.\n- El operador `<<` para imprimir el punto como `(x, y)` en un `std::ostream`.\n- Un método `distancia(const Punto&) const`.",
+      "modelSolution": "#include <cmath>\n#include <iostream>\n\nclass Punto {\npublic:\n    Punto(double x = 0, double y = 0) : x_(x), y_(y) {}\n\n    double x() const { return x_; }\n    double y() const { return y_; }\n\n    Punto operator+(const Punto& otro) const {\n        return Punto(x_ + otro.x_, y_ + otro.y_);\n    }\n\n    bool operator==(const Punto& otro) const {\n        return x_ == otro.x_ && y_ == otro.y_;\n    }\n\n    double distancia(const Punto& otro) const {\n        return std::hypot(x_ - otro.x_, y_ - otro.y_);\n    }\n\nprivate:\n    double x_;\n    double y_;\n};\n\nstd::ostream& operator<<(std::ostream& os, const Punto& p) {\n    return os << \"(\" << p.x() << \", \" << p.y() << \")\";\n}\n\nint main() {\n    Punto a(1, 2), b(3, 4);\n    std::cout << a + b << \" \" << a.distancia(b) << std::endl;\n}",
+      "notes": "Los parámetros se pasan por referencia constante y los métodos que no modifican el objeto se marcan como `const`. `operator<<` se define fuera de la clase porque su primer operando es el `ostream`, y devuelve la referencia para poder encadenar llamadas. Comparar `double` con `==` es exacto; en cálculos reales se suele usar una tolerancia."
+    },
+    {
+      "id": "cpp-02",
+      "title": "Invertir un array con punteros",
+      "difficulty": 1,
+      "minutes": 15,
+      "topics": ["punteros"],
+      "prompt": "Escribe una función `void invertir(int* inicio, int* fin)` que invierta **en el sitio** los elementos entre `inicio` (incluido) y `fin` (excluido) usando **solo aritmética de punteros**, sin índices ni `std::reverse`.\n\nMuestra cómo llamarla para un array `int v[] = {1, 2, 3, 4, 5};`.",
+      "modelSolution": "#include <iostream>\n\nvoid invertir(int* inicio, int* fin) {\n    if (inicio == fin) return;\n    --fin;  // fin apunta ahora al último elemento\n    while (inicio < fin) {\n        int tmp = *inicio;\n        *inicio = *fin;\n        *fin = tmp;\n        ++inicio;\n        --fin;\n    }\n}\n\nint main() {\n    int v[] = {1, 2, 3, 4, 5};\n    int n = sizeof(v) / sizeof(v[0]);\n    invertir(v, v + n);\n    for (int* p = v; p != v + n; ++p) {\n        std::cout << *p << ' ';\n    }\n    std::cout << '\\n';\n}",
+      "notes": "El rango semiabierto [inicio, fin) es la convención de la STL. Hay que retroceder `fin` antes de desreferenciarlo, porque apunta una posición más allá del último elemento. La condición `inicio < fin` sirve tanto para longitudes pares como impares, y el caso del rango vacío se trata al principio. Coste: O(n) y sin memoria adicional."
+    },
+    {
+      "id": "cpp-03",
+      "title": "Contar palabras con std::map",
+      "difficulty": 2,
+      "minutes": 20,
+      "topics": ["STL"],
+      "prompt": "Escribe un programa que lea palabras de la entrada estándar hasta el final del fichero (separadas por espacios), cuente cuántas veces aparece cada una y las muestre **ordenadas alfabéticamente** con su frecuencia, en el formato `palabra: n`.",
+      "modelSolution": "#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<std::string, int> cuentas;\n    std::string palabra;\n    while (std::cin >> palabra) {\n        ++cuentas[palabra];\n    }\n    for (const auto& [p, n] : cuentas) {  // C++17\n        std::cout << p << \": \" << n << '\\n';\n    }\n}",
+      "notes": "`std::map` mantiene las claves ordenadas, así que no hace falta ordenar después. `operator[]` crea la entrada con valor 0 si no existe. `std::cin >> palabra` devuelve un flujo que se evalúa a falso al llegar al final. Los enlaces estructurados (`auto& [p, n]`) son de C++17; antes se usaba `it->first` e `it->second`."
+    },
+    {
+      "id": "cpp-04",
+      "title": "Array dinámico y regla de tres",
+      "difficulty": 3,
+      "minutes": 30,
+      "topics": ["clases", "memoria dinámica"],
+      "prompt": "Escribe una clase `VectorEnteros` que gestione un array dinámico de `int` con `new[]` y `delete[]`:\n\n- Constructor que reciba el tamaño (elementos inicializados a 0).\n- Destructor.\n- Constructor de copia y operador de asignación que hagan **copia profunda** (regla de tres).\n- `int& operator[](std::size_t i)` y `std::size_t size() const`.",
+      "modelSolution": "#include <algorithm>\n#include <cstddef>\n\nclass VectorEnteros {\npublic:\n    explicit VectorEnteros(std::size_t n) : n_(n), datos_(new int[n]()) {}\n\n    ~VectorEnteros() { delete[] datos_; }\n\n    VectorEnteros(const VectorEnteros& otro) : n_(otro.n_), datos_(new int[otro.n_]) {\n        std::copy(otro.datos_, otro.datos_ + n_, datos_);\n    }\n\n    VectorEnteros& operator=(const VectorEnteros& otro) {\n        if (this != &otro) {\n            int* nuevo = new int[otro.n_];\n            std::copy(otro.datos_, otro.datos_ + otro.n_, nuevo);\n            delete[] datos_;\n            datos_ = nuevo;\n            n_ = otro.n_;\n        }\n        return *this;\n    }\n\n    int& operator[](std::size_t i) { return datos_[i]; }\n    const int& operator[](std::size_t i) const { return datos_[i]; }\n    std::size_t size() const { return n_; }\n\nprivate:\n    std::size_t n_;\n    int* datos_;\n};",
+      "notes": "Sin constructor de copia ni operador de asignación propios, la copia sería superficial: dos objetos compartirían el puntero y se haría un doble `delete[]`. En la asignación se reserva la memoria nueva antes de liberar la antigua (si `new` falla, el objeto queda intacto) y se comprueba la autoasignación. `new int[n]()` inicializa a 0. En C++ moderno se usaría `std::vector<int>` o `std::unique_ptr<int[]>`, o se añadirían también los movimientos (regla de cinco)."
+    },
+    {
+      "id": "cpp-05",
+      "title": "Ordenar y buscar con la STL",
+      "difficulty": 2,
+      "minutes": 20,
+      "topics": ["STL", "lambdas"],
+      "prompt": "Con `struct Empleado { std::string nombre; int edad; double salario; };` y un `std::vector<Empleado>`:\n\n1. Ordénalo por salario descendente y, a igual salario, por nombre ascendente, usando `std::sort` con una lambda.\n2. Busca con `std::find_if` el primer empleado menor de 25 años e imprime su nombre, o un mensaje si no hay ninguno.\n3. Calcula la suma de salarios con `std::accumulate`.",
+      "modelSolution": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <string>\n#include <vector>\n\nstruct Empleado {\n    std::string nombre;\n    int edad;\n    double salario;\n};\n\nint main() {\n    std::vector<Empleado> v = {\n        {\"Ana\", 31, 32000}, {\"Luis\", 24, 28000}, {\"Eva\", 40, 32000}, {\"Iago\", 22, 25000}};\n\n    std::sort(v.begin(), v.end(), [](const Empleado& a, const Empleado& b) {\n        if (a.salario != b.salario) return a.salario > b.salario;\n        return a.nombre < b.nombre;\n    });\n\n    auto it = std::find_if(v.begin(), v.end(), [](const Empleado& e) { return e.edad < 25; });\n    if (it != v.end()) {\n        std::cout << \"Primer menor de 25: \" << it->nombre << '\\n';\n    } else {\n        std::cout << \"No hay empleados menores de 25\\n\";\n    }\n\n    double total = std::accumulate(v.begin(), v.end(), 0.0,\n                                   [](double s, const Empleado& e) { return s + e.salario; });\n    std::cout << \"Total: \" << total << '\\n';\n}",
+      "notes": "El comparador de `std::sort` debe definir un orden estricto débil (usar `<` o `>`, nunca `<=`). `find_if` devuelve `end()` si no encuentra nada, y hay que comprobarlo antes de desreferenciar. El valor inicial de `accumulate` debe ser `0.0`: con `0` el acumulador sería `int` y se truncarían los decimales."
+    }
+  ]
+}

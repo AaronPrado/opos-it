@@ -1,0 +1,156 @@
+{
+  "schemas": [
+    {
+      "id": "empresa",
+      "name": "Empresa",
+      "description": "Departamentos, empleados (con su jefe), proyectos y horas asignadas."
+    },
+    {
+      "id": "tienda",
+      "name": "Tienda",
+      "description": "Clientes, productos, pedidos y líneas de pedido."
+    },
+    {
+      "id": "biblioteca",
+      "name": "Biblioteca",
+      "description": "Autores, libros, socios y préstamos (sin fecha de devolución si siguen prestados)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "empresa-01",
+      "schemaId": "empresa",
+      "difficulty": 1,
+      "title": "Salarios altos",
+      "prompt": "Muestra el nombre, el apellido y el salario de los empleados que cobran **más de 30 000**, ordenados de mayor a menor salario.",
+      "solution": "SELECT nombre, apellido, salario\nFROM empleados\nWHERE salario > 30000\nORDER BY salario DESC;",
+      "orderMatters": true
+    },
+    {
+      "id": "empresa-02",
+      "schemaId": "empresa",
+      "difficulty": 2,
+      "title": "Empleados por departamento",
+      "prompt": "Muestra el nombre de **cada departamento** y su número de empleados. Los departamentos sin empleados deben aparecer con 0.",
+      "solution": "SELECT d.nombre, COUNT(e.id) AS num_empleados\nFROM departamentos d\nLEFT JOIN empleados e ON e.dept_id = d.id\nGROUP BY d.id, d.nombre;",
+      "orderMatters": false
+    },
+    {
+      "id": "empresa-03",
+      "schemaId": "empresa",
+      "difficulty": 2,
+      "title": "Salario medio de los departamentos grandes",
+      "prompt": "Muestra el nombre del departamento y el salario medio, solo de los departamentos con **más de 2 empleados**. Redondea la media a 2 decimales.",
+      "solution": "SELECT d.nombre, ROUND(AVG(e.salario), 2) AS salario_medio\nFROM departamentos d\nJOIN empleados e ON e.dept_id = d.id\nGROUP BY d.id, d.nombre\nHAVING COUNT(*) > 2;",
+      "orderMatters": false
+    },
+    {
+      "id": "empresa-04",
+      "schemaId": "empresa",
+      "difficulty": 2,
+      "title": "Por encima de la media",
+      "prompt": "Muestra el nombre y el apellido de los empleados cuyo salario es **mayor que la media de toda la empresa**.",
+      "solution": "SELECT nombre, apellido\nFROM empleados\nWHERE salario > (SELECT AVG(salario) FROM empleados);",
+      "orderMatters": false
+    },
+    {
+      "id": "empresa-05",
+      "schemaId": "empresa",
+      "difficulty": 2,
+      "title": "Empleado y jefe",
+      "prompt": "Muestra el nombre de cada empleado y el nombre de su jefe. Los empleados **sin jefe** deben aparecer con el jefe a NULL.",
+      "solution": "SELECT e.nombre AS empleado, j.nombre AS jefe\nFROM empleados e\nLEFT JOIN empleados j ON e.jefe_id = j.id;",
+      "orderMatters": false
+    },
+    {
+      "id": "empresa-06",
+      "schemaId": "empresa",
+      "difficulty": 2,
+      "title": "Horas por proyecto",
+      "prompt": "Para cada proyecto, muestra su nombre y el **total de horas asignadas**, ordenado de más a menos horas. Incluye los proyectos sin asignaciones con 0 horas.",
+      "solution": "SELECT p.nombre, COALESCE(SUM(a.horas), 0) AS horas\nFROM proyectos p\nLEFT JOIN asignaciones a ON a.proyecto_id = p.id\nGROUP BY p.id, p.nombre\nORDER BY horas DESC;",
+      "orderMatters": true
+    },
+    {
+      "id": "tienda-01",
+      "schemaId": "tienda",
+      "difficulty": 1,
+      "title": "Importe de cada pedido",
+      "prompt": "Muestra el id de cada pedido y su importe total (suma de `cantidad * precio_unitario` de sus líneas), redondeado a 2 decimales.",
+      "solution": "SELECT pedido_id, ROUND(SUM(cantidad * precio_unitario), 2) AS total\nFROM lineas_pedido\nGROUP BY pedido_id;",
+      "orderMatters": false
+    },
+    {
+      "id": "tienda-02",
+      "schemaId": "tienda",
+      "difficulty": 2,
+      "title": "Clientes sin pedidos",
+      "prompt": "Muestra el nombre de los clientes que **no han hecho ningún pedido**.",
+      "solution": "SELECT c.nombre\nFROM clientes c\nWHERE NOT EXISTS (SELECT 1 FROM pedidos p WHERE p.cliente_id = c.id);",
+      "orderMatters": false
+    },
+    {
+      "id": "tienda-03",
+      "schemaId": "tienda",
+      "difficulty": 2,
+      "title": "Producto más vendido",
+      "prompt": "Muestra el nombre del producto del que se han vendido **más unidades** (en todos los pedidos no cancelados) y el número de unidades.",
+      "solution": "SELECT pr.nombre, SUM(l.cantidad) AS unidades\nFROM lineas_pedido l\nJOIN productos pr ON pr.id = l.producto_id\nJOIN pedidos p ON p.id = l.pedido_id\nWHERE p.estado <> 'cancelado'\nGROUP BY pr.id, pr.nombre\nORDER BY unidades DESC\nLIMIT 1;",
+      "orderMatters": false
+    },
+    {
+      "id": "tienda-04",
+      "schemaId": "tienda",
+      "difficulty": 3,
+      "title": "Facturación por categoría",
+      "prompt": "Muestra cada categoría de producto y su facturación (suma de `cantidad * precio_unitario`) en pedidos **no cancelados**, redondeada a 2 decimales y ordenada de mayor a menor.",
+      "solution": "SELECT pr.categoria, ROUND(SUM(l.cantidad * l.precio_unitario), 2) AS facturacion\nFROM lineas_pedido l\nJOIN productos pr ON pr.id = l.producto_id\nJOIN pedidos p ON p.id = l.pedido_id\nWHERE p.estado <> 'cancelado'\nGROUP BY pr.categoria\nORDER BY facturacion DESC;",
+      "orderMatters": true
+    },
+    {
+      "id": "tienda-05",
+      "schemaId": "tienda",
+      "difficulty": 2,
+      "title": "Clientes frecuentes",
+      "prompt": "Muestra el nombre de los clientes con **2 o más pedidos** y cuántos pedidos tienen.",
+      "solution": "SELECT c.nombre, COUNT(*) AS pedidos\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id\nGROUP BY c.id, c.nombre\nHAVING COUNT(*) >= 2;",
+      "orderMatters": false
+    },
+    {
+      "id": "tienda-06",
+      "schemaId": "tienda",
+      "difficulty": 1,
+      "title": "Productos agotados o caros",
+      "prompt": "Muestra el nombre y el precio de los productos **sin stock** o con un precio **superior a 250**.",
+      "solution": "SELECT nombre, precio\nFROM productos\nWHERE stock = 0 OR precio > 250;",
+      "orderMatters": false
+    },
+    {
+      "id": "biblioteca-01",
+      "schemaId": "biblioteca",
+      "difficulty": 1,
+      "title": "Libros prestados ahora",
+      "prompt": "Muestra el título de los libros que están **prestados ahora mismo** (préstamo sin fecha de devolución) y el nombre del socio que los tiene.",
+      "solution": "SELECT l.titulo, s.nombre\nFROM prestamos p\nJOIN libros l ON l.id = p.libro_id\nJOIN socios s ON s.id = p.socio_id\nWHERE p.fecha_devolucion IS NULL;",
+      "orderMatters": false
+    },
+    {
+      "id": "biblioteca-02",
+      "schemaId": "biblioteca",
+      "difficulty": 2,
+      "title": "Autores prolíficos",
+      "prompt": "Muestra el nombre de los autores con **al menos 2 libros** en el catálogo y su número de libros.",
+      "solution": "SELECT a.nombre, COUNT(*) AS libros\nFROM autores a\nJOIN libros l ON l.autor_id = a.id\nGROUP BY a.id, a.nombre\nHAVING COUNT(*) >= 2;",
+      "orderMatters": false
+    },
+    {
+      "id": "biblioteca-03",
+      "schemaId": "biblioteca",
+      "difficulty": 2,
+      "title": "Libros nunca prestados",
+      "prompt": "Muestra el título de los libros que **no se han prestado nunca**.",
+      "solution": "SELECT l.titulo\nFROM libros l\nLEFT JOIN prestamos p ON p.libro_id = l.id\nWHERE p.id IS NULL;",
+      "orderMatters": false
+    }
+  ]
+}

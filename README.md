@@ -78,6 +78,22 @@ ejercicio muestra su semilla, y la misma semilla genera exactamente el mismo enu
 Las respuestas libres aceptan formas equivalentes: ceros a la izquierda en IP, prefijos `0x`,
 permisos con el carácter de tipo de fichero, etc.
 
+## Práctica de código
+
+Pensada para la prueba práctica de la fase 2.
+
+- **SQL ejecutable en el navegador** con SQLite (sql.js), sobre tres esquemas con datos
+  (`empresa`, `tienda` y `biblioteca`) y 15 ejercicios. Cada ejecución parte de una copia limpia
+  del esquema. La corrección compara el resultado de tu consulta con el de la solución: no importan
+  los nombres de las columnas ni, salvo que el enunciado lo pida, el orden de las filas.
+- **Java y C++ en modo papel**: 10 ejercicios de Java (POO, colecciones, ficheros, excepciones,
+  JDBC, streams) y 5 de C++ (clases, punteros, STL). Editor sin autocompletado ni ejecución y con
+  temporizador. Al terminar se muestran la solución modelo, las claves de la corrección y una
+  rúbrica de autoevaluación (de 0 a 10) que puntúas tú.
+
+El contenido está en `content/code/`: `sql/schemas/*.sql`, `sql/exercises.json` y
+`paper/{java,cpp}.json`. `npm run validate:content` ejecuta todas las soluciones SQL.
+
 ## Contenido
 
 - `content/modules.json`: módulos y temas. Los ids de los módulos coinciden con los de los ciclos

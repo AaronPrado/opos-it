@@ -52,6 +52,21 @@ export interface ExerciseAttempt {
   at: string;
 }
 
+export interface PaperAttempt {
+  id?: number;
+  exerciseId: string;
+  lang: 'java' | 'cpp';
+  code: string;
+  /** Rubric criterion id -> score (0..2). */
+  scores: Record<string, number>;
+  total: number;
+  max: number;
+  /** Time spent writing, in ms. */
+  ms: number;
+  /** ISO timestamp. */
+  at: string;
+}
+
 export interface SettingRecord {
   key: string;
   value: unknown;
@@ -64,6 +79,7 @@ export class OposDb extends Dexie {
   failed!: Table<FailedEntry, string>;
   leitner!: Table<LeitnerCard, string>;
   exercises!: Table<ExerciseAttempt, number>;
+  paperAttempts!: Table<PaperAttempt, number>;
 
   constructor(name = 'opos-it') {
     super(name);
@@ -78,6 +94,9 @@ export class OposDb extends Dexie {
     });
     this.version(3).stores({
       exercises: '++id, kind, at',
+    });
+    this.version(4).stores({
+      paperAttempts: '++id, exerciseId, at',
     });
   }
 }

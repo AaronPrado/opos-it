@@ -1,0 +1,105 @@
+{
+  "lang": "java",
+  "exercises": [
+    {
+      "id": "java-01",
+      "title": "Cuenta bancaria con excepción propia",
+      "difficulty": 1,
+      "minutes": 20,
+      "topics": ["POO", "excepciones"],
+      "prompt": "Escribe una clase `CuentaBancaria` con:\n\n- Atributos privados `titular` (String) y `saldo` (double).\n- Un constructor que reciba el titular y el saldo inicial; si el saldo inicial es negativo, lanza `IllegalArgumentException`.\n- `ingresar(double cantidad)`: la cantidad debe ser positiva.\n- `retirar(double cantidad)`: si no hay saldo suficiente, lanza una excepción **comprobada** propia, `SaldoInsuficienteException`, con un mensaje que indique el saldo disponible.\n- `getSaldo()`.\n\nEscribe también la clase de la excepción.",
+      "modelSolution": "public class SaldoInsuficienteException extends Exception {\n    public SaldoInsuficienteException(String mensaje) {\n        super(mensaje);\n    }\n}\n\npublic class CuentaBancaria {\n    private final String titular;\n    private double saldo;\n\n    public CuentaBancaria(String titular, double saldoInicial) {\n        if (saldoInicial < 0) {\n            throw new IllegalArgumentException(\"El saldo inicial no puede ser negativo\");\n        }\n        this.titular = titular;\n        this.saldo = saldoInicial;\n    }\n\n    public void ingresar(double cantidad) {\n        if (cantidad <= 0) {\n            throw new IllegalArgumentException(\"La cantidad debe ser positiva\");\n        }\n        saldo += cantidad;\n    }\n\n    public void retirar(double cantidad) throws SaldoInsuficienteException {\n        if (cantidad <= 0) {\n            throw new IllegalArgumentException(\"La cantidad debe ser positiva\");\n        }\n        if (cantidad > saldo) {\n            throw new SaldoInsuficienteException(\"Saldo insuficiente. Disponible: \" + saldo);\n        }\n        saldo -= cantidad;\n    }\n\n    public double getSaldo() {\n        return saldo;\n    }\n\n    public String getTitular() {\n        return titular;\n    }\n}",
+      "notes": "Una excepción comprobada hereda de `Exception` (no de `RuntimeException`) y obliga a declarar `throws`. En un sistema real el dinero se representa con `BigDecimal` en lugar de `double` para evitar errores de redondeo; menciónalo si el enunciado no lo prohíbe."
+    },
+    {
+      "id": "java-02",
+      "title": "Figuras ordenadas por área",
+      "difficulty": 2,
+      "minutes": 25,
+      "topics": ["POO", "herencia", "colecciones"],
+      "prompt": "Crea una clase abstracta `Figura` con un método abstracto `double area()` y un método `toString()` que muestre el nombre de la clase y el área con 2 decimales.\n\nCrea `Circulo` (radio) y `Rectangulo` (base y altura).\n\nEn un `main`, crea una lista con al menos tres figuras, ordénala de **menor a mayor área** y muéstrala.",
+      "modelSolution": "import java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic abstract class Figura {\n    public abstract double area();\n\n    @Override\n    public String toString() {\n        return String.format(\"%s (%.2f)\", getClass().getSimpleName(), area());\n    }\n}\n\npublic class Circulo extends Figura {\n    private final double radio;\n\n    public Circulo(double radio) {\n        this.radio = radio;\n    }\n\n    @Override\n    public double area() {\n        return Math.PI * radio * radio;\n    }\n}\n\npublic class Rectangulo extends Figura {\n    private final double base;\n    private final double altura;\n\n    public Rectangulo(double base, double altura) {\n        this.base = base;\n        this.altura = altura;\n    }\n\n    @Override\n    public double area() {\n        return base * altura;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Figura> figuras = new ArrayList<>();\n        figuras.add(new Circulo(1.5));\n        figuras.add(new Rectangulo(2, 3));\n        figuras.add(new Circulo(0.5));\n        figuras.sort(Comparator.comparingDouble(Figura::area));\n        for (Figura f : figuras) {\n            System.out.println(f);\n        }\n    }\n}",
+      "notes": "Puntos clave: la clase abstracta no se instancia, las subclases sobrescriben `area()` y `toString()` aprovecha el polimorfismo. Ordenar con `Comparator.comparingDouble` evita escribir un `compareTo` a mano; también sería válido que `Figura` implementase `Comparable<Figura>`."
+    },
+    {
+      "id": "java-03",
+      "title": "Palabras más frecuentes",
+      "difficulty": 2,
+      "minutes": 25,
+      "topics": ["colecciones", "cadenas"],
+      "prompt": "Escribe un método `static List<String> masFrecuentes(String texto, int n)` que devuelva las `n` palabras más frecuentes de un texto, de más a menos frecuente. En caso de empate, en orden alfabético.\n\n- No distingas mayúsculas de minúsculas.\n- Considera palabra cualquier secuencia de letras (incluidas las acentuadas y la ñ).",
+      "modelSolution": "import java.util.*;\n\npublic static List<String> masFrecuentes(String texto, int n) {\n    Map<String, Integer> cuentas = new HashMap<>();\n    for (String palabra : texto.toLowerCase().split(\"[^\\\\p{L}]+\")) {\n        if (!palabra.isEmpty()) {\n            cuentas.merge(palabra, 1, Integer::sum);\n        }\n    }\n    List<Map.Entry<String, Integer>> entradas = new ArrayList<>(cuentas.entrySet());\n    entradas.sort((a, b) -> {\n        int porCuenta = Integer.compare(b.getValue(), a.getValue());\n        return porCuenta != 0 ? porCuenta : a.getKey().compareTo(b.getKey());\n    });\n    List<String> resultado = new ArrayList<>();\n    for (int i = 0; i < Math.min(n, entradas.size()); i++) {\n        resultado.add(entradas.get(i).getKey());\n    }\n    return resultado;\n}",
+      "notes": "`\\p{L}` es la clase Unicode de las letras, así que incluye vocales acentuadas y la ñ (con `[a-z]` se perderían). `Map.merge` simplifica el conteo. El orden combinado (frecuencia descendente y alfabético ascendente) es lo que más se suele olvidar. Complejidad: O(m log m), con m palabras distintas."
+    },
+    {
+      "id": "java-04",
+      "title": "Salario medio desde un CSV",
+      "difficulty": 2,
+      "minutes": 25,
+      "topics": ["ficheros", "excepciones"],
+      "prompt": "El fichero `empleados.csv` tiene una línea por empleado con el formato `nombre;salario` (por ejemplo, `Ana;31500.50`). La primera línea es una cabecera.\n\nEscribe un método `static double salarioMedio(Path fichero) throws IOException` que:\n\n- Lea el fichero con `try`-con-recursos.\n- Ignore las líneas vacías y las mal formadas (sin `;` o con un salario que no sea un número), mostrando un aviso por la salida de error con el número de línea.\n- Devuelva la media de los salarios válidos, o 0 si no hay ninguno.",
+      "modelSolution": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\n\npublic static double salarioMedio(Path fichero) throws IOException {\n    double suma = 0;\n    int validos = 0;\n    try (BufferedReader br = Files.newBufferedReader(fichero, StandardCharsets.UTF_8)) {\n        String linea = br.readLine(); // cabecera\n        int numLinea = 1;\n        while ((linea = br.readLine()) != null) {\n            numLinea++;\n            if (linea.isBlank()) {\n                continue;\n            }\n            String[] partes = linea.split(\";\");\n            if (partes.length != 2) {\n                System.err.println(\"Línea \" + numLinea + \" mal formada: \" + linea);\n                continue;\n            }\n            try {\n                suma += Double.parseDouble(partes[1].trim());\n                validos++;\n            } catch (NumberFormatException e) {\n                System.err.println(\"Línea \" + numLinea + \": salario no válido\");\n            }\n        }\n    }\n    return validos == 0 ? 0 : suma / validos;\n}",
+      "notes": "El `try`-con-recursos cierra el lector aunque haya excepciones. La `IOException` se propaga (lo pide la firma) y la `NumberFormatException` se trata por línea, para que un dato erróneo no aborte el proceso. Hay que evitar la división entre cero cuando no hay líneas válidas. `isBlank()` está disponible desde Java 11; antes se usaba `trim().isEmpty()`."
+    },
+    {
+      "id": "java-05",
+      "title": "Quitar duplicados de forma genérica",
+      "difficulty": 1,
+      "minutes": 15,
+      "topics": ["colecciones", "genéricos"],
+      "prompt": "Escribe un método **genérico** que reciba una `List` de cualquier tipo y devuelva una lista nueva **sin elementos duplicados**, conservando el orden de la primera aparición. La lista original no debe modificarse.\n\nIndica la complejidad de tu solución.",
+      "modelSolution": "import java.util.ArrayList;\nimport java.util.LinkedHashSet;\nimport java.util.List;\n\npublic static <T> List<T> sinDuplicados(List<T> lista) {\n    return new ArrayList<>(new LinkedHashSet<>(lista));\n}\n\n// Complejidad: O(n) de media, porque cada inserción en el LinkedHashSet es O(1)\n// de media. Requiere que T implemente correctamente equals y hashCode.",
+      "notes": "`LinkedHashSet` elimina duplicados y mantiene el orden de inserción. Con un `HashSet` se perdería el orden, y con un `TreeSet` se ordenaría (y haría falta `Comparable`). Una solución con dos bucles anidados y `contains` sobre una lista sería O(n²)."
+    },
+    {
+      "id": "java-06",
+      "title": "Inventario",
+      "difficulty": 2,
+      "minutes": 25,
+      "topics": ["POO", "colecciones", "excepciones"],
+      "prompt": "Escribe una clase `Inventario` que guarde el stock de productos por código (String) y tenga:\n\n- `void anadir(String codigo, int unidades)`: suma unidades; si el producto no existe, lo crea.\n- `void retirar(String codigo, int unidades)`: lanza `NoSuchElementException` si el producto no existe e `IllegalStateException` si no hay unidades suficientes.\n- `int stock(String codigo)`: devuelve 0 si no existe.\n- `List<String> agotados()`: códigos con stock 0, ordenados alfabéticamente.\n\nLas unidades negativas o cero deben rechazarse.",
+      "modelSolution": "import java.util.*;\n\npublic class Inventario {\n    private final Map<String, Integer> stock = new HashMap<>();\n\n    public void anadir(String codigo, int unidades) {\n        validar(unidades);\n        stock.merge(codigo, unidades, Integer::sum);\n    }\n\n    public void retirar(String codigo, int unidades) {\n        validar(unidades);\n        Integer actual = stock.get(codigo);\n        if (actual == null) {\n            throw new NoSuchElementException(\"No existe el producto \" + codigo);\n        }\n        if (actual < unidades) {\n            throw new IllegalStateException(\"Stock insuficiente de \" + codigo + \": \" + actual);\n        }\n        stock.put(codigo, actual - unidades);\n    }\n\n    public int stock(String codigo) {\n        return stock.getOrDefault(codigo, 0);\n    }\n\n    public List<String> agotados() {\n        List<String> resultado = new ArrayList<>();\n        for (Map.Entry<String, Integer> e : stock.entrySet()) {\n            if (e.getValue() == 0) {\n                resultado.add(e.getKey());\n            }\n        }\n        Collections.sort(resultado);\n        return resultado;\n    }\n\n    private static void validar(int unidades) {\n        if (unidades <= 0) {\n            throw new IllegalArgumentException(\"Las unidades deben ser positivas\");\n        }\n    }\n}",
+      "notes": "Se valida la entrada al principio de cada método. `getOrDefault` y `merge` evitan comprobar `null` a mano. Otra opción para `agotados()` es un stream: `stock.entrySet().stream().filter(e -> e.getValue() == 0).map(Map.Entry::getKey).sorted().toList()` (`toList()` existe desde Java 16)."
+    },
+    {
+      "id": "java-07",
+      "title": "Consulta con JDBC",
+      "difficulty": 2,
+      "minutes": 20,
+      "topics": ["JDBC"],
+      "prompt": "Dada la tabla `empleados(id, nombre, salario, dept_id)`, escribe un método:\n\n```java\nstatic List<String> empleadosDeDepartamento(Connection con, int deptId, double salarioMinimo) throws SQLException\n```\n\nque devuelva los nombres de los empleados de ese departamento con salario mayor o igual al mínimo, ordenados por nombre. Usa `PreparedStatement` y cierra correctamente los recursos.",
+      "modelSolution": "import java.sql.*;\nimport java.util.ArrayList;\nimport java.util.List;\n\nstatic List<String> empleadosDeDepartamento(Connection con, int deptId, double salarioMinimo)\n        throws SQLException {\n    String sql = \"SELECT nombre FROM empleados WHERE dept_id = ? AND salario >= ? ORDER BY nombre\";\n    List<String> nombres = new ArrayList<>();\n    try (PreparedStatement ps = con.prepareStatement(sql)) {\n        ps.setInt(1, deptId);\n        ps.setDouble(2, salarioMinimo);\n        try (ResultSet rs = ps.executeQuery()) {\n            while (rs.next()) {\n                nombres.add(rs.getString(\"nombre\"));\n            }\n        }\n    }\n    return nombres;\n}",
+      "notes": "Los parámetros se numeran desde 1 y nunca se concatenan valores en el SQL, para evitar la inyección. El `PreparedStatement` y el `ResultSet` se cierran con `try`-con-recursos. La conexión no se cierra aquí, porque la gestiona quien llama al método."
+    },
+    {
+      "id": "java-08",
+      "title": "Transferencia con transacción JDBC",
+      "difficulty": 3,
+      "minutes": 25,
+      "topics": ["JDBC", "transacciones"],
+      "prompt": "Con la tabla `cuentas(id, saldo)`, escribe un método `static void transferir(Connection con, int origen, int destino, double importe) throws SQLException` que:\n\n- Haga las dos actualizaciones en **una sola transacción**.\n- Compruebe que la cuenta de origen tiene saldo suficiente; si no, deshaga y lance una excepción.\n- Restaure el modo *autocommit* original al terminar, tanto si va bien como si falla.",
+      "modelSolution": "import java.sql.*;\n\nstatic void transferir(Connection con, int origen, int destino, double importe)\n        throws SQLException {\n    boolean autoCommit = con.getAutoCommit();\n    con.setAutoCommit(false);\n    try (PreparedStatement retirar = con.prepareStatement(\n                 \"UPDATE cuentas SET saldo = saldo - ? WHERE id = ? AND saldo >= ?\");\n         PreparedStatement ingresar = con.prepareStatement(\n                 \"UPDATE cuentas SET saldo = saldo + ? WHERE id = ?\")) {\n        retirar.setDouble(1, importe);\n        retirar.setInt(2, origen);\n        retirar.setDouble(3, importe);\n        if (retirar.executeUpdate() != 1) {\n            throw new SQLException(\"Saldo insuficiente o cuenta de origen inexistente\");\n        }\n        ingresar.setDouble(1, importe);\n        ingresar.setInt(2, destino);\n        if (ingresar.executeUpdate() != 1) {\n            throw new SQLException(\"La cuenta de destino no existe\");\n        }\n        con.commit();\n    } catch (SQLException e) {\n        con.rollback();\n        throw e;\n    } finally {\n        con.setAutoCommit(autoCommit);\n    }\n}",
+      "notes": "La condición `saldo >= ?` dentro del propio UPDATE evita una condición de carrera entre comprobar y actualizar. `executeUpdate` devuelve las filas afectadas, lo que permite detectar cuentas inexistentes. Ante cualquier error se hace `rollback()` y se relanza la excepción, y el `finally` restaura el modo original."
+    },
+    {
+      "id": "java-09",
+      "title": "Streams: salario medio por departamento",
+      "difficulty": 2,
+      "minutes": 20,
+      "topics": ["streams", "lambdas"],
+      "prompt": "Dado un `record Empleado(String nombre, String departamento, double salario)` (Java 16 o posterior), escribe con **streams**:\n\n1. Un método que devuelva un `Map<String, Double>` con el salario medio por departamento.\n2. Un método que devuelva los nombres de los 3 empleados mejor pagados, de mayor a menor salario.",
+      "modelSolution": "import java.util.*;\nimport java.util.stream.Collectors;\n\nrecord Empleado(String nombre, String departamento, double salario) {}\n\nstatic Map<String, Double> mediaPorDepartamento(List<Empleado> empleados) {\n    return empleados.stream()\n            .collect(Collectors.groupingBy(\n                    Empleado::departamento,\n                    Collectors.averagingDouble(Empleado::salario)));\n}\n\nstatic List<String> top3(List<Empleado> empleados) {\n    return empleados.stream()\n            .sorted(Comparator.comparingDouble(Empleado::salario).reversed())\n            .limit(3)\n            .map(Empleado::nombre)\n            .collect(Collectors.toList());\n}",
+      "notes": "`groupingBy` con un colector secundario (`averagingDouble`) resuelve la agrupación en una sola expresión. Para el top 3: ordenar de forma descendente con `reversed()`, `limit(3)` y `map` a los nombres. Los accesores de un `record` se llaman igual que sus componentes, sin `get`."
+    },
+    {
+      "id": "java-10",
+      "title": "Paréntesis balanceados",
+      "difficulty": 2,
+      "minutes": 15,
+      "topics": ["colecciones", "algoritmos"],
+      "prompt": "Escribe un método `static boolean balanceado(String s)` que indique si los paréntesis `()`, corchetes `[]` y llaves `{}` de la cadena están correctamente balanceados y anidados. Los demás caracteres se ignoran.\n\nEjemplos: `\"{[a](b)}\"` es `true`; `\"([)]\"` es `false`; `\"((\"` es `false`.",
+      "modelSolution": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\nstatic boolean balanceado(String s) {\n    Deque<Character> pila = new ArrayDeque<>();\n    for (char c : s.toCharArray()) {\n        switch (c) {\n            case '(', '[', '{' -> pila.push(c);\n            case ')', ']', '}' -> {\n                if (pila.isEmpty()) {\n                    return false;\n                }\n                char abierto = pila.pop();\n                if ((c == ')' && abierto != '(')\n                        || (c == ']' && abierto != '[')\n                        || (c == '}' && abierto != '{')) {\n                    return false;\n                }\n            }\n            default -> { }\n        }\n    }\n    return pila.isEmpty();\n}",
+      "notes": "Es el uso clásico de una pila. `ArrayDeque` es preferible a la clase `Stack`, que es antigua y está sincronizada. Hay que comprobar la pila vacía al cerrar y que quede vacía al final. El `switch` con flechas requiere Java 14 o posterior; con un `switch` clásico o con `if` también es válido. Complejidad: O(n) en tiempo y en espacio."
+    }
+  ]
+}

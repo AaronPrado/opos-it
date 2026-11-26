@@ -40,6 +40,7 @@ npm run build             # tsc -b && vite build
 content/modules.json               módulos y temas (reutilizables entre perfiles)
 content/questions/<moduleId>.json  banco de preguntas por módulo
 content/exams/<examId>/exam.json   perfil: prioridades, pesos, fecha, escala, valores del simulacro
+content/code/                      práctica de código: esquemas y ejercicios SQL, ejercicios en papel (Java, C++)
 scripts/                           validación de contenido (tsx)
 src/schemas/                       esquemas Zod (compartidos por la app y los scripts)
 src/content/                       validación y carga del catálogo
@@ -61,4 +62,6 @@ src/features/                      pantallas
 - Evita opciones del tipo «todas las anteriores»: dependen del orden y las opciones se barajan.
 - Un tema nuevo: añádelo en `content/modules.json`. Un perfil nuevo: crea
   `content/exams/<examId>/exam.json`.
+- Un ejercicio SQL nuevo va en `content/code/sql/exercises.json`; su solución debe ejecutarse en
+  SQLite y devolver filas. Si pide «el máximo» con `LIMIT 1`, asegúrate de que no hay empates.
 - Ejecuta `npm run validate:content` antes de hacer commit.
