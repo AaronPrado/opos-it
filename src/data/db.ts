@@ -41,6 +41,17 @@ export interface SessionRecord {
   };
 }
 
+export interface ExerciseAttempt {
+  id?: number;
+  /** Generator id, or "sql" / "paper" for code practice. */
+  kind: string;
+  variant: string;
+  seed: number;
+  correct: boolean;
+  /** ISO timestamp. */
+  at: string;
+}
+
 export interface SettingRecord {
   key: string;
   value: unknown;
@@ -52,6 +63,7 @@ export class OposDb extends Dexie {
   settings!: Table<SettingRecord, string>;
   failed!: Table<FailedEntry, string>;
   leitner!: Table<LeitnerCard, string>;
+  exercises!: Table<ExerciseAttempt, number>;
 
   constructor(name = 'opos-it') {
     super(name);
@@ -63,6 +75,9 @@ export class OposDb extends Dexie {
     this.version(2).stores({
       failed: 'questionId, moduleId, lastFailedAt, failCount',
       leitner: 'questionId, moduleId, dueAt, box',
+    });
+    this.version(3).stores({
+      exercises: '++id, kind, at',
     });
   }
 }

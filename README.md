@@ -61,6 +61,23 @@ Las letras A–D no eligen opción porque B, C y D ya se usan para «en blanco»
   seguro sube una caja y un fallo o una duda devuelve a la caja 1; al acertar en la caja 5, la
   pregunta sale del sistema.
 
+## Ejercicios generados
+
+Ejercicios infinitos y deterministas (sin IA), cada uno con su solución paso a paso. Cada
+ejercicio muestra su semilla, y la misma semilla genera exactamente el mismo enunciado.
+
+| Generador            | Tipos                                                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Subnetting IPv4      | Datos de una subred (máscara, red, broadcast, primer y último host, nº de hosts), prefijo según número de hosts, VLSM básico |
+| Conversión de bases  | Entre binario, octal, decimal y hexadecimal                                                                                  |
+| Complemento a dos    | Decimal a complemento a dos con N bits, al revés y rango                                                                     |
+| Permisos Unix        | Simbólico a octal, octal a simbólico, efecto de `umask`                                                                      |
+| Normalización        | Forma normal más alta (1FN, 2FN, 3FN, FNBC) dadas las dependencias funcionales                                               |
+| ¿Qué imprime? (Java) | Bucles, división entera, incrementos, concatenación, `switch`, polimorfismo, paso por valor, excepciones, `static`           |
+
+Las respuestas libres aceptan formas equivalentes: ceros a la izquierda en IP, prefijos `0x`,
+permisos con el carácter de tipo de fichero, etc.
+
 ## Contenido
 
 - `content/modules.json`: módulos y temas. Los ids de los módulos coinciden con los de los ciclos

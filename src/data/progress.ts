@@ -109,13 +109,17 @@ export async function removeFailed(db: OposDb, questionId: string): Promise<void
   await db.failed.delete(questionId);
 }
 
+export async function recordExercise(
+  db: OposDb,
+  attempt: { kind: string; variant: string; seed: number; correct: boolean },
+  now = new Date(),
+): Promise<void> {
+  await db.exercises.add({ ...attempt, at: now.toISOString() });
+}
+
 export async function resetProgress(db: OposDb): Promise<void> {
-  await db.transaction('rw', [db.answers, db.sessions, db.failed, db.leitner], async () => {
-    await Promise.all([
-      db.answers.clear(),
-      db.sessions.clear(),
-      db.failed.clear(),
-      db.leitner.clear(),
-    ]);
+  const tables = [db.answers, db.sessions, db.failed, db.leitner, db.exercises];
+  await db.transaction('rw', tables, async () => {
+    await Promise.all(tables.map((t) => t.clear()));
   });
 }

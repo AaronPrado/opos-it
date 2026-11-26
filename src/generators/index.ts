@@ -1,0 +1,18 @@
+import { basesGenerator } from './bases';
+import { chmodGenerator } from './chmod';
+import { javaOutputGenerator } from './javaOutput';
+import { normalizationGenerator } from './normalization';
+import { subnettingGenerator } from './subnetting';
+import { twosComplementGenerator } from './twosComplement';
+import type { Generator } from './types';
+
+export const GENERATORS: Generator[] = [
+  subnettingGenerator,
+  basesGenerator,
+  twosComplementGenerator,
+  chmodGenerator,
+  normalizationGenerator,
+  javaOutputGenerator,
+];
+
+export const generatorsById = new Map(GENERATORS.map((g) => [g.id, g]));

@@ -17,6 +17,11 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
 - En los manejadores de eventos, lee `e.target.value` antes de cualquier llamada asíncrona
   (los `select` controlados se reinician antes de que se ejecute el callback).
 - Cada dependencia nueva se justifica en una línea en el commit o en el README.
+- Un generador nuevo implementa `Generator` (`src/generators/types.ts`), se registra en
+  `src/generators/index.ts` y lleva tests que comprueben la respuesta con un cálculo
+  independiente. Debe ser determinista: misma semilla, mismo ejercicio.
+- Las tablas de Dexie se añaden con una nueva `version()` en `src/data/db.ts`; nunca se
+  modifica una versión ya publicada.
 
 ## Comandos
 
@@ -38,7 +43,8 @@ content/exams/<examId>/exam.json   perfil: prioridades, pesos, fecha, escala, va
 scripts/                           validación de contenido (tsx)
 src/schemas/                       esquemas Zod (compartidos por la app y los scripts)
 src/content/                       validación y carga del catálogo
-src/domain/                        lógica pura: azar, selección, presentación, sesión de test, estadísticas
+src/domain/                        lógica pura: azar, selección, sesión de test, nota, falladas, Leitner, simulacro
+src/generators/                    generadores deterministas de ejercicios (semilla -> enunciado, respuesta y solución)
 src/data/                          Dexie (IndexedDB), ajustes y progreso
 src/components/                    QuizRunner, QuizReview, Markdown con resaltado (Prism)
 src/features/                      pantallas

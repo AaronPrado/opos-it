@@ -9,6 +9,8 @@ import { MockPage } from './features/mock/MockPage';
 import { FailedPage } from './features/failed/FailedPage';
 import { ErrorsExamPage } from './features/failed/ErrorsExamPage';
 import { ReviewPage } from './features/review/ReviewPage';
+import { GeneratorsPage } from './features/generators/GeneratorsPage';
+import { ExercisePage } from './features/generators/ExercisePage';
 
 const NAV = [
   { to: '/', label: 'Inicio', end: true },
@@ -17,6 +19,7 @@ const NAV = [
   { to: '/simulacro', label: 'Simulacro' },
   { to: '/falladas', label: 'Falladas' },
   { to: '/repaso', label: 'Repaso' },
+  { to: '/ejercicios', label: 'Ejercicios' },
   { to: '/ajustes', label: 'Ajustes' },
 ];
 
@@ -58,6 +61,8 @@ export function App() {
           <Route path="/falladas" element={<FailedPage />} />
           <Route path="/examen-errores" element={<ErrorsExamPage />} />
           <Route path="/repaso" element={<ReviewPage />} />
+          <Route path="/ejercicios" element={<GeneratorsPage />} />
+          <Route path="/ejercicios/:id" element={<ExercisePage />} />
           <Route path="/ajustes" element={<SettingsPage />} />
           <Route path="*" element={<p>Página no encontrada.</p>} />
         </Routes>
