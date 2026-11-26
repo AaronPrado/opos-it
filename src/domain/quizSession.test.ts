@@ -86,3 +86,45 @@ describe('quizReducer, feedback at the end', () => {
     expect(createQuiz([], 'end', 0).finished).toBe(true);
   });
 });
+
+describe('quizReducer, navigation in "end" mode', () => {
+  it('goes back to a previous question keeping its answer and accumulating time', () => {
+    let s = createQuiz(items, 'end', 0);
+    s = run(s, [
+      { type: 'select', displayIndex: 2 },
+      { type: 'confidence', value: 'guess' },
+      { type: 'next', now: 1000 },
+      { type: 'goto', index: 0, now: 1500 },
+    ]);
+    expect(s.index).toBe(0);
+    expect(s.selected).toBe(2);
+    expect(s.confidence).toBe('guess');
+    s = run(s, [
+      { type: 'select', displayIndex: 1 },
+      { type: 'goto', index: 2, now: 2000 },
+    ]);
+    expect(s.answers[0]).toEqual({ chosen: 1, confidence: 'guess', ms: 1500 });
+    expect(s.answers[1]).toEqual({ chosen: null, confidence: 'sure', ms: 500 });
+  });
+
+  it('"next" jumps to the next unanswered question; once all are answered it moves forward and finishes on the last', () => {
+    let s = createQuiz(items, 'end', 0);
+    s = run(s, [
+      { type: 'goto', index: 2, now: 0 },
+      { type: 'select', displayIndex: 0 },
+      { type: 'next', now: 10 },
+    ]);
+    // q1 was visited (committed as blank by goto), so the next unanswered is q2
+    expect(s.index).toBe(1);
+    s = run(s, [{ type: 'next', now: 20 }]);
+    expect(s.index).toBe(2);
+    expect(s.finished).toBe(false);
+    s = run(s, [{ type: 'next', now: 30 }]);
+    expect(s.finished).toBe(true);
+  });
+
+  it('ignores goto in immediate mode', () => {
+    const s = run(createQuiz(items, 'immediate', 0), [{ type: 'goto', index: 2, now: 1 }]);
+    expect(s.index).toBe(0);
+  });
+});

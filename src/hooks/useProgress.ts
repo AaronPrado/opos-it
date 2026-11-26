@@ -1,0 +1,33 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../data/db';
+import type { FailedEntry } from '../domain/failedList';
+import { dueCards, type LeitnerCard } from '../domain/leitner';
+import { catalog } from '../content/appCatalog';
+
+const NO_FAILED: FailedEntry[] = [];
+const NO_CARDS: LeitnerCard[] = [];
+
+/** Failed list, restricted to questions that still exist and are not discarded. */
+export function useFailed(): FailedEntry[] {
+  const all = useLiveQuery(() => db.failed.toArray(), [], NO_FAILED);
+  return all.filter((e) => {
+    const q = catalog.questionsById.get(e.questionId);
+    return q && q.status !== 'discarded';
+  });
+}
+
+export function useLeitnerCards(): LeitnerCard[] {
+  return useLiveQuery(() => db.leitner.toArray(), [], NO_CARDS);
+}
+
+/** Cards due today that still exist in the catalog. */
+export function useDueCards(): LeitnerCard[] {
+  const cards = useLeitnerCards();
+  return dueCards(
+    cards.filter((c) => {
+      const q = catalog.questionsById.get(c.questionId);
+      return q && q.status !== 'discarded';
+    }),
+    new Date(),
+  );
+}

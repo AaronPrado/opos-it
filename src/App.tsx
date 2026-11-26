@@ -5,11 +5,18 @@ import { HomePage } from './features/home/HomePage';
 import { SyllabusPage } from './features/syllabus/SyllabusPage';
 import { PracticePage } from './features/practice/PracticePage';
 import { SettingsPage } from './features/settings/SettingsPage';
+import { MockPage } from './features/mock/MockPage';
+import { FailedPage } from './features/failed/FailedPage';
+import { ErrorsExamPage } from './features/failed/ErrorsExamPage';
+import { ReviewPage } from './features/review/ReviewPage';
 
 const NAV = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/temario', label: 'Temario' },
   { to: '/practica', label: 'Práctica' },
+  { to: '/simulacro', label: 'Simulacro' },
+  { to: '/falladas', label: 'Falladas' },
+  { to: '/repaso', label: 'Repaso' },
   { to: '/ajustes', label: 'Ajustes' },
 ];
 
@@ -47,6 +54,10 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/temario" element={<SyllabusPage />} />
           <Route path="/practica" element={<PracticePage />} />
+          <Route path="/simulacro" element={<MockPage />} />
+          <Route path="/falladas" element={<FailedPage />} />
+          <Route path="/examen-errores" element={<ErrorsExamPage />} />
+          <Route path="/repaso" element={<ReviewPage />} />
           <Route path="/ajustes" element={<SettingsPage />} />
           <Route path="*" element={<p>Página no encontrada.</p>} />
         </Routes>

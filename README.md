@@ -36,7 +36,30 @@ Atajos de teclado durante un test:
 | S / D / C | Seguridad: seguro, dudo, a ciegas |
 | Intro     | Corregir o pasar a la siguiente   |
 
+En el simulacro y en el examen de errores con corrección al final, la flecha izquierda vuelve a
+la pregunta anterior y la barra de números permite saltar a cualquiera.
+
 Las letras A–D no eligen opción porque B, C y D ya se usan para «en blanco» y para la seguridad.
+
+## Modos de estudio
+
+- **Práctica por tema:** corrección y explicación después de cada respuesta.
+- **Simulacro:** número de preguntas, tiempo, opciones (3 o 4) y penalización configurables
+  (sin penalización, `aciertos − errores / (n − 1)` o un valor fijo por fallo). Las preguntas se
+  reparten por módulo según los pesos de las prioridades. Resultado sobre 10 y sobre 20, aviso
+  del mínimo, tiempos y **estrategia en blanco**: la nota que habrías sacado dejando en blanco
+  las respuestas marcadas como «a ciegas» o como «dudo».
+- **Lista de falladas:** toda pregunta fallada en cualquier modo entra en la lista; si ya estaba,
+  aumenta su contador. Las respuestas en blanco no cuentan como fallo salvo que se active en
+  Ajustes.
+- **Examen de errores:** solo preguntas de la lista, en orden aleatorio y con las opciones
+  barajadas. Una pregunta sale de la lista al acertarla dos veces seguidas en este examen (el
+  número se cambia en Ajustes); si se falla, la racha vuelve a 0. Solo los aciertos en el
+  examen de errores cuentan para salir; una respuesta en blanco no altera la racha.
+- **Repaso espaciado (Leitner, 5 cajas, intervalos de 1, 2, 4, 8 y 16 días):** entran las
+  preguntas falladas, en blanco o marcadas como «dudo» o «a ciegas». En el repaso, un acierto
+  seguro sube una caja y un fallo o una duda devuelve a la caja 1; al acertar en la caja 5, la
+  pregunta sale del sistema.
 
 ## Contenido
 

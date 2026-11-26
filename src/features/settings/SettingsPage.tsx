@@ -104,6 +104,38 @@ export function SettingsPage() {
       </section>
 
       <section className="card space-y-3">
+        <h2 className="font-semibold">Preguntas falladas</h2>
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={settings.blankCountsAsFail}
+            onChange={(e) => {
+              const blankCountsAsFail = e.target.checked;
+              void saveSettings((s) => ({ ...s, blankCountsAsFail }));
+            }}
+          />
+          Las respuestas en blanco cuentan como fallo
+        </label>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="label" htmlFor="exit-streak">
+            Aciertos seguidos en el examen de errores para salir de la lista
+          </label>
+          <input
+            id="exit-streak"
+            type="number"
+            min={1}
+            max={10}
+            className="input w-20"
+            value={settings.errorsExitStreak}
+            onChange={(e) => {
+              const errorsExitStreak = Math.min(10, Math.max(1, Number(e.target.value) || 1));
+              void saveSettings((s) => ({ ...s, errorsExitStreak }));
+            }}
+          />
+        </div>
+      </section>
+
+      <section className="card space-y-3">
         <h2 className="font-semibold">Datos</h2>
         <p className="muted">
           El progreso se guarda solo en este navegador (IndexedDB). La copia de seguridad llegará en
@@ -113,7 +145,11 @@ export function SettingsPage() {
           type="button"
           className="btn"
           onClick={() => {
-            if (window.confirm('Se borrarán todas tus respuestas y sesiones. ¿Continuar?'))
+            if (
+              window.confirm(
+                'Se borrarán todas tus respuestas, sesiones, la lista de falladas y el repaso. ¿Continuar?',
+              )
+            )
               void resetProgress(db);
           }}
         >

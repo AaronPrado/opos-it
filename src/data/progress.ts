@@ -1,6 +1,9 @@
 import type { Question } from '../schemas/content';
 import type { ItemAnswer } from '../domain/quizSession';
+import { applyAnswer, type FailedEvent } from '../domain/failedList';
+import { applyLeitner } from '../domain/leitner';
 import type { AnswerRecord, OposDb, SessionRecord, StudyMode } from './db';
+import { loadSettings } from './settings';
 
 export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -19,9 +22,14 @@ export async function startSession(
   return session;
 }
 
+export interface RecordResult {
+  record: AnswerRecord;
+  failedEvent: FailedEvent;
+}
+
 /**
- * Single entry point for storing an answer from any mode. Later phases hook the
- * failed-questions list and spaced repetition here.
+ * Single entry point for storing an answer from any mode. In the same
+ * transaction it updates the failed-questions list and the Leitner boxes.
  */
 export async function recordAnswer(
   db: OposDb,
@@ -29,7 +37,8 @@ export async function recordAnswer(
   question: Question,
   answer: ItemAnswer,
   now = new Date(),
-): Promise<AnswerRecord> {
+): Promise<RecordResult> {
+  const correct = answer.chosen !== null && answer.chosen === question.correct;
   const record: AnswerRecord = {
     sessionId: session.id,
     questionId: question.id,
@@ -37,13 +46,54 @@ export async function recordAnswer(
     topicId: question.topicId,
     mode: session.mode,
     chosen: answer.chosen,
-    correct: answer.chosen !== null && answer.chosen === question.correct,
+    correct,
     confidence: answer.confidence,
     ms: answer.ms,
     at: now.toISOString(),
   };
-  record.id = await db.answers.add(record);
-  return record;
+
+  return db.transaction('rw', [db.answers, db.failed, db.leitner, db.settings], async () => {
+    const settings = await loadSettings(db);
+    record.id = await db.answers.add(record);
+
+    const failed = applyAnswer(
+      await db.failed.get(question.id),
+      { question, chosen: answer.chosen, correct, inErrorsExam: session.mode === 'errors' },
+      { blankCountsAsFail: settings.blankCountsAsFail, exitStreak: settings.errorsExitStreak },
+      now,
+    );
+    if (failed.entry) await db.failed.put(failed.entry);
+    else if (failed.event === 'removed') await db.failed.delete(question.id);
+
+    const card = applyLeitner(
+      await db.leitner.get(question.id),
+      {
+        question,
+        chosen: answer.chosen,
+        correct,
+        confidence: answer.confidence,
+        inReview: session.mode === 'review',
+      },
+      now,
+    );
+    if (card) await db.leitner.put(card);
+    else await db.leitner.delete(question.id);
+
+    return { record, failedEvent: failed.event };
+  });
+}
+
+/** Stores all the answers of a quiz in order (used by modes corrected at the end). */
+export async function recordAnswers(
+  db: OposDb,
+  session: Pick<SessionRecord, 'id' | 'mode'>,
+  answers: { question: Question; answer: ItemAnswer }[],
+  now = new Date(),
+): Promise<RecordResult[]> {
+  const results: RecordResult[] = [];
+  for (const { question, answer } of answers)
+    results.push(await recordAnswer(db, session, question, answer, now));
+  return results;
 }
 
 export async function finishSession(
@@ -55,9 +105,17 @@ export async function finishSession(
   await db.sessions.update(sessionId, { finishedAt: now.toISOString(), summary });
 }
 
+export async function removeFailed(db: OposDb, questionId: string): Promise<void> {
+  await db.failed.delete(questionId);
+}
+
 export async function resetProgress(db: OposDb): Promise<void> {
-  await db.transaction('rw', db.answers, db.sessions, async () => {
-    await db.answers.clear();
-    await db.sessions.clear();
+  await db.transaction('rw', [db.answers, db.sessions, db.failed, db.leitner], async () => {
+    await Promise.all([
+      db.answers.clear(),
+      db.sessions.clear(),
+      db.failed.clear(),
+      db.leitner.clear(),
+    ]);
   });
 }

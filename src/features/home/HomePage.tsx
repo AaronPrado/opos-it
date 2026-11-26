@@ -6,10 +6,13 @@ import { useActiveProfile } from '../../hooks/useSettings';
 import { useAnswers } from '../../hooks/useAnswers';
 import { daysUntil, formatDate } from '../../domain/dates';
 import { accuracyIndex, formatRate } from '../../domain/stats';
+import { ErrorsExamButton } from '../../components/ErrorsExamButton';
+import { useDueCards } from '../../hooks/useProgress';
 
 export function HomePage() {
   const { exam, examDate, priorityOverrides } = useActiveProfile();
   const answers = useAnswers();
+  const due = useDueCards();
   const days = daysUntil(examDate);
   const moduleIds = new Set(
     profileModules(catalog, exam, priorityOverrides).map((m) => m.module.id),
@@ -60,11 +63,15 @@ export function HomePage() {
       </section>
 
       <section className="flex flex-wrap gap-2">
-        <Link to="/practica" className="btn btn-primary">
-          Práctica por tema
+        <ErrorsExamButton primary />
+        <Link to="/simulacro" className="btn">
+          Simulacro
         </Link>
-        <Link to="/temario" className="btn">
-          Ver temario
+        <Link to="/repaso" className="btn">
+          Repaso de hoy ({due.length})
+        </Link>
+        <Link to="/practica" className="btn">
+          Práctica por tema
         </Link>
       </section>
 

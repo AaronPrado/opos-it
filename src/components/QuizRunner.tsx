@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { InlineMarkdown, Markdown } from './Markdown';
 import {
   createQuiz,
@@ -14,10 +14,15 @@ import { catalog } from '../content/appCatalog';
 export interface QuizRunnerProps {
   items: PresentedQuestion[];
   feedback: FeedbackMode;
-  /** Called once per committed answer (on "next" or when finishing). */
+  /**
+   * Immediate mode only: called once per committed answer, so progress is saved even if
+   * the user leaves. In "end" mode answers can be revised, so callers store them on finish.
+   */
   onAnswer?: (item: PresentedQuestion, answer: ItemAnswer) => void;
   onFinish: (state: QuizState) => void;
   title?: string;
+  /** Epoch ms. When reached, the quiz finishes automatically. */
+  deadline?: number;
 }
 
 const CONFIDENCE: { value: Confidence; label: string; key: string }[] = [
@@ -26,22 +31,69 @@ const CONFIDENCE: { value: Confidence; label: string; key: string }[] = [
   { value: 'guess', label: 'A ciegas', key: 'C' },
 ];
 
-export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizRunnerProps) {
+function formatClock(ms: number) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+function Countdown({ deadline, onExpire }: { deadline: number; onExpire: () => void }) {
+  const [now, setNow] = useState(() => Date.now());
+  const expired = useRef(false);
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 500);
+    return () => window.clearInterval(id);
+  }, []);
+  const left = deadline - now;
+  useEffect(() => {
+    if (left <= 0 && !expired.current) {
+      expired.current = true;
+      onExpire();
+    }
+  }, [left, onExpire]);
+  const warn = left < 5 * 60_000;
+  return (
+    <span
+      className={`font-mono text-sm font-semibold ${warn ? 'text-red-700 dark:text-red-400' : ''}`}
+      aria-label="Tiempo restante"
+    >
+      {formatClock(left)}
+    </span>
+  );
+}
+
+export function QuizRunner({
+  items,
+  feedback,
+  onAnswer,
+  onFinish,
+  title,
+  deadline,
+}: QuizRunnerProps) {
   const [state, dispatch] = useReducer(quizReducer, undefined, () =>
     createQuiz(items, feedback, Date.now()),
   );
   const reported = useRef(new Set<number>());
+  const finished = useRef(false);
 
-  // Report committed answers exactly once.
   useEffect(() => {
-    state.answers.forEach((a, i) => {
-      const item = state.items[i];
-      if (a && item && !reported.current.has(i)) {
-        reported.current.add(i);
-        onAnswer?.(item, a);
-      }
-    });
-    if (state.finished) onFinish(state);
+    if (feedback === 'immediate') {
+      state.answers.forEach((a, i) => {
+        const item = state.items[i];
+        if (a && item && !reported.current.has(i)) {
+          reported.current.add(i);
+          onAnswer?.(item, a);
+        }
+      });
+    }
+    if (state.finished && !finished.current) {
+      finished.current = true;
+      onFinish(state);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.answers, state.finished]);
 
@@ -64,6 +116,22 @@ export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizR
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // ArrowLeft needs the current index; a ref avoids re-binding the listener on every move.
+  const indexRef = useRef(state.index);
+  useEffect(() => {
+    indexRef.current = state.index;
+  }, [state.index]);
+  useEffect(() => {
+    function onArrow(e: KeyboardEvent) {
+      if (feedback !== 'end' || e.key !== 'ArrowLeft') return;
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      dispatch({ type: 'goto', index: indexRef.current - 1, now: Date.now() });
+    }
+    window.addEventListener('keydown', onArrow);
+    return () => window.removeEventListener('keydown', onArrow);
+  }, [feedback]);
+
   if (state.finished) return null;
   const item = state.items[state.index]!;
   const q = item.question;
@@ -71,6 +139,8 @@ export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizR
   const topic = module?.topics.find((t) => t.id === q.topicId);
   const showResult = feedback === 'immediate' && state.revealed;
   const isLast = state.index === state.items.length - 1;
+  const answeredCount = state.answers.filter(Boolean).length;
+  const now = () => Date.now();
 
   return (
     <div className="space-y-4">
@@ -78,23 +148,56 @@ export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizR
         <span className="font-medium">
           {title ? `${title} · ` : ''}Pregunta {state.index + 1} de {state.items.length}
         </span>
-        <span className="muted">
-          {module?.name} · {topic?.name} · Dificultad {q.difficulty}
-          {q.status === 'unverified' && ' · Sin verificar'}
-        </span>
+        {deadline !== undefined && (
+          <Countdown
+            deadline={deadline}
+            onExpire={() => dispatch({ type: 'finish', now: now() })}
+          />
+        )}
       </div>
-      <div
-        className="h-1.5 w-full rounded bg-slate-200 dark:bg-slate-800"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={state.items.length}
-        aria-valuenow={state.index}
-      >
+      <p className="muted -mt-2">
+        {module?.name} · {topic?.name} · Dificultad {q.difficulty}
+        {q.status === 'unverified' && ' · Sin verificar'}
+      </p>
+
+      {feedback === 'end' ? (
+        <nav aria-label="Preguntas" className="flex flex-wrap gap-1">
+          {state.items.map((it, i) => {
+            const a = state.answers[i];
+            const current = i === state.index;
+            const style = current
+              ? 'border-blue-600 bg-blue-600 text-white'
+              : a && a.chosen !== null
+                ? 'border-slate-400 bg-slate-200 dark:border-slate-600 dark:bg-slate-700'
+                : 'border-slate-300 dark:border-slate-700';
+            return (
+              <button
+                key={it.question.id}
+                type="button"
+                onClick={() => dispatch({ type: 'goto', index: i, now: now() })}
+                className={`h-7 min-w-7 rounded border px-1 font-mono text-xs ${style}`}
+                aria-current={current ? 'step' : undefined}
+                aria-label={`Pregunta ${i + 1}${a ? (a.chosen === null ? ', en blanco' : ', respondida') : ''}`}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
+        </nav>
+      ) : (
         <div
-          className="h-full rounded bg-blue-600"
-          style={{ width: `${(state.index / state.items.length) * 100}%` }}
-        />
-      </div>
+          className="h-1.5 w-full rounded bg-slate-200 dark:bg-slate-800"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={state.items.length}
+          aria-valuenow={state.index}
+        >
+          <div
+            className="h-full rounded bg-blue-600"
+            style={{ width: `${(state.index / state.items.length) * 100}%` }}
+          />
+        </div>
+      )}
 
       <div className="card">
         <Markdown>{q.stem}</Markdown>
@@ -167,6 +270,16 @@ export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizR
       )}
 
       <div className="flex flex-wrap items-center gap-2">
+        {feedback === 'end' && (
+          <button
+            type="button"
+            className="btn"
+            disabled={state.index === 0}
+            onClick={() => dispatch({ type: 'goto', index: state.index - 1, now: now() })}
+          >
+            Anterior <span className="kbd">&larr;</span>
+          </button>
+        )}
         <button
           type="button"
           className="btn"
@@ -178,11 +291,11 @@ export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizR
         <button
           type="button"
           className="btn btn-primary"
-          onClick={() => dispatch({ type: 'next', now: Date.now() })}
+          onClick={() => dispatch({ type: 'next', now: now() })}
         >
           {feedback === 'immediate' && !state.revealed
             ? 'Corregir'
-            : isLast
+            : isLast && (feedback === 'immediate' || answeredCount >= state.items.length - 1)
               ? 'Terminar'
               : 'Siguiente'}{' '}
           <span className="kbd">Intro</span>
@@ -191,10 +304,16 @@ export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizR
           type="button"
           className="btn ml-auto"
           onClick={() => {
-            if (
-              window.confirm('¿Terminar ahora? Las preguntas sin responder cuentan como en blanco.')
-            )
-              dispatch({ type: 'finish', now: Date.now() });
+            const pending = state.items.filter((_, i) =>
+              i === state.index
+                ? state.selected === null
+                : !state.answers[i] || state.answers[i]!.chosen === null,
+            ).length;
+            const msg =
+              pending > 0
+                ? `¿Terminar ahora? Hay ${pending} preguntas sin responder, que contarán como en blanco.`
+                : '¿Terminar y corregir?';
+            if (window.confirm(msg)) dispatch({ type: 'finish', now: now() });
           }}
         >
           Terminar ahora
@@ -204,7 +323,13 @@ export function QuizRunner({ items, feedback, onAnswer, onFinish, title }: QuizR
         Teclado: <span className="kbd">1</span>–<span className="kbd">4</span> elegir opción,{' '}
         <span className="kbd">B</span> en blanco, <span className="kbd">S</span>/
         <span className="kbd">D</span>/<span className="kbd">C</span> seguridad,{' '}
-        <span className="kbd">Intro</span> continuar.
+        <span className="kbd">Intro</span> continuar
+        {feedback === 'end' && (
+          <>
+            , <span className="kbd">&larr;</span> anterior
+          </>
+        )}
+        .
       </p>
     </div>
   );

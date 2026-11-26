@@ -31,6 +31,8 @@ export type QuizAction =
   | { type: 'blank' }
   | { type: 'confidence'; value: Confidence }
   | { type: 'next'; now: number }
+  /** Only in "end" mode: jump to any question (answers can be revised). */
+  | { type: 'goto'; index: number; now: number }
   | { type: 'finish'; now: number };
 
 export function createQuiz(
@@ -52,23 +54,51 @@ export function createQuiz(
   };
 }
 
+/** Stores the current selection. Time accumulates when a question is revisited. */
 function commit(state: QuizState, chosen: number | null, now: number): QuizState {
   const answers = state.answers.slice();
-  answers[state.index] = { chosen, confidence: state.confidence, ms: now - state.itemStartedAt };
+  const previous = answers[state.index]?.ms ?? 0;
+  answers[state.index] = {
+    chosen,
+    confidence: state.confidence,
+    ms: previous + now - state.itemStartedAt,
+  };
   return { ...state, answers };
 }
 
-function advance(state: QuizState, now: number): QuizState {
-  const last = state.index >= state.items.length - 1;
-  if (last) return { ...state, finished: true, revealed: false };
+function moveTo(state: QuizState, index: number, now: number): QuizState {
+  const saved = state.answers[index];
   return {
     ...state,
-    index: state.index + 1,
-    selected: null,
-    confidence: 'sure',
+    index,
+    selected: saved?.chosen ?? null,
+    confidence: saved?.confidence ?? 'sure',
     revealed: false,
     itemStartedAt: now,
   };
+}
+
+function advance(state: QuizState, now: number): QuizState {
+  if (state.feedback === 'end') {
+    // Next unanswered question after the current one, wrapping around; finish when none is left.
+    const n = state.items.length;
+    for (let step = 1; step <= n; step++) {
+      const i = (state.index + step) % n;
+      if (!state.answers[i]) return moveTo(state, i, now);
+    }
+    return state.index < n - 1 ? moveTo(state, state.index + 1, now) : finishAll(state);
+  }
+  const last = state.index >= state.items.length - 1;
+  if (last) return { ...state, finished: true, revealed: false };
+  return moveTo(state, state.index + 1, now);
+}
+
+function finishAll(state: QuizState): QuizState {
+  // Unvisited questions count as blank with no time spent.
+  const answers = state.answers.map(
+    (a) => a ?? { chosen: null, confidence: 'sure' as const, ms: 0 },
+  );
+  return { ...state, answers, finished: true, revealed: false };
 }
 
 export function quizReducer(state: QuizState, action: QuizAction): QuizState {
@@ -99,11 +129,17 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
       if (state.feedback === 'immediate' && !state.revealed) return { ...state, revealed: true };
       return advance(commit(state, state.selected, action.now), action.now);
     }
+    case 'goto': {
+      if (state.feedback !== 'end' || action.index === state.index) return state;
+      if (action.index < 0 || action.index >= state.items.length) return state;
+      return moveTo(commit(state, state.selected, action.now), action.index, action.now);
+    }
     case 'finish': {
-      let s = state.answers[state.index] ? state : commit(state, state.selected, action.now);
-      // Unvisited questions count as blank with no time spent.
-      s = { ...s, answers: s.answers.map((a) => a ?? { chosen: null, confidence: 'sure', ms: 0 }) };
-      return { ...s, finished: true, revealed: false };
+      const committed =
+        state.feedback === 'immediate' && state.answers[state.index]
+          ? state
+          : commit(state, state.selected, action.now);
+      return finishAll(committed);
     }
   }
 }

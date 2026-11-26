@@ -1,0 +1,218 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { catalog } from '../../content/appCatalog';
+import { buildErrorsExam } from '../../domain/failedList';
+import type { PresentedQuestion } from '../../domain/presentation';
+import { summarize, type FeedbackMode, type QuizState } from '../../domain/quizSession';
+import { QuizRunner } from '../../components/QuizRunner';
+import { QuizReview } from '../../components/QuizReview';
+import { ModuleChecklist } from '../../components/ModuleChecklist';
+import { InlineMarkdown } from '../../components/Markdown';
+import { db, type SessionRecord } from '../../data/db';
+import { finishSession, startSession, type RecordResult } from '../../data/progress';
+import { useFailed } from '../../hooks/useProgress';
+import { useActiveProfile } from '../../hooks/useSettings';
+import { useAnswerRecorder } from '../../hooks/useAnswerRecorder';
+
+type Stage =
+  | { name: 'setup' }
+  | { name: 'running'; session: SessionRecord; items: PresentedQuestion[]; feedback: FeedbackMode }
+  | { name: 'done'; state: QuizState; results: RecordResult[] };
+
+export function ErrorsExamPage() {
+  const entries = useFailed();
+  const { exam, settings } = useActiveProfile();
+  const recorder = useAnswerRecorder();
+  const [stage, setStage] = useState<Stage>({ name: 'setup' });
+  const [count, setCount] = useState(20);
+  const [moduleIds, setModuleIds] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState<FeedbackMode>('end');
+
+  const modules = catalog.modules.filter((m) => entries.some((e) => e.moduleId === m.id));
+  const counts = new Map<string, number>();
+  for (const e of entries) counts.set(e.moduleId, (counts.get(e.moduleId) ?? 0) + 1);
+  const available = entries.filter(
+    (e) => !moduleIds.length || moduleIds.includes(e.moduleId),
+  ).length;
+
+  async function start() {
+    const items = buildErrorsExam(entries, catalog.questionsById, {
+      count,
+      moduleIds,
+      shuffleOptions: true,
+    });
+    const session = await startSession(db, {
+      mode: 'errors',
+      profileId: exam.id,
+      questionIds: items.map((i) => i.question.id),
+      config: { count, moduleIds, feedback },
+    });
+    setStage({ name: 'running', session, items, feedback });
+  }
+
+  if (stage.name === 'running') {
+    const { session } = stage;
+    return (
+      <QuizRunner
+        title="Examen de errores"
+        items={stage.items}
+        feedback={stage.feedback}
+        onAnswer={(item, answer) => recorder.onAnswer(session, item, answer)}
+        onFinish={async (state) => {
+          const results = await recorder.flush(session, state);
+          await finishSession(db, session.id, summarize(state));
+          setStage({ name: 'done', state, results });
+        }}
+      />
+    );
+  }
+
+  if (stage.name === 'done')
+    return <ErrorsExamResult {...stage} onAgain={() => setStage({ name: 'setup' })} />;
+
+  if (entries.length === 0)
+    return (
+      <div className="space-y-4">
+        <h1 className="text-2xl font-semibold">Examen de errores</h1>
+        <p className="card">No tienes preguntas falladas.</p>
+        <Link to="/practica" className="btn">
+          Ir a la práctica
+        </Link>
+      </div>
+    );
+
+  const effective = Math.min(count, available);
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void start();
+      }}
+    >
+      <h1 className="text-2xl font-semibold">Examen de errores</h1>
+      <p className="muted">
+        Solo preguntas de tu lista de falladas ({entries.length}), en orden aleatorio y con las
+        opciones barajadas. Una pregunta sale de la lista al acertarla {settings.errorsExitStreak}{' '}
+        {settings.errorsExitStreak === 1 ? 'vez' : 'veces seguidas'} en este examen; si la fallas,
+        su racha vuelve a 0.
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="card space-y-1">
+          <label className="label" htmlFor="e-count">
+            Número de preguntas
+          </label>
+          <input
+            id="e-count"
+            type="number"
+            min={1}
+            className="input w-24"
+            value={count}
+            onChange={(e) => setCount(Math.max(1, Number(e.target.value) || 1))}
+          />
+          <p className="muted">{available} disponibles</p>
+        </div>
+        <fieldset className="card space-y-1">
+          <legend className="label px-1">Corrección</legend>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="radio" checked={feedback === 'end'} onChange={() => setFeedback('end')} />
+            Al final
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              checked={feedback === 'immediate'}
+              onChange={() => setFeedback('immediate')}
+            />
+            Inmediata, después de cada pregunta
+          </label>
+        </fieldset>
+      </div>
+      <ModuleChecklist
+        modules={modules}
+        selected={moduleIds}
+        onChange={setModuleIds}
+        counts={counts}
+        legend="Filtrar por módulos (opcional)"
+        hint="Sin ninguno marcado se usan todos."
+      />
+      <button type="submit" className="btn btn-primary" disabled={effective === 0}>
+        Empezar ({effective} preguntas)
+      </button>
+    </form>
+  );
+}
+
+function QuestionList({ ids }: { ids: string[] }) {
+  return (
+    <ul className="list-disc space-y-1 pl-5 text-sm">
+      {ids.map((id) => (
+        <li key={id}>
+          <InlineMarkdown>
+            {catalog.questionsById.get(id)?.stem.split('\n')[0] ?? id}
+          </InlineMarkdown>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ErrorsExamResult({
+  state,
+  results,
+  onAgain,
+}: {
+  state: QuizState;
+  results: RecordResult[];
+  onAgain: () => void;
+}) {
+  const s = summarize(state);
+  const grade = s.total ? Math.round((s.correct / s.total) * 100) / 10 : 0;
+  const removed = results
+    .filter((r) => r.failedEvent === 'removed')
+    .map((r) => r.record.questionId);
+  const removedSet = new Set(removed);
+  const remaining = state.items.map((i) => i.question).filter((q) => !removedSet.has(q.id));
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-semibold">Resultado del examen de errores</h1>
+      <div className="card flex flex-wrap gap-6">
+        <p>
+          <span className="text-2xl font-semibold">{grade.toFixed(1)}</span> sobre 10
+        </p>
+        <p>
+          <span className="text-2xl font-semibold">{s.correct}</span> aciertos
+        </p>
+        <p>
+          <span className="text-2xl font-semibold">{s.wrong}</span> fallos
+        </p>
+        <p>
+          <span className="text-2xl font-semibold">{s.blank}</span> en blanco
+        </p>
+      </div>
+      <section className="card space-y-2">
+        <h2 className="font-semibold">Han salido de la lista ({removed.length})</h2>
+        {removed.length ? <QuestionList ids={removed} /> : <p className="muted">Ninguna.</p>}
+      </section>
+      <section className="card space-y-2">
+        <h2 className="font-semibold">Siguen en la lista ({remaining.length})</h2>
+        {remaining.length ? (
+          <QuestionList ids={remaining.map((q) => q.id)} />
+        ) : (
+          <p className="muted">Ninguna.</p>
+        )}
+      </section>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn btn-primary" onClick={onAgain}>
+          Otro examen de errores
+        </button>
+        <Link to="/falladas" className="btn">
+          Ver la lista de falladas
+        </Link>
+      </div>
+      <h2 className="text-lg font-semibold">Revisión</h2>
+      <QuizReview state={state} />
+    </div>
+  );
+}

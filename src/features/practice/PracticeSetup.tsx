@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toggle } from '../../domain/list';
 import { catalog } from '../../content/appCatalog';
 import { profileModules } from '../../content/catalog';
 import { filterQuestions, topicKey, type QuestionFilter } from '../../domain/selection';
@@ -15,10 +16,6 @@ const STATUS_LABELS: Record<QuestionStatus, string> = {
   unverified: 'Sin verificar',
   discarded: 'Descartadas',
 };
-
-function toggle<T>(list: T[], value: T): T[] {
-  return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
-}
 
 export function PracticeSetup({
   initialModule,

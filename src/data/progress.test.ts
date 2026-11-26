@@ -66,3 +66,52 @@ describe('settings', () => {
     expect(s.examDateOverrides.x).toBe('2027-02-20');
   });
 });
+
+describe('recordAnswer hooks', () => {
+  const q = makeQuestion({ id: 'si-003', moduleId: 'si', topicId: 'redes', correct: 2 });
+  const ans = (chosen: number | null, confidence: 'sure' | 'doubt' | 'guess' = 'sure') => ({
+    chosen,
+    confidence,
+    ms: 10,
+  });
+
+  it('adds failures from any mode without duplicates and removes after the exit streak', async () => {
+    const db = freshDb();
+    const practice = { id: 's1', mode: 'practice' as const };
+    const mock = { id: 's2', mode: 'mock' as const };
+    const errors = { id: 's3', mode: 'errors' as const };
+
+    expect((await recordAnswer(db, practice, q, ans(0))).failedEvent).toBe('added');
+    expect((await recordAnswer(db, mock, q, ans(1))).failedEvent).toBe('incremented');
+    expect(await db.failed.count()).toBe(1);
+    expect((await db.failed.get('si-003'))?.failCount).toBe(2);
+
+    expect((await recordAnswer(db, errors, q, ans(2))).failedEvent).toBe('streak');
+    expect((await recordAnswer(db, errors, q, ans(0))).failedEvent).toBe('incremented');
+    expect((await db.failed.get('si-003'))?.correctStreak).toBe(0);
+    await recordAnswer(db, errors, q, ans(2));
+    expect((await recordAnswer(db, errors, q, ans(2))).failedEvent).toBe('removed');
+    expect(await db.failed.count()).toBe(0);
+  });
+
+  it('honours the blank and exit-streak settings', async () => {
+    const db = freshDb();
+    await updateSettings(db, (s) => ({ ...s, blankCountsAsFail: true, errorsExitStreak: 1 }));
+    expect((await recordAnswer(db, { id: 's', mode: 'practice' }, q, ans(null))).failedEvent).toBe(
+      'added',
+    );
+    expect((await recordAnswer(db, { id: 's', mode: 'errors' }, q, ans(2))).failedEvent).toBe(
+      'removed',
+    );
+  });
+
+  it('feeds the Leitner boxes with failed and doubtful answers', async () => {
+    const db = freshDb();
+    await recordAnswer(db, { id: 's', mode: 'practice' }, q, ans(2, 'doubt'));
+    expect((await db.leitner.get('si-003'))?.box).toBe(1);
+    await recordAnswer(db, { id: 'r', mode: 'review' }, q, ans(2));
+    expect((await db.leitner.get('si-003'))?.box).toBe(2);
+    await recordAnswer(db, { id: 'p', mode: 'practice' }, q, ans(2));
+    expect((await db.leitner.get('si-003'))?.box).toBe(2);
+  });
+});

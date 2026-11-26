@@ -1,5 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { Confidence } from '../domain/quizSession';
+import type { FailedEntry } from '../domain/failedList';
+import type { LeitnerCard } from '../domain/leitner';
 
 export type StudyMode = 'practice' | 'mock' | 'review' | 'errors';
 
@@ -27,7 +29,16 @@ export interface SessionRecord {
   finishedAt?: string;
   questionIds: string[];
   config: Record<string, unknown>;
-  summary?: { correct: number; wrong: number; blank: number; totalMs: number };
+  summary?: {
+    correct: number;
+    wrong: number;
+    blank: number;
+    totalMs: number;
+    /** Mock exams: grade on 10 and on the exam scale. */
+    score10?: number;
+    scaled?: number;
+    maxPoints?: number;
+  };
 }
 
 export interface SettingRecord {
@@ -39,6 +50,8 @@ export class OposDb extends Dexie {
   answers!: Table<AnswerRecord, number>;
   sessions!: Table<SessionRecord, string>;
   settings!: Table<SettingRecord, string>;
+  failed!: Table<FailedEntry, string>;
+  leitner!: Table<LeitnerCard, string>;
 
   constructor(name = 'opos-it') {
     super(name);
@@ -46,6 +59,10 @@ export class OposDb extends Dexie {
       answers: '++id, sessionId, questionId, moduleId, mode, at',
       sessions: 'id, mode, startedAt',
       settings: 'key',
+    });
+    this.version(2).stores({
+      failed: 'questionId, moduleId, lastFailedAt, failCount',
+      leitner: 'questionId, moduleId, dueAt, box',
     });
   }
 }
