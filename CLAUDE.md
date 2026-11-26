@@ -26,6 +26,10 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
 - Un generador nuevo implementa `Generator` (`src/generators/types.ts`), se registra en
   `src/generators/index.ts` y lleva tests que comprueben la respuesta con un cálculo
   independiente. Debe ser determinista: misma semilla, mismo ejercicio.
+- Los tests con corrección al final (simulacro, examen de errores) guardan su estado en
+  `localStorage` con `quizStorage` (`src/domain/quizPersistence.ts`) y se pueden reanudar tras
+  una recarga; el modo papel guarda su borrador igual. Un modo nuevo de ese tipo debe hacer lo
+  mismo con `initialState` y `onStateChange` de `QuizRunner`.
 - Todas las pantallas salvo la portada se cargan con `lazy()` en `src/App.tsx`; una pantalla
   nueva debe seguir el mismo patrón.
 - Las tablas de Dexie se añaden con una nueva `version()` en `src/data/db.ts`; nunca se
@@ -79,7 +83,8 @@ src/features/                      pantallas
 
 ## Punto actual (26/11/2026)
 
-- Hechas y subidas las seis fases del plan en la rama `claude/hopeful-volta-t1ghtk`.
+- Hechas y subidas las seis fases del plan en la rama `claude/hopeful-volta-t1ghtk`, más una
+  revisión de la versión móvil y la reanudación de tests interrumpidos.
 - Para publicar: fusionar en `main` y activar Pages con origen «GitHub Actions».
 - La sincronización con Supabase está probada solo con tests unitarios: falta probarla contra
   un proyecto real (crear el proyecto, ejecutar la migración y configurar `.env.local`).

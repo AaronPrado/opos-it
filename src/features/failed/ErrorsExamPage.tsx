@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { restoreQuiz, serializeQuiz, quizStorage } from '../../domain/quizPersistence';
+import { ResumeBanner } from '../../components/ResumeBanner';
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../../hooks/useCatalog';
 import { buildErrorsExam } from '../../domain/failedList';
@@ -16,7 +18,13 @@ import { useAnswerRecorder } from '../../hooks/useAnswerRecorder';
 
 type Stage =
   | { name: 'setup' }
-  | { name: 'running'; session: SessionRecord; items: PresentedQuestion[]; feedback: FeedbackMode }
+  | {
+      name: 'running';
+      session: SessionRecord;
+      items: PresentedQuestion[];
+      feedback: FeedbackMode;
+      initialState?: QuizState;
+    }
   | { name: 'done'; state: QuizState; results: RecordResult[] };
 
 export function ErrorsExamPage() {
@@ -28,6 +36,11 @@ export function ErrorsExamPage() {
   const [count, setCount] = useState(20);
   const [moduleIds, setModuleIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<FeedbackMode>('end');
+  const [pending, setPending] = useState(() => {
+    const r = restoreQuiz(quizStorage.load('errors'), catalog.questionsById, Date.now());
+    const sessionId = r?.meta.sessionId;
+    return r && typeof sessionId === 'string' ? { quiz: r.quiz, sessionId } : null;
+  });
 
   const modules = catalog.modules.filter((m) => entries.some((e) => e.moduleId === m.id));
   const counts = new Map<string, number>();
@@ -48,6 +61,8 @@ export function ErrorsExamPage() {
       questionIds: items.map((i) => i.question.id),
       config: { count, moduleIds, feedback },
     });
+    quizStorage.clear('errors');
+    setPending(null);
     setStage({ name: 'running', session, items, feedback });
   }
 
@@ -58,8 +73,17 @@ export function ErrorsExamPage() {
         title="Examen de errores"
         items={stage.items}
         feedback={stage.feedback}
+        initialState={stage.initialState}
+        onStateChange={(state) =>
+          quizStorage.save(
+            'errors',
+            serializeQuiz('errors', { sessionId: session.id }, state, Date.now()),
+          )
+        }
         onAnswer={(item, answer) => recorder.onAnswer(session, item, answer)}
         onFinish={async (state) => {
+          quizStorage.clear('errors');
+          setPending(null);
           const results = await recorder.flush(session, state);
           await finishSession(db, session.id, summarize(state));
           setStage({ name: 'done', state, results });
@@ -92,6 +116,32 @@ export function ErrorsExamPage() {
       }}
     >
       <h1 className="text-2xl font-semibold">Examen de errores</h1>
+      {pending && (
+        <ResumeBanner
+          what="examen de errores"
+          quiz={pending.quiz}
+          onResume={() =>
+            setStage({
+              name: 'running',
+              session: {
+                id: pending.sessionId,
+                mode: 'errors',
+                profileId: exam.id,
+                startedAt: '',
+                questionIds: pending.quiz.items.map((i) => i.question.id),
+                config: {},
+              },
+              items: pending.quiz.items,
+              feedback: pending.quiz.feedback,
+              initialState: pending.quiz,
+            })
+          }
+          onDiscard={() => {
+            quizStorage.clear('errors');
+            setPending(null);
+          }}
+        />
+      )}
       <p className="muted">
         Solo preguntas de tu lista de falladas ({entries.length}), en orden aleatorio y con las
         opciones barajadas. Una pregunta sale de la lista al acertarla {settings.errorsExitStreak}{' '}

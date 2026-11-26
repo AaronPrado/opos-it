@@ -8,6 +8,36 @@ import { db } from '../../data/db';
 
 type Stage = 'ready' | 'writing' | 'review' | 'saved';
 
+interface Draft {
+  code: string;
+  startedAt: number;
+  minutes: number;
+}
+const draftKey = (id: string) => `opos-it:paper:${id}`;
+
+function loadDraft(id: string): Draft | null {
+  try {
+    const d = JSON.parse(localStorage.getItem(draftKey(id)) ?? 'null') as Draft | null;
+    return d && typeof d.code === 'string' && typeof d.startedAt === 'number' ? d : null;
+  } catch {
+    return null;
+  }
+}
+function saveDraft(id: string, d: Draft) {
+  try {
+    localStorage.setItem(draftKey(id), JSON.stringify(d));
+  } catch {
+    /* storage unavailable: the draft just is not kept */
+  }
+}
+function clearDraft(id: string) {
+  try {
+    localStorage.removeItem(draftKey(id));
+  } catch {
+    /* ignore */
+  }
+}
+
 function Clock({ deadline, onExpire }: { deadline: number; onExpire: () => void }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -32,10 +62,12 @@ function Clock({ deadline, onExpire }: { deadline: number; onExpire: () => void 
 export default function PaperExercisePage() {
   const { id = '' } = useParams();
   const exercise = paperExercises.find((e) => e.id === id);
-  const [stage, setStage] = useState<Stage>('ready');
-  const [minutes, setMinutes] = useState(exercise?.minutes ?? 20);
-  const [code, setCode] = useState('');
-  const [startedAt, setStartedAt] = useState(0);
+  // A draft interrupted by a reload or a closed tab is restored, with the clock still running.
+  const [draft] = useState(() => loadDraft(id));
+  const [stage, setStage] = useState<Stage>(draft ? 'writing' : 'ready');
+  const [minutes, setMinutes] = useState(draft?.minutes ?? exercise?.minutes ?? 20);
+  const [code, setCode] = useState(draft?.code ?? '');
+  const [startedAt, setStartedAt] = useState(draft?.startedAt ?? 0);
   const [endedAt, setEndedAt] = useState(0);
   const [scores, setScores] = useState<Record<string, number>>({});
   const history = useLiveQuery(
@@ -52,6 +84,7 @@ export default function PaperExercisePage() {
     );
 
   const finish = () => {
+    clearDraft(exercise.id);
     setEndedAt(Date.now());
     setStage('review');
   };
@@ -91,7 +124,9 @@ export default function PaperExercisePage() {
             type="button"
             className="btn btn-primary"
             onClick={() => {
-              setStartedAt(Date.now());
+              const now = Date.now();
+              setStartedAt(now);
+              saveDraft(exercise.id, { code: '', startedAt: now, minutes });
               setStage('writing');
             }}
           >
@@ -110,7 +145,16 @@ export default function PaperExercisePage() {
             <span className="label">Tu solución</span>
             <Clock deadline={startedAt + minutes * 60_000} onExpire={finish} />
           </div>
-          <CodeEditor label="Tu solución" value={code} onChange={setCode} rows={22} />
+          {draft && <p className="muted">Se ha recuperado el borrador que estabas escribiendo.</p>}
+          <CodeEditor
+            label="Tu solución"
+            value={code}
+            onChange={(v) => {
+              setCode(v);
+              saveDraft(exercise.id, { code: v, startedAt, minutes });
+            }}
+            rows={22}
+          />
           <button type="button" className="btn btn-primary" onClick={finish}>
             Terminar y corregir
           </button>

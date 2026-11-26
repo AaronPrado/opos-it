@@ -15,6 +15,13 @@ import {
 import { GENERATORS } from '../../generators';
 import { ScoreChart } from './ScoreChart';
 
+const MODE_LABEL = {
+  practice: 'Práctica',
+  mock: 'Simulacro',
+  review: 'Repaso',
+  errors: 'Examen de errores',
+} as const;
+
 function Bar({ rate }: { rate: number | null }) {
   return (
     <div className="h-2 w-full rounded bg-slate-200 dark:bg-slate-800" aria-hidden>
@@ -61,6 +68,11 @@ export function StatsPage() {
       score: s.summary!.scaled!,
       total: s.questionIds.length,
     }));
+
+  const recent = sessions
+    .filter((x) => x.finishedAt && x.summary)
+    .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
+    .slice(0, 10);
 
   const tiles = [
     ['Racha', `${streak} ${streak === 1 ? 'día' : 'días'}`],
@@ -141,6 +153,49 @@ export function StatsPage() {
               </table>
             </details>
           </>
+        )}
+      </section>
+
+      <section className="card space-y-2">
+        <h2 className="font-semibold">Últimas sesiones</h2>
+        {recent.length === 0 ? (
+          <p className="muted">Todavía no has terminado ninguna sesión.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left">
+                  <th className="font-medium">Fecha</th>
+                  <th className="font-medium">Modo</th>
+                  <th className="font-medium">Aciertos</th>
+                  <th className="font-medium">Fallos</th>
+                  <th className="font-medium">Blanco</th>
+                  <th className="font-medium">Nota</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recent.map((r) => (
+                  <tr key={r.id} className="border-t border-slate-200 dark:border-slate-800">
+                    <td className="py-1 pr-2">
+                      {new Date(r.startedAt).toLocaleDateString('es-ES', {
+                        day: 'numeric',
+                        month: 'short',
+                      })}
+                    </td>
+                    <td className="pr-2">{MODE_LABEL[r.mode]}</td>
+                    <td>{r.summary!.correct}</td>
+                    <td>{r.summary!.wrong}</td>
+                    <td>{r.summary!.blank}</td>
+                    <td>
+                      {r.summary!.scaled !== undefined
+                        ? `${r.summary!.scaled.toLocaleString('es-ES')} / ${r.summary!.maxPoints}`
+                        : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 

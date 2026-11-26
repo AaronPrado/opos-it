@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import type { ComponentType } from 'react';
 import { useSettings } from './hooks/useSettings';
 import { useApplyTheme } from './hooks/useTheme';
 import { HomePage } from './features/home/HomePage';
@@ -70,6 +71,12 @@ const NAV = [
   { to: '/datos', label: 'Datos' },
   { to: '/ajustes', label: 'Ajustes' },
 ];
+
+/** Remounts a page when its :id changes, so no state leaks from one exercise to the next. */
+function KeyedByParam({ Page }: { Page: ComponentType }) {
+  const { id } = useParams();
+  return <Page key={id} />;
+}
 
 function NavItem({
   to,
@@ -152,10 +159,10 @@ export function App() {
             <Route path="/examen-errores" element={<ErrorsExamPage />} />
             <Route path="/repaso" element={<ReviewPage />} />
             <Route path="/ejercicios" element={<GeneratorsPage />} />
-            <Route path="/ejercicios/:id" element={<ExercisePage />} />
+            <Route path="/ejercicios/:id" element={<KeyedByParam Page={ExercisePage} />} />
             <Route path="/codigo" element={<CodePage />} />
-            <Route path="/codigo/sql/:id" element={<SqlExercisePage />} />
-            <Route path="/codigo/papel/:id" element={<PaperExercisePage />} />
+            <Route path="/codigo/sql/:id" element={<KeyedByParam Page={SqlExercisePage} />} />
+            <Route path="/codigo/papel/:id" element={<KeyedByParam Page={PaperExercisePage} />} />
             <Route path="/psicotecnico" element={<PsychoPage />} />
             <Route path="/plan" element={<PlanPage />} />
             <Route path="/estadisticas" element={<StatsPage />} />

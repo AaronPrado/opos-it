@@ -1,7 +1,15 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import { OposDb } from './db';
-import { finishSession, recordAnswer, resetProgress, startSession } from './progress';
+import {
+  finishSession,
+  recordAnswer,
+  recordAnswers,
+  recordExercise,
+  removeFailed,
+  resetProgress,
+  startSession,
+} from './progress';
 import { DEFAULT_SETTINGS, loadSettings, parseSettings, updateSettings } from './settings';
 import { makeQuestion } from '../test/factories';
 
@@ -113,5 +121,30 @@ describe('recordAnswer hooks', () => {
     expect((await db.leitner.get('si-003'))?.box).toBe(2);
     await recordAnswer(db, { id: 'p', mode: 'practice' }, q, ans(2));
     expect((await db.leitner.get('si-003'))?.box).toBe(2);
+  });
+});
+
+describe('other progress helpers', () => {
+  it('records quizzes corrected at the end, exercises, manual removals and resets', async () => {
+    const db = freshDb();
+    const q1 = makeQuestion({ id: 'a-1' });
+    const q2 = makeQuestion({ id: 'a-2' });
+    const results = await recordAnswers(db, { id: 'm', mode: 'mock' }, [
+      { question: q1, answer: { chosen: 0, confidence: 'sure', ms: 1 } },
+      { question: q2, answer: { chosen: 1, confidence: 'sure', ms: 1 } },
+    ]);
+    expect(results.map((r) => r.failedEvent)).toEqual(['added', 'none']);
+    await removeFailed(db, 'a-1');
+    expect(await db.failed.count()).toBe(0);
+
+    await recordExercise(db, { kind: 'chmod', variant: 'umask', seed: 3, correct: true });
+    expect((await db.exercises.toArray())[0]).toMatchObject({ kind: 'chmod', correct: true });
+
+    await db.reviews.add({ questionId: 'a-1', status: 'verified', by: 'x', at: '2026-12-01' });
+    await resetProgress(db);
+    expect(await db.answers.count()).toBe(0);
+    expect(await db.exercises.count()).toBe(0);
+    // reviews are shared content, not personal progress
+    expect(await db.reviews.count()).toBe(1);
   });
 });

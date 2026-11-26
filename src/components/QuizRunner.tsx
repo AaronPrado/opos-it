@@ -23,6 +23,10 @@ export interface QuizRunnerProps {
   title?: string;
   /** Epoch ms. When reached, the quiz finishes automatically. */
   deadline?: number;
+  /** Resume a quiz saved earlier (answers already reported are not reported again). */
+  initialState?: QuizState;
+  /** Called after every change, e.g. to save the quiz so it can be resumed. */
+  onStateChange?: (state: QuizState) => void;
 }
 
 const CONFIDENCE: { value: Confidence; label: string; key: string }[] = [
@@ -73,12 +77,32 @@ export function QuizRunner({
   onFinish,
   title,
   deadline,
+  initialState,
+  onStateChange,
 }: QuizRunnerProps) {
-  const [state, dispatch] = useReducer(quizReducer, undefined, () =>
-    createQuiz(items, feedback, Date.now()),
+  const [state, dispatch] = useReducer(
+    quizReducer,
+    undefined,
+    () => initialState ?? createQuiz(items, feedback, Date.now()),
   );
-  const reported = useRef(new Set<number>());
+  // Answers already committed before a resume were reported then; do not report them twice.
+  const reported = useRef(
+    new Set<number>((initialState?.answers ?? []).flatMap((a, i) => (a ? [i] : []))),
+  );
   const finished = useRef(false);
+
+  useEffect(() => {
+    if (!state.finished) onStateChange?.(state);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
+
+  // Closing the tab in the middle of a test: ask first (the quiz can also be resumed).
+  useEffect(() => {
+    if (state.finished) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [state.finished]);
 
   useEffect(() => {
     if (feedback === 'immediate') {
