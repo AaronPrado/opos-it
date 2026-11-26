@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { NavLink, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useState } from 'react';
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useSettings } from './hooks/useSettings';
 import { useApplyTheme } from './hooks/useTheme';
 import { HomePage } from './features/home/HomePage';
@@ -71,7 +71,37 @@ const NAV = [
   { to: '/ajustes', label: 'Ajustes' },
 ];
 
+function NavItem({
+  to,
+  label,
+  end,
+  onClick,
+}: {
+  to: string;
+  label: string;
+  end?: boolean;
+  onClick?: () => void;
+}) {
+  return (
+    <NavLink
+      to={to}
+      end={end}
+      onClick={onClick}
+      className={({ isActive }) =>
+        `rounded-md px-3 py-2 text-sm md:py-1.5 ${isActive ? 'bg-slate-200 font-medium dark:bg-slate-800' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`
+      }
+    >
+      {label}
+    </NavLink>
+  );
+}
+
 export function App() {
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const current = NAV.filter((n) =>
+    n.end ? location.pathname === n.to : location.pathname.startsWith(n.to),
+  ).sort((a, b) => b.to.length - a.to.length)[0];
   const settings = useSettings();
   useApplyTheme(settings.theme);
 
@@ -81,23 +111,34 @@ export function App() {
         Saltar al contenido
       </a>
       <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-        <nav
-          className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 py-2 whitespace-nowrap"
-          aria-label="Principal"
-        >
-          <span className="mr-4 font-semibold">opos-it</span>
-          {NAV.map((n) => (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              end={n.end}
-              className={({ isActive }) =>
-                `rounded-md px-3 py-1.5 text-sm ${isActive ? 'bg-slate-200 font-medium dark:bg-slate-800' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`
-              }
+        <nav className="mx-auto max-w-5xl px-4 py-2" aria-label="Principal">
+          <div className="flex items-center gap-1">
+            <span className="mr-4 font-semibold">opos-it</span>
+            {/* Desktop: all sections in one row. */}
+            <div className="hidden flex-wrap items-center gap-1 md:flex">
+              {NAV.map((n) => (
+                <NavItem key={n.to} {...n} />
+              ))}
+            </div>
+            {/* Phone: current section and a menu button. */}
+            <span className="muted md:hidden">{current?.label}</span>
+            <button
+              type="button"
+              className="btn ml-auto md:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen((o) => !o)}
             >
-              {n.label}
-            </NavLink>
-          ))}
+              {menuOpen ? 'Cerrar' : 'Menú'}
+            </button>
+          </div>
+          {menuOpen && (
+            <div id="mobile-menu" className="grid grid-cols-2 gap-1 pt-2 md:hidden">
+              {NAV.map((n) => (
+                <NavItem key={n.to} {...n} onClick={() => setMenuOpen(false)} />
+              ))}
+            </div>
+          )}
         </nav>
       </header>
       <main id="main" className="mx-auto max-w-5xl px-4 py-6">

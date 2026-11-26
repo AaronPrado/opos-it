@@ -163,7 +163,7 @@ export function PsychoPage() {
             Terminar ahora
           </button>
         </div>
-        <p className="muted">
+        <p className="muted keyboard-help">
           Teclado: <span className="kbd">1</span>–<span className="kbd">4</span> responder,{' '}
           <span className="kbd">B</span> saltar.
         </p>

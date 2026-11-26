@@ -1,11 +1,20 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { generatorsById } from '../../generators';
-import { checkField, type Exercise } from '../../generators/types';
+import { checkField, type Exercise, type FieldKind } from '../../generators/types';
 import { Markdown, InlineMarkdown } from '../../components/Markdown';
 import { OPTION_LETTERS } from '../../domain/presentation';
 import { db } from '../../data/db';
 import { recordExercise } from '../../data/progress';
+
+// Mobile keyboards: digits and a dot for IPs, digits only for binary and octal.
+// Integers stay as text because numeric keyboards on iOS have no minus sign.
+const INPUT_MODE: Partial<Record<FieldKind, 'decimal' | 'numeric'>> = {
+  ip: 'decimal',
+  bin: 'numeric',
+  bits: 'numeric',
+  oct: 'numeric',
+};
 
 const newSeed = () => Math.floor(Math.random() * 1_000_000_000);
 
@@ -123,6 +132,7 @@ function ExerciseCard({
                 spellCheck={false}
                 autoFocus={i === 0}
                 placeholder={f.placeholder}
+                inputMode={INPUT_MODE[f.kind]}
                 readOnly={checked}
                 value={values[f.key] ?? ''}
                 onChange={(e) => {

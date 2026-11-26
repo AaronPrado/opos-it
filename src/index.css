@@ -42,6 +42,17 @@
   }
 }
 
+/* Touch screens: keyboard hints are noise, and inputs under 16px make iOS zoom in on focus. */
+@media (pointer: coarse) {
+  .btn .kbd,
+  .keyboard-help {
+    display: none;
+  }
+  .input {
+    font-size: 16px;
+  }
+}
+
 /* Markdown content. Ligatures off so that `=>` or `!=` look exactly as typed. */
 code,
 pre,

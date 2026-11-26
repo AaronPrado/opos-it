@@ -319,7 +319,7 @@ export function QuizRunner({
           Terminar ahora
         </button>
       </div>
-      <p className="muted">
+      <p className="muted keyboard-help">
         Teclado: <span className="kbd">1</span>–<span className="kbd">4</span> elegir opción,{' '}
         <span className="kbd">B</span> en blanco, <span className="kbd">S</span>/
         <span className="kbd">D</span>/<span className="kbd">C</span> seguridad,{' '}

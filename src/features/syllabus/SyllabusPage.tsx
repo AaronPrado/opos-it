@@ -68,41 +68,43 @@ export function SyllabusPage() {
                 Practicar módulo
               </Link>
             </div>
-            <table className="mt-3 w-full text-sm">
-              <thead>
-                <tr className="text-left">
-                  <th className="py-1 font-medium">Tema</th>
-                  <th className="py-1 font-medium">Preguntas</th>
-                  <th className="py-1 font-medium">Respondidas</th>
-                  <th className="py-1 font-medium">Acierto</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {module.topics.map((t) => {
-                  const tAcc = stats.byTopic.get(`${module.id}/${t.id}`);
-                  const n = countBy(module.id, t.id);
-                  return (
-                    <tr key={t.id} className="border-t border-slate-200 dark:border-slate-800">
-                      <td className="py-1.5 pr-2">{t.name}</td>
-                      <td>{n}</td>
-                      <td>{tAcc?.answered ?? 0}</td>
-                      <td>{formatRate(tAcc?.rate ?? null)}</td>
-                      <td className="text-right">
-                        {n > 0 && (
-                          <Link
-                            to={`/practica?modulo=${module.id}&tema=${t.id}`}
-                            className="text-blue-700 underline dark:text-blue-400"
-                          >
-                            Practicar
-                          </Link>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left">
+                    <th className="py-1 font-medium">Tema</th>
+                    <th className="py-1 pr-2 font-medium">Preguntas</th>
+                    <th className="hidden py-1 font-medium sm:table-cell">Respondidas</th>
+                    <th className="py-1 font-medium">Acierto</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {module.topics.map((t) => {
+                    const tAcc = stats.byTopic.get(`${module.id}/${t.id}`);
+                    const n = countBy(module.id, t.id);
+                    return (
+                      <tr key={t.id} className="border-t border-slate-200 dark:border-slate-800">
+                        <td className="py-1.5 pr-2">{t.name}</td>
+                        <td>{n}</td>
+                        <td className="hidden sm:table-cell">{tAcc?.answered ?? 0}</td>
+                        <td>{formatRate(tAcc?.rate ?? null)}</td>
+                        <td className="text-right">
+                          {n > 0 && (
+                            <Link
+                              to={`/practica?modulo=${module.id}&tema=${t.id}`}
+                              className="text-blue-700 underline dark:text-blue-400"
+                            >
+                              Practicar
+                            </Link>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </details>
         );
       })}
