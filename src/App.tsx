@@ -3,21 +3,53 @@ import { NavLink, Route, Routes } from 'react-router-dom';
 import { useSettings } from './hooks/useSettings';
 import { useApplyTheme } from './hooks/useTheme';
 import { HomePage } from './features/home/HomePage';
-import { SyllabusPage } from './features/syllabus/SyllabusPage';
-import { PracticePage } from './features/practice/PracticePage';
-import { SettingsPage } from './features/settings/SettingsPage';
-import { MockPage } from './features/mock/MockPage';
-import { FailedPage } from './features/failed/FailedPage';
-import { ErrorsExamPage } from './features/failed/ErrorsExamPage';
-import { ReviewPage } from './features/review/ReviewPage';
-import { GeneratorsPage } from './features/generators/GeneratorsPage';
-import { ExercisePage } from './features/generators/ExercisePage';
-import { StatsPage } from './features/stats/StatsPage';
-import { PlanPage } from './features/plan/PlanPage';
-import { ReviewQuestionsPage } from './features/reviewq/ReviewQuestionsPage';
-import { DataPage } from './features/data/DataPage';
 
-// Code practice pulls in sql.js and its WebAssembly file: load it only when needed.
+// Every screen except the home page is loaded on demand to keep the first download small.
+const SyllabusPage = lazy(() =>
+  import('./features/syllabus/SyllabusPage').then((m) => ({ default: m.SyllabusPage })),
+);
+const PracticePage = lazy(() =>
+  import('./features/practice/PracticePage').then((m) => ({ default: m.PracticePage })),
+);
+const SettingsPage = lazy(() =>
+  import('./features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })),
+);
+const MockPage = lazy(() =>
+  import('./features/mock/MockPage').then((m) => ({ default: m.MockPage })),
+);
+const FailedPage = lazy(() =>
+  import('./features/failed/FailedPage').then((m) => ({ default: m.FailedPage })),
+);
+const ErrorsExamPage = lazy(() =>
+  import('./features/failed/ErrorsExamPage').then((m) => ({ default: m.ErrorsExamPage })),
+);
+const ReviewPage = lazy(() =>
+  import('./features/review/ReviewPage').then((m) => ({ default: m.ReviewPage })),
+);
+const GeneratorsPage = lazy(() =>
+  import('./features/generators/GeneratorsPage').then((m) => ({ default: m.GeneratorsPage })),
+);
+const ExercisePage = lazy(() =>
+  import('./features/generators/ExercisePage').then((m) => ({ default: m.ExercisePage })),
+);
+const StatsPage = lazy(() =>
+  import('./features/stats/StatsPage').then((m) => ({ default: m.StatsPage })),
+);
+const PlanPage = lazy(() =>
+  import('./features/plan/PlanPage').then((m) => ({ default: m.PlanPage })),
+);
+const ReviewQuestionsPage = lazy(() =>
+  import('./features/reviewq/ReviewQuestionsPage').then((m) => ({
+    default: m.ReviewQuestionsPage,
+  })),
+);
+const DataPage = lazy(() =>
+  import('./features/data/DataPage').then((m) => ({ default: m.DataPage })),
+);
+const PsychoPage = lazy(() =>
+  import('./features/psycho/PsychoPage').then((m) => ({ default: m.PsychoPage })),
+);
+// Code practice also pulls in sql.js and its WebAssembly file.
 const CodePage = lazy(() => import('./features/code/CodePage'));
 const SqlExercisePage = lazy(() => import('./features/code/SqlExercisePage'));
 const PaperExercisePage = lazy(() => import('./features/code/PaperExercisePage'));
@@ -31,6 +63,7 @@ const NAV = [
   { to: '/repaso', label: 'Repaso' },
   { to: '/ejercicios', label: 'Ejercicios' },
   { to: '/codigo', label: 'Código' },
+  { to: '/psicotecnico', label: 'Psicotécnico' },
   { to: '/plan', label: 'Plan' },
   { to: '/estadisticas', label: 'Estadísticas' },
   { to: '/revision', label: 'Revisión' },
@@ -82,6 +115,7 @@ export function App() {
             <Route path="/codigo" element={<CodePage />} />
             <Route path="/codigo/sql/:id" element={<SqlExercisePage />} />
             <Route path="/codigo/papel/:id" element={<PaperExercisePage />} />
+            <Route path="/psicotecnico" element={<PsychoPage />} />
             <Route path="/plan" element={<PlanPage />} />
             <Route path="/estadisticas" element={<StatsPage />} />
             <Route path="/revision" element={<ReviewQuestionsPage />} />

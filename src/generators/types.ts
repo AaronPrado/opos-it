@@ -43,8 +43,9 @@ export interface Generator {
   id: string;
   name: string;
   description: string;
-  moduleId: string;
-  topicId: string;
+  /** Syllabus module the exercise belongs to; absent for psychometric practice. */
+  moduleId?: string;
+  topicId?: string;
   variants: GeneratorVariant[];
   generate(seed: number, variant: string): Exercise;
 }

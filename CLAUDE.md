@@ -26,6 +26,8 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
 - Un generador nuevo implementa `Generator` (`src/generators/types.ts`), se registra en
   `src/generators/index.ts` y lleva tests que comprueben la respuesta con un cálculo
   independiente. Debe ser determinista: misma semilla, mismo ejercicio.
+- Todas las pantallas salvo la portada se cargan con `lazy()` en `src/App.tsx`; una pantalla
+  nueva debe seguir el mismo patrón.
 - Las tablas de Dexie se añaden con una nueva `version()` en `src/data/db.ts`; nunca se
   modifica una versión ya publicada.
 
@@ -77,13 +79,12 @@ src/features/                      pantallas
 
 ## Punto actual (26/11/2026)
 
-- Hechas y subidas las fases 1 a 5 en la rama `claude/hopeful-volta-t1ghtk` (175 tests, lint,
-  `validate:content` y build en verde).
-- La sincronización con Supabase está escrita y probada solo con tests unitarios: falta probarla
-  contra un proyecto real (crear el proyecto, ejecutar la migración y configurar `.env.local`).
-- **Siguiente: fase 6.** PWA instalable con modo sin conexión (vite-plugin-pwa, incluido el
-  `.wasm` de sql.js), dividir el bundle principal (~950 kB) en fragmentos, workflow de
-  despliegue en GitHub Pages (`GITHUB_PAGES=1` para `base: '/opos-it/'`, secrets
-  `VITE_SUPABASE_*`) y psicotécnico (series numéricas y de letras con tiempo).
-- Pendientes menores: enlaces exactos de la sección «Recursos» del README (edu.xunta.gal e INAP)
-  y revisión humana del banco semilla (195 preguntas sin verificar).
+- Hechas y subidas las seis fases del plan en la rama `claude/hopeful-volta-t1ghtk`.
+- Para publicar: fusionar en `main` y activar Pages con origen «GitHub Actions».
+- La sincronización con Supabase está probada solo con tests unitarios: falta probarla contra
+  un proyecto real (crear el proyecto, ejecutar la migración y configurar `.env.local`).
+- Pendientes: enlaces exactos de la sección «Recursos» del README (edu.xunta.gal e INAP),
+  revisión humana del banco semilla (195 preguntas sin verificar) y ampliar el banco con
+  preguntas oficiales.
+- Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
+  dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).

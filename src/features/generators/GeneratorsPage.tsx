@@ -22,7 +22,7 @@ export function GeneratorsPage() {
               <h2 className="font-semibold">{g.name}</h2>
               <p className="muted flex-1">{g.description}</p>
               <p className="muted">
-                {catalog.modulesById.get(g.moduleId)?.name} ·{' '}
+                {g.moduleId ? catalog.modulesById.get(g.moduleId)?.name : 'Psicotécnico'} ·{' '}
                 {mine.length ? `${ok} de ${mine.length} correctos` : 'Sin intentos'}
               </p>
               <Link to={`/ejercicios/${g.id}`} className="btn btn-primary self-start">

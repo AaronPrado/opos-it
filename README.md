@@ -184,6 +184,20 @@ Para consolidar las revisiones en el repositorio:
 npm run apply:review -- opos-it-revisiones.json
 ```
 
+## Psicotécnico
+
+Series numéricas (aritméticas, geométricas, de segundo orden, intercaladas, con operaciones
+alternas, tipo Fibonacci y de cuadrados o cubos) y de letras (salto fijo, saltos crecientes,
+intercaladas y dos saltos alternos, con el alfabeto español de 27 letras). En la página
+**Psicotécnico** se responden contra el reloj, y al final se ven los aciertos, el tiempo por
+serie y la explicación de los fallos. También están en **Ejercicios** para practicar sin tiempo.
+
+## Instalación en el móvil y uso sin conexión
+
+La aplicación es una PWA: desde el navegador del móvil, «Añadir a pantalla de inicio» (o
+«Instalar aplicación»). Después de la primera visita funciona sin conexión, incluida la práctica
+de SQL. Cuando se publica una versión nueva, se actualiza sola al volver a abrirla.
+
 ## Plan y estadísticas
 
 - **Plan semanal:** siete días a partir de hoy con el tiempo diario que elijas. Reparte la
@@ -243,6 +257,14 @@ npm run build            # compilación de producción
 ```
 
 La integración continua (GitHub Actions) ejecuta lint, formato, `validate:content`, tests y build.
+
+### Despliegue en GitHub Pages
+
+El workflow `.github/workflows/deploy.yml` publica la aplicación en
+`https://<usuario>.github.io/opos-it/` en cada push a `main` (o a mano, desde la pestaña Actions).
+Antes de la primera vez, en _Settings → Pages_ del repositorio, elige **GitHub Actions** como
+origen. Si usáis la sincronización, añade los _secrets_ `VITE_SUPABASE_URL` y
+`VITE_SUPABASE_ANON_KEY`; sin ellos la app se publica igual, solo en modo local.
 
 ### Dependencias
 
