@@ -1,8 +1,7 @@
 # opos-it
 
-Aplicación web para estudiar oposiciones y procesos selectivos de informática. El primer perfil
-de examen es la **convocatoria 4631 de Navantia (Ferrol): 5 plazas de Empleado/a de Informática
-Junior**, cuyo test se celebrará entre el 15 y el 28 de febrero de 2027.
+Aplicación web para estudiar oposiciones y procesos selectivos de informática. Materia basada en contenidos de
+DAM y DAW
 
 Funciona solo en el navegador: no hay cuentas ni servidor. El progreso se guarda en el propio
 navegador (IndexedDB).
