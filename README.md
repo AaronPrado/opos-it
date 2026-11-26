@@ -3,8 +3,9 @@
 Aplicación web para estudiar oposiciones y procesos selectivos de informática. Materia basada en contenidos de
 DAM y DAW
 
-Funciona solo en el navegador: no hay cuentas ni servidor. El progreso se guarda en el propio
-navegador (IndexedDB).
+Funciona en el navegador: el progreso se guarda en el propio navegador (IndexedDB) y no hace
+falta ninguna cuenta. De forma opcional, varias personas pueden compartir las revisiones y las
+preguntas importadas con Supabase (ver «Sincronización compartida»).
 
 ## Estado
 
