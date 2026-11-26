@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { LEITNER_BOXES, LEITNER_INTERVALS } from '../../domain/leitner';
 import { presentQuestion, type PresentedQuestion } from '../../domain/presentation';
 import { summarize, type QuizState } from '../../domain/quizSession';
@@ -18,6 +18,7 @@ type Stage =
   | { name: 'done'; state: QuizState };
 
 export function ReviewPage() {
+  const catalog = useCatalog();
   const cards = useLeitnerCards();
   const due = useDueCards();
   const { exam, settings } = useActiveProfile();

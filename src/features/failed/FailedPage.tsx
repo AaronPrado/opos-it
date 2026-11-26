@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { sortFailed, type FailedSort } from '../../domain/failedList';
 import { OPTION_LETTERS } from '../../domain/presentation';
 import { InlineMarkdown, Markdown } from '../../components/Markdown';
@@ -10,6 +10,7 @@ import { removeFailed } from '../../data/progress';
 import { useSettings } from '../../hooks/useSettings';
 
 export function FailedPage() {
+  const catalog = useCatalog();
   const entries = useFailed();
   const settings = useSettings();
   const [moduleId, setModuleId] = useState('');

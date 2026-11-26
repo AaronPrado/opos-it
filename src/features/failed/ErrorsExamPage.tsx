@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { buildErrorsExam } from '../../domain/failedList';
 import type { PresentedQuestion } from '../../domain/presentation';
 import { summarize, type FeedbackMode, type QuizState } from '../../domain/quizSession';
@@ -20,6 +20,7 @@ type Stage =
   | { name: 'done'; state: QuizState; results: RecordResult[] };
 
 export function ErrorsExamPage() {
+  const catalog = useCatalog();
   const entries = useFailed();
   const { exam, settings } = useActiveProfile();
   const recorder = useAnswerRecorder();
@@ -144,6 +145,7 @@ export function ErrorsExamPage() {
 }
 
 function QuestionList({ ids }: { ids: string[] }) {
+  const catalog = useCatalog();
   return (
     <ul className="list-disc space-y-1 pl-5 text-sm">
       {ids.map((id) => (

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useMemo } from 'react';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { profileModules } from '../../content/catalog';
 import { useActiveProfile } from '../../hooks/useSettings';
 import { useAnswers } from '../../hooks/useAnswers';
@@ -10,6 +10,7 @@ import { ErrorsExamButton } from '../../components/ErrorsExamButton';
 import { useDueCards } from '../../hooks/useProgress';
 
 export function HomePage() {
+  const catalog = useCatalog();
   const { exam, examDate, priorityOverrides } = useActiveProfile();
   const answers = useAnswers();
   const due = useDueCards();
@@ -72,6 +73,9 @@ export function HomePage() {
         </Link>
         <Link to="/practica" className="btn">
           Práctica por tema
+        </Link>
+        <Link to="/plan" className="btn">
+          Plan de la semana
         </Link>
       </section>
 

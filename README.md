@@ -150,9 +150,88 @@ material: cada persona aporta sus propios ficheros.
 2. Escribe una explicación propia.
 3. Ejecuta `npm run validate:content`.
 
-En la fase 5 se añadirá `scripts/import-questions.ts`, que convertirá un CSV sencillo
-(enunciado, A, B, C, D, correcta, módulo, tema, fuente) al formato JSON, y la importación
-desde la propia interfaz.
+También puedes partir de un **CSV** con las columnas `enunciado, A, B, C, D, correcta, módulo,
+tema, fuente, explicación` (la D vacía para preguntas de 3 opciones; `correcta` es A–D; `fuente`
+es `ia`, `propia` u `ORGANISMO AÑO NÚMERO`, por ejemplo `INAP 2019 12`). Admite comas o punto y
+coma y campos entre comillas.
+
+```bash
+npm run import:questions -- preguntas.csv           # muestra el JSON resultante
+```
+
+```bash
+npm run import:questions -- preguntas.csv --write   # lo añade a content/questions/<módulo>.json
+```
+
+Los ids se asignan solos a continuación del último de cada módulo. Si una fila no tiene
+explicación, el script la añade con la explicación vacía y `validate:content` fallará hasta que
+la escribas: no se puede subir una pregunta sin explicación.
+
+### Importar y exportar desde la aplicación
+
+En la página **Datos** se pueden importar preguntas en JSON o CSV sin tocar el código (se guardan
+en el navegador y, si hay sincronización, se comparten), exportar el banco en el formato de los
+ficheros del repositorio, y descargar o restaurar una copia de seguridad del progreso.
+
+### Revisar preguntas
+
+En la página **Revisión** cada persona revisa preguntas y las marca como verificadas (V),
+descartadas (X) o sin verificar (U), con una nota opcional. Las descartadas no salen en ningún
+test. Una pregunta de IA solo puede estar verificada si tiene una revisión con autor y fecha.
+Para consolidar las revisiones en el repositorio:
+
+```bash
+npm run apply:review -- opos-it-revisiones.json
+```
+
+## Plan y estadísticas
+
+- **Plan semanal:** siete días a partir de hoy con el tiempo diario que elijas. Reparte la
+  práctica según la prioridad de cada módulo multiplicada por su tasa de fallo, e incluye cada
+  día el repaso pendiente, el examen de errores en días alternos y un simulacro el sábado.
+- **Estadísticas:** racha de días, actividad de las últimas cuatro semanas, acierto por módulo y
+  por tema, evolución de la nota de los simulacros, tiempo medio por pregunta, preguntas
+  verificadas frente a pendientes, y resultados de ejercicios, SQL y modo papel.
+- **Cuenta atrás** en la portada y en el plan. La fecha del examen se cambia en Ajustes cuando
+  se publique la definitiva.
+
+## Sincronización compartida (opcional, Supabase)
+
+Sin configurar nada, la aplicación funciona entera en el navegador. Si queréis compartir entre
+varias personas las **revisiones** y las **preguntas importadas**, podéis usar un proyecto
+gratuito de [Supabase](https://supabase.com) (PostgreSQL gestionado). El progreso personal
+(respuestas, falladas, simulacros…) nunca se envía.
+
+1. Crea un proyecto en Supabase.
+2. En _SQL Editor_, ejecuta `supabase/migrations/0001_shared_content.sql` y después añade los
+   correos de las personas que pueden usarlo:
+
+   ```sql
+   insert into public.allowed_users (email) values ('persona1@example.com'), ('persona2@example.com');
+   ```
+
+3. En _Authentication → Users_, **invita** a esas mismas personas. La app solo envía enlaces de
+   acceso a usuarios ya existentes, así que nadie más puede registrarse.
+4. En _Authentication → URL Configuration_, añade la URL donde se publica la app (por ejemplo,
+   `https://<usuario>.github.io/opos-it/` y `http://localhost:5173/` para desarrollo).
+5. Crea un fichero `.env.local` (no se sube al repositorio) con la URL y la clave pública
+   (_anon key_) del proyecto:
+
+   ```
+   VITE_SUPABASE_URL=https://xxxx.supabase.co
+   VITE_SUPABASE_ANON_KEY=eyJ...
+   ```
+
+   Para el despliegue en GitHub Pages, guarda esos dos valores como _secrets_ del repositorio
+   con los mismos nombres.
+
+6. En la página **Datos**, introduce tu correo, abre el enlace que recibes y pulsa
+   «Sincronizar ahora». Las revisiones se envían también automáticamente al hacerlas.
+
+La clave _anon_ es pública por diseño: lo que protege los datos son las políticas RLS de la
+migración, que solo dejan leer y escribir a los correos de `allowed_users`. El plan gratuito
+pausa el proyecto tras unos días sin uso; se reactiva desde el panel y, mientras tanto, la app
+sigue funcionando en local.
 
 ## Desarrollo
 

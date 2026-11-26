@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { PRIORITY_LABELS, profileModules } from '../../content/catalog';
 import { mockDistribution, mockPools } from '../../domain/mock';
 import type { MockConfig } from '../../data/settings';
@@ -14,6 +14,7 @@ const STATUS_LABELS: [QuestionStatus, string][] = [
 ];
 
 export function MockSetup({ onStart }: { onStart: (config: MockConfig) => void }) {
+  const catalog = useCatalog();
   const { exam, settings, priorityOverrides } = useActiveProfile();
   const pModules = profileModules(catalog, exam, priorityOverrides);
   const initial: MockConfig = settings.mockConfigs[exam.id] ?? {

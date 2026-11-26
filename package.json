@@ -14,9 +14,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "validate:content": "tsx scripts/validate-content.ts"
+    "validate:content": "tsx scripts/validate-content.ts",
+    "import:questions": "tsx scripts/import-questions.ts",
+    "apply:review": "tsx scripts/apply-review.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "prismjs": "^1.30.0",

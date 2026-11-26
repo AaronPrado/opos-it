@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { profileModules } from '../../content/catalog';
 import { buildMock } from '../../domain/mock';
 import type { PresentedQuestion } from '../../domain/presentation';
@@ -26,6 +26,7 @@ type Stage =
   | { name: 'done'; state: QuizState; config: MockConfig };
 
 export function MockPage() {
+  const catalog = useCatalog();
   const { exam, priorityOverrides } = useActiveProfile();
   const recorder = useAnswerRecorder();
   const [stage, setStage] = useState<Stage>({ name: 'setup' });

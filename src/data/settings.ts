@@ -24,6 +24,10 @@ export const AppSettingsSchema = z.object({
   errorsExitStreak: z.number().int().min(1).max(10).default(2),
   /** Per profile: last mock configuration used. */
   mockConfigs: z.record(z.string(), MockConfigSchema).default({}),
+  /** Name shown on question reviews. */
+  reviewerName: z.string().max(60).default(''),
+  /** Study minutes per day used by the weekly plan. */
+  minutesPerDay: z.number().int().min(15).max(600).default(90),
   /** Per profile and module: user priority. */
   priorityOverrides: z.record(z.string(), z.record(z.string(), PrioritySchema)).default({}),
 });

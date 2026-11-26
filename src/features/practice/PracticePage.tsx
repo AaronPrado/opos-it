@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { filterQuestions, pickQuestions } from '../../domain/selection';
 import { presentQuestion, type PresentedQuestion } from '../../domain/presentation';
 import { summarize, type QuizState } from '../../domain/quizSession';
@@ -17,6 +17,7 @@ type Stage =
   | { name: 'done'; state: QuizState };
 
 export function PracticePage() {
+  const catalog = useCatalog();
   const [params] = useSearchParams();
   const { exam, settings } = useActiveProfile();
   const [stage, setStage] = useState<Stage>({ name: 'setup' });

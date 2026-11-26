@@ -12,6 +12,10 @@ import { ErrorsExamPage } from './features/failed/ErrorsExamPage';
 import { ReviewPage } from './features/review/ReviewPage';
 import { GeneratorsPage } from './features/generators/GeneratorsPage';
 import { ExercisePage } from './features/generators/ExercisePage';
+import { StatsPage } from './features/stats/StatsPage';
+import { PlanPage } from './features/plan/PlanPage';
+import { ReviewQuestionsPage } from './features/reviewq/ReviewQuestionsPage';
+import { DataPage } from './features/data/DataPage';
 
 // Code practice pulls in sql.js and its WebAssembly file: load it only when needed.
 const CodePage = lazy(() => import('./features/code/CodePage'));
@@ -27,6 +31,10 @@ const NAV = [
   { to: '/repaso', label: 'Repaso' },
   { to: '/ejercicios', label: 'Ejercicios' },
   { to: '/codigo', label: 'Código' },
+  { to: '/plan', label: 'Plan' },
+  { to: '/estadisticas', label: 'Estadísticas' },
+  { to: '/revision', label: 'Revisión' },
+  { to: '/datos', label: 'Datos' },
   { to: '/ajustes', label: 'Ajustes' },
 ];
 
@@ -41,7 +49,7 @@ export function App() {
       </a>
       <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <nav
-          className="mx-auto flex max-w-4xl flex-wrap items-center gap-1 px-4 py-2"
+          className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 py-2 whitespace-nowrap"
           aria-label="Principal"
         >
           <span className="mr-4 font-semibold">opos-it</span>
@@ -59,7 +67,7 @@ export function App() {
           ))}
         </nav>
       </header>
-      <main id="main" className="mx-auto max-w-4xl px-4 py-6">
+      <main id="main" className="mx-auto max-w-5xl px-4 py-6">
         <Suspense fallback={<p className="muted">Cargando…</p>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -74,6 +82,10 @@ export function App() {
             <Route path="/codigo" element={<CodePage />} />
             <Route path="/codigo/sql/:id" element={<SqlExercisePage />} />
             <Route path="/codigo/papel/:id" element={<PaperExercisePage />} />
+            <Route path="/plan" element={<PlanPage />} />
+            <Route path="/estadisticas" element={<StatsPage />} />
+            <Route path="/revision" element={<ReviewQuestionsPage />} />
+            <Route path="/datos" element={<DataPage />} />
             <Route path="/ajustes" element={<SettingsPage />} />
             <Route path="*" element={<p>Página no encontrada.</p>} />
           </Routes>

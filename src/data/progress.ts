@@ -117,6 +117,7 @@ export async function recordExercise(
   await db.exercises.add({ ...attempt, at: now.toISOString() });
 }
 
+/** Deletes personal progress. Reviews and imported questions are content, so they are kept. */
 export async function resetProgress(db: OposDb): Promise<void> {
   const tables = [db.answers, db.sessions, db.failed, db.leitner, db.exercises, db.paperAttempts];
   await db.transaction('rw', tables, async () => {

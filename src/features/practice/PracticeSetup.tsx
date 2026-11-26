@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { toggle } from '../../domain/list';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { profileModules } from '../../content/catalog';
 import { filterQuestions, topicKey, type QuestionFilter } from '../../domain/selection';
 import type { QuestionStatus } from '../../schemas/content';
@@ -26,6 +26,7 @@ export function PracticeSetup({
   initialTopic?: string;
   onStart: (config: PracticeConfig) => void;
 }) {
+  const catalog = useCatalog();
   const { exam, priorityOverrides } = useActiveProfile();
   const modules = profileModules(catalog, exam, priorityOverrides).map((m) => m.module);
   const [moduleIds, setModuleIds] = useState<string[]>(initialModule ? [initialModule] : []);

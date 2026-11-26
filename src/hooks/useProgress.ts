@@ -2,13 +2,14 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../data/db';
 import type { FailedEntry } from '../domain/failedList';
 import { dueCards, type LeitnerCard } from '../domain/leitner';
-import { catalog } from '../content/appCatalog';
+import { useCatalog } from './useCatalog';
 
 const NO_FAILED: FailedEntry[] = [];
 const NO_CARDS: LeitnerCard[] = [];
 
 /** Failed list, restricted to questions that still exist and are not discarded. */
 export function useFailed(): FailedEntry[] {
+  const catalog = useCatalog();
   const all = useLiveQuery(() => db.failed.toArray(), [], NO_FAILED);
   return all.filter((e) => {
     const q = catalog.questionsById.get(e.questionId);
@@ -22,6 +23,7 @@ export function useLeitnerCards(): LeitnerCard[] {
 
 /** Cards due today that still exist in the catalog. */
 export function useDueCards(): LeitnerCard[] {
+  const catalog = useCatalog();
   const cards = useLeitnerCards();
   return dueCards(
     cards.filter((c) => {

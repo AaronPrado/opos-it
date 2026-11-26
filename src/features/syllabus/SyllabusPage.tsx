@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useMemo } from 'react';
-import { catalog } from '../../content/appCatalog';
+import { useCatalog } from '../../hooks/useCatalog';
 import { PRIORITY_LABELS, profileModules } from '../../content/catalog';
 import { PRIORITIES, type Priority } from '../../schemas/content';
 import { saveSettings, useActiveProfile } from '../../hooks/useSettings';
@@ -8,6 +8,7 @@ import { useAnswers } from '../../hooks/useAnswers';
 import { accuracyIndex, formatRate } from '../../domain/stats';
 
 export function SyllabusPage() {
+  const catalog = useCatalog();
   const { exam, priorityOverrides } = useActiveProfile();
   const answers = useAnswers();
   const stats = useMemo(() => accuracyIndex(answers), [answers]);

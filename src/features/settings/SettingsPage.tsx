@@ -138,8 +138,8 @@ export function SettingsPage() {
       <section className="card space-y-3">
         <h2 className="font-semibold">Datos</h2>
         <p className="muted">
-          El progreso se guarda solo en este navegador (IndexedDB). La copia de seguridad llegará en
-          la fase 5.
+          El progreso se guarda solo en este navegador (IndexedDB). La copia de seguridad, la
+          importación y la exportación están en la página Datos.
         </p>
         <button
           type="button"

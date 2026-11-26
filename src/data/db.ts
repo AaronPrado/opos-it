@@ -2,6 +2,8 @@ import Dexie, { type Table } from 'dexie';
 import type { Confidence } from '../domain/quizSession';
 import type { FailedEntry } from '../domain/failedList';
 import type { LeitnerCard } from '../domain/leitner';
+import type { ReviewRecord } from '../content/overlay';
+import type { Question } from '../schemas/content';
 
 export type StudyMode = 'practice' | 'mock' | 'review' | 'errors';
 
@@ -67,6 +69,20 @@ export interface PaperAttempt {
   at: string;
 }
 
+export interface StoredReview extends ReviewRecord {
+  id?: number;
+  /** True once the review has been sent to the shared backend. */
+  synced?: boolean;
+}
+
+export interface LocalQuestion {
+  id: string;
+  moduleId: string;
+  question: Question;
+  importedAt: string;
+  synced?: boolean;
+}
+
 export interface SettingRecord {
   key: string;
   value: unknown;
@@ -80,6 +96,8 @@ export class OposDb extends Dexie {
   leitner!: Table<LeitnerCard, string>;
   exercises!: Table<ExerciseAttempt, number>;
   paperAttempts!: Table<PaperAttempt, number>;
+  reviews!: Table<StoredReview, number>;
+  localQuestions!: Table<LocalQuestion, string>;
 
   constructor(name = 'opos-it') {
     super(name);
@@ -97,6 +115,10 @@ export class OposDb extends Dexie {
     });
     this.version(4).stores({
       paperAttempts: '++id, exerciseId, at',
+    });
+    this.version(5).stores({
+      reviews: '++id, questionId, at',
+      localQuestions: 'id, moduleId',
     });
   }
 }

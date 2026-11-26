@@ -11,6 +11,12 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
   Tailwind con las clases de `src/index.css` (`btn`, `card`, `input`, `muted`, `kbd`).
 - TypeScript estricto. La lógica va en funciones puras en `src/domain/` y se prueba con Vitest;
   los componentes solo orquestan.
+- Los componentes obtienen las preguntas con `useCatalog()`: incluye las preguntas importadas y
+  aplica las revisiones. El `catalog` estático de `appCatalog.ts` solo sirve para módulos y
+  perfiles, o para saber qué hay en el repositorio.
+- El backend (Supabase) es opcional y solo guarda contenido compartido (revisiones y preguntas
+  importadas). El progreso personal nunca sale del navegador. Sin `VITE_SUPABASE_*` la app debe
+  funcionar igual.
 - Toda respuesta a una pregunta de test, en cualquier modo, se guarda con `recordAnswer`
   (`src/data/progress.ts`). Es el punto único donde se engancharán la lista de falladas y el
   repaso espaciado.
@@ -32,6 +38,8 @@ npm run lint              # ESLint
 npm run format            # Prettier
 npm run validate:content  # valida content/ (también en CI)
 npm run build             # tsc -b && vite build
+npm run import:questions -- f.csv [--write]   # CSV -> preguntas
+npm run apply:review -- revisiones.json       # aplica revisiones exportadas desde la app
 ```
 
 ## Estructura
@@ -46,7 +54,8 @@ src/schemas/                       esquemas Zod (compartidos por la app y los sc
 src/content/                       validación y carga del catálogo
 src/domain/                        lógica pura: azar, selección, sesión de test, nota, falladas, Leitner, simulacro
 src/generators/                    generadores deterministas de ejercicios (semilla -> enunciado, respuesta y solución)
-src/data/                          Dexie (IndexedDB), ajustes y progreso
+src/data/                          Dexie (IndexedDB), ajustes, progreso, copia de seguridad y sincronización
+supabase/migrations/               esquema y políticas RLS del backend opcional
 src/components/                    QuizRunner, QuizReview, Markdown con resaltado (Prism)
 src/features/                      pantallas
 ```
