@@ -1,0 +1,342 @@
+{
+  "moduleId": "psp",
+  "questions": [
+    {
+      "id": "psp-001",
+      "moduleId": "psp",
+      "topicId": "procesos-hilos",
+      "stem": "¿Qué comparten entre sí los hilos de un mismo proceso?",
+      "options": [
+        "Nada: cada hilo tiene su propio espacio de memoria",
+        "Solo la pila de llamadas",
+        "El espacio de memoria del proceso (montículo o *heap*, código y datos globales), aunque cada hilo tiene su propia pila y sus propios registros",
+        "Solo los registros de la CPU"
+      ],
+      "correct": 2,
+      "explanation": "Los hilos son flujos de ejecución dentro de un mismo proceso. Comparten la memoria y los recursos, como los ficheros abiertos, y por eso pueden comunicarse con facilidad, pero también necesitan sincronizarse. Cada hilo mantiene su pila, su contador de programa y sus registros. Tener espacios de memoria separados es lo que distingue a los procesos.",
+      "difficulty": 1,
+      "tags": [
+        "hilos",
+        "memoria"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-002",
+      "moduleId": "psp",
+      "topicId": "procesos-hilos",
+      "stem": "¿Qué clase de Java permite lanzar un proceso externo y configurar su directorio de trabajo, sus variables de entorno y sus redirecciones?",
+      "options": [
+        "`Thread`",
+        "`ExecutorService`",
+        "`ProcessHandle`",
+        "`ProcessBuilder`"
+      ],
+      "correct": 3,
+      "explanation": "`ProcessBuilder` configura el comando, el directorio (`directory`), el entorno (`environment`) y las redirecciones (`redirectOutput` y otras), y lo lanza con `start()`, que devuelve un `Process`. `Thread` y `ExecutorService` trabajan con hilos dentro de la JVM. `ProcessHandle`, desde Java 9, sirve para consultar y gestionar procesos ya existentes, pero no para crearlos.",
+      "difficulty": 2,
+      "tags": [
+        "processbuilder"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-003",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "¿Qué diferencia hay entre llamar a `hilo.start()` y a `hilo.run()` sobre un objeto `Thread`?",
+      "options": [
+        "`start()` crea un hilo nuevo que ejecuta `run()`; llamar a `run()` directamente lo ejecuta en el hilo actual",
+        "No hay diferencia",
+        "`run()` crea el hilo y `start()` lo detiene",
+        "`start()` solo funciona si se ha implementado `Runnable`"
+      ],
+      "correct": 0,
+      "explanation": "Si se llama a `run()` directamente, se ejecuta como cualquier otro método, de forma síncrona y sin concurrencia. `start()` pide a la JVM que cree un hilo nuevo y ejecute `run()` en él, y solo se puede llamar una vez por objeto (una segunda llamada lanza `IllegalThreadStateException`). Funciona igual heredando de `Thread` que pasando un `Runnable`.",
+      "difficulty": 1,
+      "tags": [
+        "thread",
+        "start-run"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-004",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "¿Qué cerrojo (monitor) adquiere un método `static synchronized`?",
+      "options": [
+        "El de la instancia `this`",
+        "El del objeto `Class` de la clase",
+        "El de todos los objetos de la clase",
+        "Ninguno: `static` y `synchronized` no se pueden combinar"
+      ],
+      "correct": 1,
+      "explanation": "Un método de instancia `synchronized` bloquea `this`, y uno `static synchronized` bloquea `MiClase.class`. Son cerrojos distintos, así que un método estático y uno de instancia sincronizados pueden ejecutarse a la vez. No bloquea todas las instancias, y la combinación de modificadores es válida.",
+      "difficulty": 2,
+      "tags": [
+        "synchronized"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-005",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "¿Qué ocurre si un hilo llama a `obj.wait()` sin tener el monitor de `obj` (fuera de un bloque `synchronized (obj)`)?",
+      "options": [
+        "El hilo espera indefinidamente",
+        "No compila",
+        "Se lanza `IllegalMonitorStateException`",
+        "La llamada se ignora"
+      ],
+      "correct": 2,
+      "explanation": "`wait()`, `notify()` y `notifyAll()` exigen tener el monitor del objeto; si no se tiene, la JVM lanza `IllegalMonitorStateException`, que es una excepción no comprobada. El error no lo detecta el compilador, sino la ejecución. Al llamar a `wait()` correctamente, el hilo libera el monitor y queda esperando.",
+      "difficulty": 2,
+      "tags": [
+        "wait-notify"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-006",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "¿Qué hace `shutdown()` sobre un `ExecutorService`?",
+      "options": [
+        "Interrumpe inmediatamente todas las tareas en ejecución",
+        "Espera a que terminen todas las tareas antes de devolver el control",
+        "Reinicia el *pool* de hilos",
+        "Deja de aceptar tareas nuevas, pero termina las que ya se habían enviado"
+      ],
+      "correct": 3,
+      "explanation": "Después de `shutdown()`, las tareas pendientes y en curso se completan, pero enviar una nueva provoca `RejectedExecutionException`. `shutdownNow()` intenta interrumpir las tareas en ejecución y devuelve las pendientes. Para esperar a que terminen hay que llamar a `awaitTermination(...)`, porque `shutdown()` vuelve enseguida.",
+      "difficulty": 2,
+      "tags": [
+        "executors"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-007",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "Varios hilos ejecutan `contador++` sobre un atributo `volatile int contador`. ¿Es correcto el resultado final?",
+      "options": [
+        "No siempre: `volatile` garantiza la visibilidad, pero `contador++` no es atómico; hay que usar `AtomicInteger` o sincronización",
+        "Sí, porque `volatile` hace atómicas todas las operaciones",
+        "Sí, porque los `int` siempre se incrementan de forma atómica",
+        "No compila, porque `volatile` no se puede usar con `int`"
+      ],
+      "correct": 0,
+      "explanation": "`contador++` son tres pasos: leer, sumar y escribir. Dos hilos pueden leer el mismo valor y perder un incremento. `volatile` solo garantiza que cada lectura vea la última escritura y evita ciertas reordenaciones. La solución es usar `AtomicInteger.incrementAndGet()`, `synchronized` o un `Lock`.",
+      "difficulty": 3,
+      "tags": [
+        "volatile",
+        "atomicidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-008",
+      "moduleId": "psp",
+      "topicId": "problemas",
+      "stem": "Dos hilos ejecutan cada uno 1000 veces `n++` sobre la misma variable compartida, sin ninguna sincronización y partiendo de 0. ¿Qué valor puede tener `n` al terminar ambos?",
+      "options": [
+        "Siempre 2000",
+        "Cualquier valor de 2 a 2000; con frecuencia será menor que 2000",
+        "Siempre 1000",
+        "Siempre 0, porque las escrituras se anulan"
+      ],
+      "correct": 1,
+      "explanation": "Es una condición de carrera: los incrementos que se solapan se pierden, y el resultado no es determinista. Puede salir 2000 en una ejecución y menos en otra, así que no se puede garantizar. El mínimo teórico es 2, por un entrelazado muy concreto, pero lo que se suele observar son valores algo menores que 2000.",
+      "difficulty": 2,
+      "tags": [
+        "condicion-de-carrera"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-009",
+      "moduleId": "psp",
+      "topicId": "problemas",
+      "stem": "¿Cuál es una técnica habitual para **prevenir** interbloqueos cuando varios hilos necesitan varios cerrojos?",
+      "options": [
+        "Añadir más hilos",
+        "Usar variables `volatile` en lugar de cerrojos",
+        "Que todos los hilos adquieran los cerrojos siempre en el mismo orden global",
+        "Aumentar la prioridad de los hilos"
+      ],
+      "correct": 2,
+      "explanation": "Un orden global de adquisición rompe la espera circular, una de las cuatro condiciones de Coffman. También ayuda usar `tryLock` con tiempo de espera. Añadir hilos o cambiar sus prioridades no elimina el ciclo, y `volatile` no proporciona exclusión mutua.",
+      "difficulty": 2,
+      "tags": [
+        "interbloqueo",
+        "prevencion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-010",
+      "moduleId": "psp",
+      "topicId": "sockets",
+      "stem": "En un servidor TCP en Java, ¿qué hace `serverSocket.accept()`?",
+      "options": [
+        "Bloquea el hilo hasta que llega una conexión y devuelve un `Socket` para comunicarse con ese cliente",
+        "Envía datos a todos los clientes conectados",
+        "Abre el puerto y vuelve inmediatamente",
+        "Acepta datagramas UDP"
+      ],
+      "correct": 0,
+      "explanation": "`accept()` es bloqueante. Devuelve un `Socket` nuevo por cada cliente, y lo habitual es atender cada uno en un hilo o en un *pool* para poder seguir aceptando conexiones. El puerto se abre al crear el `ServerSocket`, no con `accept()`, y para UDP se usa `DatagramSocket`.",
+      "difficulty": 1,
+      "tags": [
+        "tcp",
+        "serversocket"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-011",
+      "moduleId": "psp",
+      "topicId": "sockets",
+      "stem": "¿Qué característica tiene la comunicación UDP frente a la TCP?",
+      "options": [
+        "Garantiza la entrega y el orden",
+        "Necesita establecer una conexión con un *handshake* en tres pasos",
+        "Solo puede usarse dentro de una red local",
+        "No es orientada a conexión y no garantiza la entrega ni el orden de los datagramas"
+      ],
+      "correct": 3,
+      "explanation": "UDP envía datagramas independientes sin confirmación. Es más ligero y tiene menos latencia, por eso lo usan DNS, la voz sobre IP o los juegos en red. En Java se programa con `DatagramSocket` y `DatagramPacket`. La entrega fiable, el orden y el *three-way handshake* son propios de TCP, y UDP funciona en cualquier red IP.",
+      "difficulty": 1,
+      "tags": [
+        "udp"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-012",
+      "moduleId": "psp",
+      "topicId": "servicios",
+      "stem": "¿Qué protocolo de transporte y qué puerto usa SSH por defecto?",
+      "options": [
+        "TCP 23",
+        "UDP 22",
+        "TCP 22",
+        "TCP 21"
+      ],
+      "correct": 2,
+      "explanation": "SSH escucha en el puerto TCP 22. El 23 es Telnet, que transmite en claro, y el 21 es el canal de control de FTP. SSH funciona sobre TCP porque necesita un canal fiable.",
+      "difficulty": 1,
+      "tags": [
+        "puertos",
+        "ssh"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-013",
+      "moduleId": "psp",
+      "topicId": "seguridad",
+      "stem": "¿Qué propiedad caracteriza a una función hash criptográfica como SHA-256?",
+      "options": [
+        "Se puede invertir con la clave adecuada",
+        "Es unidireccional: a partir del resumen no se puede obtener en la práctica la entrada original",
+        "La longitud del resumen depende de la longitud del mensaje",
+        "Sirve para cifrar datos de forma confidencial"
+      ],
+      "correct": 1,
+      "explanation": "Una función hash produce un resumen de longitud fija (256 bits en SHA-256) y debe ser resistente a preimágenes y a colisiones. No usa clave ni es reversible, así que no cifra: sirve para verificar la integridad o, con *salt* y algoritmos lentos como bcrypt o Argon2, para almacenar contraseñas. MD5 y SHA-1 ya no se consideran seguros frente a colisiones.",
+      "difficulty": 1,
+      "tags": [
+        "hash"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-014",
+      "moduleId": "psp",
+      "topicId": "seguridad",
+      "stem": "Con criptografía asimétrica, Ana quiere enviar a Luis un mensaje que solo pueda leer Luis. ¿Con qué clave debe cifrarlo?",
+      "options": [
+        "Con la clave pública de Luis",
+        "Con la clave privada de Ana",
+        "Con la clave pública de Ana",
+        "Con la clave privada de Luis"
+      ],
+      "correct": 0,
+      "explanation": "Lo que se cifra con la clave pública de Luis solo se descifra con su clave privada, que únicamente tiene él, y así se consigue la confidencialidad. Si Ana usara su propia clave privada estaría **firmando** (autenticidad e integridad), porque cualquiera podría verificarlo con la pública de Ana. Ana no tiene la clave privada de Luis.",
+      "difficulty": 2,
+      "tags": [
+        "asimetrica",
+        "firma"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "psp-015",
+      "moduleId": "psp",
+      "topicId": "seguridad",
+      "stem": "¿Cuál de los siguientes algoritmos es de cifrado **simétrico**?",
+      "options": [
+        "RSA",
+        "ECDSA",
+        "Diffie-Hellman",
+        "AES"
+      ],
+      "correct": 3,
+      "explanation": "AES usa la misma clave para cifrar y descifrar. RSA es asimétrico (sirve para cifrar y para firmar), ECDSA es un algoritmo de firma con curvas elípticas y Diffie-Hellman es un protocolo de intercambio de claves, no un algoritmo de cifrado. En la práctica, TLS usa criptografía asimétrica para acordar una clave y AES para cifrar los datos.",
+      "difficulty": 1,
+      "tags": [
+        "simetrica"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

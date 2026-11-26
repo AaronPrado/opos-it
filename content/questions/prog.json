@@ -1,0 +1,575 @@
+{
+  "moduleId": "prog",
+  "questions": [
+    {
+      "id": "prog-001",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nSystem.out.println(7 / 2 + 7 % 2);\n```",
+      "options": [
+        "`4.5`",
+        "`3`",
+        "`5`",
+        "`4`"
+      ],
+      "correct": 3,
+      "explanation": "Los dos operandos de `7 / 2` son `int`, así que la división es entera y da 3. `7 % 2` es el resto, 1, y 3 + 1 = 4. Para obtener 3.5 haría falta al menos un operando decimal, por ejemplo `7 / 2.0`.",
+      "difficulty": 1,
+      "tags": [
+        "operadores",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-002",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nString a = \"hola\";\nString b = new String(\"hola\");\nSystem.out.println((a == b) + \" \" + a.equals(b));\n```",
+      "options": [
+        "`true true`",
+        "`true false`",
+        "`false true`",
+        "`false false`"
+      ],
+      "correct": 2,
+      "explanation": "`==` compara referencias. `a` apunta al literal del *pool* de cadenas y `new String` crea un objeto distinto, así que `a == b` es `false`. `equals` compara el contenido y da `true`. Por eso las cadenas se comparan siempre con `equals`.",
+      "difficulty": 2,
+      "tags": [
+        "string",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-003",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint[] v = new int[3];\nSystem.out.println(v[1]);\n```",
+      "options": [
+        "`null`",
+        "`0`",
+        "No compila: el array no está inicializado",
+        "Un valor indeterminado"
+      ],
+      "correct": 1,
+      "explanation": "Al crear un array con `new`, sus elementos toman el valor por defecto de su tipo: 0 para los numéricos, `false` para `boolean`, `'\\u0000'` para `char` y `null` para las referencias. Las variables locales sí deben inicializarse antes de usarse, pero los elementos de un array siempre tienen valor.",
+      "difficulty": 1,
+      "tags": [
+        "arrays",
+        "valores-por-defecto"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-004",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint n = 2;\nswitch (n) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\");\n    case 3: System.out.print(\"C\"); break;\n    default: System.out.print(\"D\");\n}\n```",
+      "options": [
+        "`BC`",
+        "`B`",
+        "`BCD`",
+        "`ABC`"
+      ],
+      "correct": 0,
+      "explanation": "Se entra por `case 2` e imprime B. Como no hay `break`, la ejecución «cae» (*fall-through*) en `case 3`, imprime C y se detiene en su `break`. Por eso no llega a `default`. Con el `switch` de flechas (`case 2 ->`, Java 14 o posterior) no hay caída.",
+      "difficulty": 2,
+      "tags": [
+        "switch",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-005",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nString s = \"java\";\ns.toUpperCase();\nSystem.out.println(s);\n```",
+      "options": [
+        "`JAVA`",
+        "`Java`",
+        "No compila",
+        "`java`"
+      ],
+      "correct": 3,
+      "explanation": "Los `String` son inmutables: `toUpperCase()` devuelve una cadena nueva y no modifica la original. Como el resultado no se asigna a nada, `s` sigue valiendo \"java\". Para cambiarlo habría que escribir `s = s.toUpperCase();`.",
+      "difficulty": 1,
+      "tags": [
+        "string",
+        "inmutabilidad",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-006",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint x = Integer.MAX_VALUE;\nx++;\nSystem.out.println(x == Integer.MIN_VALUE);\n```",
+      "options": [
+        "`false`",
+        "Lanza `ArithmeticException`",
+        "`true`",
+        "No compila"
+      ],
+      "correct": 2,
+      "explanation": "La aritmética de `int` en Java no comprueba el desbordamiento: al sumar 1 a 2147483647, el valor pasa a −2147483648, que es `Integer.MIN_VALUE`. No se lanza ninguna excepción. Si se quiere detectar, hay que usar `Math.addExact`, que sí lanza `ArithmeticException`.",
+      "difficulty": 2,
+      "tags": [
+        "desbordamiento",
+        "tipos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-007",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nclass A { String f() { return \"A\"; } }\nclass B extends A { @Override String f() { return \"B\"; } }\n\nA x = new B();\nSystem.out.println(x.f());\n```",
+      "options": [
+        "`A`",
+        "`B`",
+        "`AB`",
+        "No compila: `x` es de tipo `A`"
+      ],
+      "correct": 1,
+      "explanation": "Con la ligadura dinámica, el método que se ejecuta depende del tipo real del objeto (`B`), no del tipo declarado de la variable (`A`). Esto es polimorfismo. Compila porque `f()` existe en `A`.",
+      "difficulty": 1,
+      "tags": [
+        "polimorfismo",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-008",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nclass Contador {\n    static int total = 0;\n    int propio = 0;\n    Contador() { total++; propio++; }\n}\n\nContador a = new Contador();\nContador b = new Contador();\nSystem.out.println(Contador.total + \" \" + b.propio);\n```",
+      "options": [
+        "`2 1`",
+        "`1 1`",
+        "`2 2`",
+        "`1 2`"
+      ],
+      "correct": 0,
+      "explanation": "Un atributo `static` pertenece a la clase y lo comparten todas las instancias, así que después de dos constructores `total` vale 2. `propio` es de instancia: cada objeto tiene el suyo, que empieza en 0 y se incrementa una sola vez.",
+      "difficulty": 2,
+      "tags": [
+        "static",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-009",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "¿Cuál de las siguientes afirmaciones sobre las clases abstractas en Java es correcta?",
+      "options": [
+        "Deben tener al menos un método abstracto",
+        "No pueden tener atributos",
+        "Una clase puede extender varias clases abstractas",
+        "Pueden tener constructores, aunque no se pueden instanciar directamente"
+      ],
+      "correct": 3,
+      "explanation": "El constructor de una clase abstracta lo invocan las subclases con `super(...)`. Una clase puede ser abstracta sin tener métodos abstractos, puede tener atributos y métodos concretos, y en Java solo hay herencia simple de clases (la herencia múltiple se consigue con interfaces).",
+      "difficulty": 2,
+      "tags": [
+        "clases-abstractas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-010",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Desde Java 8, ¿qué puede contener una interfaz?",
+      "options": [
+        "Atributos de instancia modificables",
+        "Métodos `default` con implementación y métodos `static`",
+        "Constructores",
+        "Métodos abstractos `protected`"
+      ],
+      "correct": 1,
+      "explanation": "Desde Java 8 las interfaces admiten métodos `default` y `static`, y desde Java 9 también métodos `private`. Sus atributos son siempre `public static final` (constantes), no tienen constructores y sus métodos abstractos son implícitamente `public`.",
+      "difficulty": 2,
+      "tags": [
+        "interfaces"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-011",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nstatic void cambiar(int[] v) {\n    v[0] = 99;\n    v = new int[]{1};\n}\n\nint[] a = {5};\ncambiar(a);\nSystem.out.println(a[0]);\n```",
+      "options": [
+        "`5`",
+        "`1`",
+        "`99`",
+        "Lanza `NullPointerException`"
+      ],
+      "correct": 2,
+      "explanation": "Java pasa siempre los argumentos por valor; en el caso de un objeto, se copia la referencia. `v[0] = 99` modifica el mismo array al que apunta `a`. En cambio, `v = new int[]{1}` solo cambia la copia local de la referencia, y `a` no se ve afectado. Por eso se imprime 99.",
+      "difficulty": 3,
+      "tags": [
+        "paso-por-valor",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-012",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nclass A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }\n\nnew B();\n```",
+      "options": [
+        "`B`",
+        "`BA`",
+        "`A`",
+        "`AB`"
+      ],
+      "correct": 3,
+      "explanation": "Todo constructor empieza llamando al de la superclase: si no se escribe `super(...)`, el compilador añade `super()`. Por eso primero se ejecuta el constructor de `A` y después el cuerpo del de `B`.",
+      "difficulty": 2,
+      "tags": [
+        "herencia",
+        "constructores",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-013",
+      "moduleId": "prog",
+      "topicId": "excepciones",
+      "stem": "¿Cuál de las siguientes es una excepción **comprobada** (*checked*) en Java?",
+      "options": [
+        "`IOException`",
+        "`NullPointerException`",
+        "`ArithmeticException`",
+        "`ArrayIndexOutOfBoundsException`"
+      ],
+      "correct": 0,
+      "explanation": "Las excepciones comprobadas heredan de `Exception` pero no de `RuntimeException`, y el compilador obliga a capturarlas o a declararlas con `throws`. `IOException` es una de ellas. Las otras tres heredan de `RuntimeException`, así que no son comprobadas.",
+      "difficulty": 1,
+      "tags": [
+        "checked"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-014",
+      "moduleId": "prog",
+      "topicId": "excepciones",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\ntry {\n    System.out.print(\"1\");\n    throw new RuntimeException();\n} catch (RuntimeException e) {\n    System.out.print(\"2\");\n} finally {\n    System.out.print(\"3\");\n}\nSystem.out.print(\"4\");\n```",
+      "options": [
+        "`123`",
+        "`1234`",
+        "`134`",
+        "`124`"
+      ],
+      "correct": 1,
+      "explanation": "Se imprime 1 y se lanza la excepción. La captura el `catch`, que imprime 2. El bloque `finally` se ejecuta siempre e imprime 3. Como la excepción ya se ha tratado, la ejecución continúa después del bloque e imprime 4.",
+      "difficulty": 1,
+      "tags": [
+        "finally",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-015",
+      "moduleId": "prog",
+      "topicId": "excepciones",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nstatic int f() {\n    try {\n        return 1;\n    } finally {\n        System.out.print(\"F\");\n    }\n}\n\nSystem.out.println(f());\n```",
+      "options": [
+        "`1F`",
+        "`1`",
+        "`F1`",
+        "`F`"
+      ],
+      "correct": 2,
+      "explanation": "El valor de `return` se evalúa, pero antes de salir del método se ejecuta el `finally`, que imprime F. Después `println` imprime el 1 devuelto. Un `return` dentro de `finally` reemplazaría ese valor, algo que se desaconseja.",
+      "difficulty": 2,
+      "tags": [
+        "finally",
+        "return",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-016",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nSet<String> s = new HashSet<>();\ns.add(\"a\");\ns.add(\"b\");\ns.add(\"a\");\nSystem.out.println(s.size());\n```",
+      "options": [
+        "`3`",
+        "`1`",
+        "Lanza una excepción por el duplicado",
+        "`2`"
+      ],
+      "correct": 3,
+      "explanation": "Un `Set` no admite elementos duplicados según `equals` y `hashCode`. El segundo `add(\"a\")` devuelve `false` y no cambia el conjunto, ni lanza ninguna excepción.",
+      "difficulty": 1,
+      "tags": [
+        "set",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-017",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "¿Qué implementación de `Map` mantiene las claves ordenadas según su orden natural o un `Comparator`?",
+      "options": [
+        "`TreeMap`",
+        "`HashMap`",
+        "`LinkedHashMap`",
+        "`Hashtable`"
+      ],
+      "correct": 0,
+      "explanation": "`TreeMap` se implementa con un árbol rojo-negro y mantiene las claves ordenadas, con operaciones en O(log n). `HashMap` y `Hashtable` no garantizan ningún orden, y `LinkedHashMap` conserva el orden de inserción (o de acceso), no el orden de las claves.",
+      "difficulty": 1,
+      "tags": [
+        "map"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-018",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "¿Cuál de las siguientes declaraciones **no** compila?",
+      "options": [
+        "`List<Integer> l = new ArrayList<>();`",
+        "`List<int> l = new ArrayList<>();`",
+        "`Map<String, List<Integer>> m = new HashMap<>();`",
+        "`List<? extends Number> l = new ArrayList<Integer>();`"
+      ],
+      "correct": 1,
+      "explanation": "Los genéricos de Java solo admiten tipos referencia, no primitivos, así que hay que usar la clase envoltorio `Integer` (el *autoboxing* convierte los valores automáticamente). Las otras declaraciones son válidas, incluida la del comodín acotado `? extends Number`, que acepta una `ArrayList<Integer>`.",
+      "difficulty": 2,
+      "tags": [
+        "genericos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-019",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "¿Qué ocurre al ejecutar este código?\n\n```java\nList<String> l = new ArrayList<>(List.of(\"a\", \"b\", \"c\"));\nfor (String x : l) {\n    if (x.equals(\"a\")) l.remove(x);\n}\n```",
+      "options": [
+        "La lista queda como [b, c] sin errores",
+        "No compila",
+        "Se lanza `ConcurrentModificationException`",
+        "Se lanza `UnsupportedOperationException`"
+      ],
+      "correct": 2,
+      "explanation": "El for-each usa un iterador de tipo *fail-fast*. Al modificar la lista directamente con `l.remove`, la siguiente llamada a `next()` detecta el cambio y lanza `ConcurrentModificationException`. Para borrar mientras se recorre hay que usar `Iterator.remove()` o `l.removeIf(...)`. No es `UnsupportedOperationException` porque la lista es una `ArrayList` modificable (la de `List.of` sí sería inmutable).",
+      "difficulty": 3,
+      "tags": [
+        "iteradores",
+        "excepciones"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-020",
+      "moduleId": "prog",
+      "topicId": "ficheros",
+      "stem": "¿Qué requisito debe cumplir un objeto para declararse en un `try`-con-recursos (*try-with-resources*)?",
+      "options": [
+        "Implementar `Serializable`",
+        "Heredar de `InputStream` u `OutputStream`",
+        "Implementar `AutoCloseable` (o `Closeable`, que la extiende)",
+        "Tener un método `finalize()`"
+      ],
+      "correct": 2,
+      "explanation": "Al salir del bloque, el `try`-con-recursos llama automáticamente a `close()` de cada recurso, en orden inverso a su declaración. Para eso basta con que implemente `AutoCloseable`. No hace falta que sea un *stream*, `Serializable` no tiene relación con esto y `finalize()` está obsoleto.",
+      "difficulty": 2,
+      "tags": [
+        "try-with-resources"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-021",
+      "moduleId": "prog",
+      "topicId": "ficheros",
+      "stem": "Al leer un fichero de texto con `BufferedReader.readLine()`, ¿cómo se detecta el final del fichero?",
+      "options": [
+        "El método devuelve una cadena vacía",
+        "El método devuelve `null`",
+        "El método lanza `EOFException`",
+        "El método devuelve −1"
+      ],
+      "correct": 1,
+      "explanation": "`readLine()` devuelve `null` cuando no quedan más líneas, de ahí el bucle típico `while ((linea = br.readLine()) != null)`. Una cadena vacía es una línea en blanco. `EOFException` la lanzan otras clases, como `DataInputStream.readInt()`, y −1 lo devuelve `read()`, que lee carácter a carácter.",
+      "difficulty": 1,
+      "tags": [
+        "bufferedreader"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-022",
+      "moduleId": "prog",
+      "topicId": "lambdas",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint r = List.of(1, 2, 3, 4, 5).stream()\n        .filter(n -> n % 2 == 1)\n        .map(n -> n * n)\n        .reduce(0, Integer::sum);\nSystem.out.println(r);\n```",
+      "options": [
+        "`35`",
+        "`15`",
+        "`55`",
+        "`9`"
+      ],
+      "correct": 0,
+      "explanation": "`filter` deja los impares (1, 3 y 5), `map` los eleva al cuadrado (1, 9 y 25) y `reduce` los suma partiendo de 0: 35. 15 sería la suma sin elevar al cuadrado, 55 la suma de los cuadrados de todos los números y 9 uno solo de los valores.",
+      "difficulty": 2,
+      "tags": [
+        "streams",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-023",
+      "moduleId": "prog",
+      "topicId": "lambdas",
+      "stem": "¿Qué es una interfaz funcional en Java?",
+      "options": [
+        "Una interfaz sin métodos",
+        "Cualquier interfaz con métodos `default`",
+        "Una clase que solo contiene métodos estáticos",
+        "Una interfaz con exactamente un método abstracto, que se puede implementar con una lambda"
+      ],
+      "correct": 3,
+      "explanation": "Las lambdas y las referencias a métodos implementan interfaces funcionales, como `Runnable`, `Comparator`, `Function` o `Predicate`. Pueden tener además métodos `default` y `static`; lo que importa es que haya un único método abstracto. La anotación `@FunctionalInterface` es opcional y sirve para que el compilador lo compruebe.",
+      "difficulty": 1,
+      "tags": [
+        "interfaz-funcional"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-024",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué requisito y qué complejidad tiene la búsqueda binaria sobre un array?",
+      "options": [
+        "No requiere orden; la complejidad es O(log n)",
+        "El array debe estar ordenado; la complejidad es O(n)",
+        "El array debe estar ordenado; la complejidad es O(log n)",
+        "No requiere orden; la complejidad es O(n log n)"
+      ],
+      "correct": 2,
+      "explanation": "En cada paso se compara con el elemento central y se descarta la mitad del intervalo, lo que solo funciona si los datos están ordenados. Como el intervalo se divide entre dos cada vez, hacen falta unas log₂ n comparaciones. Recorrer elemento a elemento (O(n)) es la búsqueda secuencial.",
+      "difficulty": 1,
+      "tags": [
+        "busqueda-binaria",
+        "complejidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-025",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Cuál de estos algoritmos de ordenación tiene complejidad O(n log n) también en el **peor** caso?",
+      "options": [
+        "Quicksort",
+        "Mergesort",
+        "Burbuja",
+        "Inserción"
+      ],
+      "correct": 1,
+      "explanation": "Mergesort divide siempre por la mitad y mezcla en tiempo lineal, así que es O(n log n) en todos los casos (a cambio de memoria adicional O(n)). Quicksort es O(n log n) de media, pero O(n²) en el peor caso, con pivotes muy desequilibrados. Burbuja e inserción son O(n²) en el peor caso.",
+      "difficulty": 2,
+      "tags": [
+        "ordenacion",
+        "complejidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

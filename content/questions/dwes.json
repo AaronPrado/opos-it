@@ -1,0 +1,228 @@
+{
+  "moduleId": "dwes",
+  "questions": [
+    {
+      "id": "dwes-001",
+      "moduleId": "dwes",
+      "topicId": "arquitectura",
+      "stem": "Un usuario visita una página `.php`. ¿Qué recibe su navegador?",
+      "options": [
+        "El código PHP, que el navegador interpreta",
+        "Un fichero binario que ejecuta el navegador",
+        "El resultado generado por el servidor (normalmente HTML), no el código PHP",
+        "El código PHP y el HTML por separado"
+      ],
+      "correct": 2,
+      "explanation": "PHP se ejecuta en el servidor (a través de PHP-FPM o del módulo del servidor web), y al cliente solo llega la salida que genera. El navegador interpreta HTML, CSS y JavaScript, pero no PHP. Por eso las credenciales de la base de datos que aparecen en un script PHP no se exponen al cliente, salvo que el servidor esté mal configurado.",
+      "difficulty": 1,
+      "tags": [
+        "cliente-servidor",
+        "php"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-002",
+      "moduleId": "dwes",
+      "topicId": "php",
+      "stem": "¿Qué función hay que llamar antes de leer o escribir en `$_SESSION`?",
+      "options": [
+        "`session_create()`",
+        "`setcookie()`",
+        "`header(\"Session: on\")`",
+        "`session_start()`"
+      ],
+      "correct": 3,
+      "explanation": "`session_start()` crea una sesión o reanuda la existente, normalmente a partir de la cookie `PHPSESSID`, y rellena `$_SESSION`. Debe llamarse antes de enviar cualquier salida, porque puede enviar cabeceras. `session_create()` no existe, `setcookie()` envía una cookie cualquiera y una cabecera `Session` no tiene ningún efecto.",
+      "difficulty": 1,
+      "tags": [
+        "sesiones"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-003",
+      "moduleId": "dwes",
+      "topicId": "php",
+      "stem": "En **PHP 8**, ¿qué devuelve la expresión `\"abc\" == 0`?",
+      "options": [
+        "`false`",
+        "`true`",
+        "Lanza un `TypeError`",
+        "`null`"
+      ],
+      "correct": 0,
+      "explanation": "PHP 8 cambió la comparación entre cadenas y números: si la cadena no es numérica, se compara el número convertido a cadena (`\"0\"`) con `\"abc\"`, y el resultado es `false`. En PHP 7 y anteriores, `\"abc\"` se convertía en 0 y la expresión daba `true`. Con `===` no hay conversión de tipos y siempre da `false` si los tipos son distintos.",
+      "difficulty": 3,
+      "tags": [
+        "comparacion",
+        "php8"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-004",
+      "moduleId": "dwes",
+      "topicId": "php",
+      "stem": "¿Por qué `setcookie()` debe llamarse antes de enviar cualquier salida, como HTML o un `echo`?",
+      "options": [
+        "Porque las cookies se guardan en la base de datos al principio del script",
+        "Porque las cookies se envían en las cabeceras HTTP, y las cabeceras van antes del cuerpo de la respuesta",
+        "Porque `echo` borra las cookies",
+        "Porque el navegador solo lee la primera línea del HTML"
+      ],
+      "correct": 1,
+      "explanation": "`setcookie()` añade una cabecera `Set-Cookie`. En cuanto se envía el primer byte del cuerpo, las cabeceras ya se han mandado y PHP avisa con «Cannot modify header information - headers already sent». Lo mismo ocurre con `header()` y `session_start()`.",
+      "difficulty": 2,
+      "tags": [
+        "cookies",
+        "cabeceras"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-005",
+      "moduleId": "dwes",
+      "topicId": "pdo",
+      "stem": "¿Cuál es la forma correcta y segura de buscar un usuario por su id con PDO?",
+      "options": [
+        "`$pdo->query(\"SELECT * FROM usuarios WHERE id = $id\");`",
+        "`$pdo->exec(\"SELECT * FROM usuarios WHERE id = \" . $id);`",
+        "`$st = $pdo->prepare(\"SELECT * FROM usuarios WHERE id = :id\"); $st->execute(['id' => $id]);`",
+        "`$pdo->query(\"SELECT * FROM usuarios WHERE id = \" . addslashes($id));`"
+      ],
+      "correct": 2,
+      "explanation": "Una consulta preparada con parámetros (ya sean con nombre, como `:id`, o posicionales, como `?`) separa los datos del SQL y evita la inyección. Interpolar o concatenar variables es vulnerable, y `addslashes` no es una defensa fiable porque depende del juego de caracteres y del contexto. Además, `exec` devuelve el número de filas afectadas, no un resultado que se pueda recorrer.",
+      "difficulty": 2,
+      "tags": [
+        "consultas-preparadas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-006",
+      "moduleId": "dwes",
+      "topicId": "mvc",
+      "stem": "En el patrón MVC, ¿qué responsabilidad tiene el **controlador**?",
+      "options": [
+        "Acceder a la base de datos y aplicar las reglas de negocio",
+        "Generar el HTML que se presenta al usuario",
+        "Guardar los ficheros estáticos",
+        "Recibir la petición, coordinar al modelo y elegir la vista que se devuelve"
+      ],
+      "correct": 3,
+      "explanation": "El controlador hace de intermediario. El acceso a los datos y la lógica de negocio corresponden al **modelo**, y la presentación (plantillas o HTML) a la **vista**. Separar las capas facilita las pruebas y el mantenimiento.",
+      "difficulty": 1,
+      "tags": [
+        "patron"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-007",
+      "moduleId": "dwes",
+      "topicId": "rest",
+      "stem": "¿Cuál de estos métodos HTTP **no** es idempotente?",
+      "options": [
+        "POST",
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "correct": 0,
+      "explanation": "Un método es idempotente si repetir la misma petición deja el servidor en el mismo estado que hacerla una vez. GET (que además es seguro), PUT (que reemplaza el recurso) y DELETE lo son. POST normalmente crea un recurso nuevo en cada llamada, así que no lo es.",
+      "difficulty": 2,
+      "tags": [
+        "idempotencia"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-008",
+      "moduleId": "dwes",
+      "topicId": "rest",
+      "stem": "En una API REST, ¿qué código de estado se suele devolver cuando un POST crea correctamente un recurso?",
+      "options": [
+        "200 OK",
+        "201 Created",
+        "204 No Content",
+        "302 Found"
+      ],
+      "correct": 1,
+      "explanation": "201 indica que se ha creado un recurso, y suele acompañarse de la cabecera `Location` con su URL. 200 es un éxito genérico, 204 un éxito sin cuerpo de respuesta (habitual en DELETE) y 302 es una redirección.",
+      "difficulty": 1,
+      "tags": [
+        "codigos-estado"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-009",
+      "moduleId": "dwes",
+      "topicId": "seguridad",
+      "stem": "¿Cuál es la forma recomendada de almacenar y comprobar contraseñas en PHP?",
+      "options": [
+        "Con `md5()` y comparando las cadenas",
+        "Con `base64_encode()`",
+        "Con `password_hash()` al guardarlas y `password_verify()` al comprobarlas",
+        "Con `sha1()` y una sal fija para todos los usuarios"
+      ],
+      "correct": 2,
+      "explanation": "`password_hash()` usa algoritmos lentos como bcrypt (el predeterminado) o Argon2, con una sal aleatoria que se guarda dentro del propio hash. `password_verify()` compara los hashes de forma segura. MD5 y SHA-1 son demasiado rápidos y se pueden atacar por fuerza bruta, y Base64 es solo una codificación reversible, no un cifrado.",
+      "difficulty": 2,
+      "tags": [
+        "contrasenas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-010",
+      "moduleId": "dwes",
+      "topicId": "seguridad",
+      "stem": "Para mostrar en una página HTML un comentario escrito por un usuario sin exponerse a un ataque **XSS**, ¿qué se debe hacer en PHP?",
+      "options": [
+        "Escapar la salida con `htmlspecialchars($texto, ENT_QUOTES, 'UTF-8')`",
+        "Usar consultas preparadas al guardarlo",
+        "Guardarlo con `password_hash()`",
+        "Validar que su longitud sea menor de 255 caracteres"
+      ],
+      "correct": 0,
+      "explanation": "El XSS consiste en inyectar HTML o JavaScript que el navegador ejecuta. La defensa principal es escapar la salida según el contexto, que en HTML se hace con `htmlspecialchars`, y se puede reforzar con una CSP. Las consultas preparadas protegen contra la inyección SQL, no contra el XSS. `password_hash` sirve para contraseñas, y limitar la longitud no impide que se inyecte código.",
+      "difficulty": 2,
+      "tags": [
+        "xss"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

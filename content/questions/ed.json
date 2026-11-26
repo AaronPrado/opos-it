@@ -1,0 +1,338 @@
+{
+  "moduleId": "ed",
+  "questions": [
+    {
+      "id": "ed-001",
+      "moduleId": "ed",
+      "topicId": "metodologias",
+      "stem": "En Scrum, ¿quién es responsable de maximizar el valor del producto y de gestionar el *Product Backlog*?",
+      "options": [
+        "El Scrum Master",
+        "Los Developers",
+        "El Product Owner",
+        "El cliente final"
+      ],
+      "correct": 2,
+      "explanation": "Según la Guía de Scrum, el Product Owner ordena el Product Backlog y decide qué aporta más valor. El Scrum Master se encarga de que el equipo aplique Scrum y elimina impedimentos, y los Developers construyen el incremento. El cliente es una parte interesada, no un rol de Scrum.",
+      "difficulty": 1,
+      "tags": [
+        "scrum",
+        "roles"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-002",
+      "moduleId": "ed",
+      "topicId": "metodologias",
+      "stem": "Según la Guía de Scrum (versión de 2020), ¿qué duración máxima tiene un Sprint?",
+      "options": [
+        "Una semana",
+        "Tres meses",
+        "No tiene límite: depende del alcance",
+        "Un mes"
+      ],
+      "correct": 3,
+      "explanation": "Los Sprints son eventos de duración fija de un mes o menos. Es habitual que duren dos semanas, pero la guía no fija una duración mínima concreta. Tampoco se alargan para que quepa más alcance: lo que se ajusta es el alcance.",
+      "difficulty": 1,
+      "tags": [
+        "scrum",
+        "sprint"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-003",
+      "moduleId": "ed",
+      "topicId": "metodologias",
+      "stem": "¿Cuál es una desventaja característica del modelo en cascada?",
+      "options": [
+        "Los cambios de requisitos detectados en fases avanzadas son muy costosos",
+        "Exige entregar software funcionando cada dos semanas",
+        "No genera documentación",
+        "Obliga a que el cliente forme parte del equipo de desarrollo"
+      ],
+      "correct": 0,
+      "explanation": "En cascada las fases (requisitos, análisis, diseño, implementación, pruebas y mantenimiento) son secuenciales, y no se avanza hasta cerrar la anterior. Un error de requisitos descubierto en las pruebas obliga a rehacer varias fases. Las entregas frecuentes y la participación del cliente son propias de las metodologías ágiles, y la cascada suele generar mucha documentación.",
+      "difficulty": 1,
+      "tags": [
+        "cascada"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-004",
+      "moduleId": "ed",
+      "topicId": "ides",
+      "stem": "En un depurador, ¿qué hace la acción **step over** (paso por encima)?",
+      "options": [
+        "Entra dentro del método que se llama en la línea actual",
+        "Ejecuta la línea actual completa, incluidas las llamadas a métodos, sin entrar en ellos",
+        "Continúa la ejecución hasta el siguiente punto de ruptura",
+        "Sale del método actual y vuelve al que lo llamó"
+      ],
+      "correct": 1,
+      "explanation": "*Step over* avanza a la línea siguiente del mismo método. Entrar en el método llamado es *step into*, continuar hasta el siguiente *breakpoint* es *resume* o *continue*, y salir del método actual es *step out* (*step return*).",
+      "difficulty": 1,
+      "tags": [
+        "depuracion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-005",
+      "moduleId": "ed",
+      "topicId": "git",
+      "stem": "¿Qué hace `git fetch origin`?",
+      "options": [
+        "Descarga los cambios y los fusiona en la rama actual",
+        "Envía los commits locales al remoto",
+        "Descarga los commits y las referencias del remoto sin modificar la rama de trabajo",
+        "Descarta los cambios locales no confirmados"
+      ],
+      "correct": 2,
+      "explanation": "`fetch` actualiza las ramas de seguimiento remoto (por ejemplo, `origin/main`) para que se puedan revisar antes de integrarlas. `git pull` equivale a `fetch` seguido de `merge` (o de `rebase` si se configura así). Enviar commits es `git push`, y descartar cambios se hace con `git restore` o `git reset --hard`.",
+      "difficulty": 1,
+      "tags": [
+        "fetch",
+        "pull"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-006",
+      "moduleId": "ed",
+      "topicId": "git",
+      "stem": "¿Por qué se desaconseja hacer `git rebase` de commits que ya se han publicado en una rama compartida?",
+      "options": [
+        "Porque borra los commits del remoto sin dejar rastro",
+        "Porque solo funciona con ramas locales",
+        "Porque convierte la rama en un commit de *merge*",
+        "Porque reescribe la historia y crea commits nuevos con hashes distintos, lo que descoloca a quien ya tenía los originales"
+      ],
+      "correct": 3,
+      "explanation": "`rebase` vuelve a aplicar los commits sobre una base nueva, y cada commit reaplicado tiene otro hash. Si otras personas trabajaban sobre los commits originales, sus historias divergen y hacen falta *push* forzados e integraciones complicadas. El *rebase* no genera commits de *merge* y se puede usar con cualquier rama; el problema es solo la reescritura de historia compartida.",
+      "difficulty": 2,
+      "tags": [
+        "rebase"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-007",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "¿En qué se basan las pruebas de **caja negra**?",
+      "options": [
+        "En la especificación: se comprueban las salidas para unas entradas dadas sin mirar el código",
+        "En recorrer todos los caminos del código fuente",
+        "En medir la cobertura de sentencias",
+        "En revisar el código sin ejecutarlo"
+      ],
+      "correct": 0,
+      "explanation": "La caja negra trata el sistema como opaco y usa técnicas como las particiones de equivalencia o el análisis de valores límite. Recorrer caminos y medir la cobertura es propio de la caja blanca, y revisar el código sin ejecutarlo es una prueba estática, como una inspección o una revisión de código.",
+      "difficulty": 1,
+      "tags": [
+        "caja-negra"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-008",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "Un campo acepta enteros del 1 al 100, ambos incluidos. Según el análisis de **valores límite**, ¿qué conjunto de valores conviene probar como mínimo?",
+      "options": [
+        "1 y 100",
+        "0, 1, 100 y 101",
+        "50, 1 y 100",
+        "−1, 0, 101 y 102"
+      ],
+      "correct": 1,
+      "explanation": "Los errores suelen aparecer en los bordes, como un `<` escrito en lugar de un `<=`, así que se prueba cada límite y el valor inmediatamente fuera: 0 y 1 abajo, 100 y 101 arriba. Probar solo 1 y 100 no detecta si se aceptan valores fuera del rango. El 50 es un representante de la partición válida, no un valor límite, y −1 y 102 no están justo en el borde.",
+      "difficulty": 2,
+      "tags": [
+        "valores-limite"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-009",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "En JUnit 5, ¿qué anotación marca un método que debe ejecutarse **antes de cada** test?",
+      "options": [
+        "`@BeforeAll`",
+        "`@Before`",
+        "`@BeforeEach`",
+        "`@Setup`"
+      ],
+      "correct": 2,
+      "explanation": "`@BeforeEach` se ejecuta antes de cada método `@Test`. `@BeforeAll` se ejecuta una sola vez antes de todos y, por defecto, tiene que ser `static`. `@Before` es la anotación equivalente de JUnit 4, y `@Setup` no existe en JUnit.",
+      "difficulty": 1,
+      "tags": [
+        "junit"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-010",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "Un método tiene dos sentencias `if` independientes, sin `else` ni bucles. ¿Cuál es su complejidad ciclomática de McCabe?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "correct": 0,
+      "explanation": "V(G) es el número de decisiones simples más 1: 2 + 1 = 3. Indica el número mínimo de caminos independientes que hay que probar. Los dos `if` dan 4 combinaciones posibles, pero ese no es el número de caminos independientes.",
+      "difficulty": 2,
+      "tags": [
+        "complejidad-ciclomatica"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-011",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "¿Cuál es el objetivo de las pruebas de **regresión**?",
+      "options": [
+        "Comprobar el rendimiento con muchos usuarios simultáneos",
+        "Validar el sistema con el usuario final antes de la entrega",
+        "Probar cada clase de forma aislada",
+        "Comprobar que un cambio no ha estropeado funcionalidades que antes funcionaban"
+      ],
+      "correct": 3,
+      "explanation": "Las pruebas de regresión vuelven a ejecutar pruebas ya existentes después de una modificación, y por eso conviene automatizarlas. La carga con muchos usuarios es una prueba de rendimiento o estrés, la validación con el usuario es la prueba de aceptación y probar cada clase por separado son las pruebas unitarias.",
+      "difficulty": 1,
+      "tags": [
+        "regresion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-012",
+      "moduleId": "ed",
+      "topicId": "refactorizacion",
+      "stem": "¿Qué significa **refactorizar** código?",
+      "options": [
+        "Añadir funcionalidades nuevas",
+        "Corregir errores detectados en las pruebas",
+        "Cambiar su estructura interna para mejorarla sin alterar su comportamiento externo",
+        "Traducir el programa a otro lenguaje"
+      ],
+      "correct": 2,
+      "explanation": "Refactorizar es mejorar la legibilidad, eliminar duplicidades o reducir el acoplamiento manteniendo el mismo comportamiento, que se comprueba con las pruebas. Algunos ejemplos son extraer un método, renombrar o mover un método. Añadir funciones o corregir errores sí cambia el comportamiento, así que no es refactorizar.",
+      "difficulty": 1,
+      "tags": [
+        "concepto"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-013",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de clases UML, ¿qué representa un rombo **relleno** en un extremo de una asociación?",
+      "options": [
+        "Agregación: las partes pueden existir sin el todo",
+        "Composición: las partes no existen sin el todo",
+        "Herencia",
+        "Dependencia"
+      ],
+      "correct": 1,
+      "explanation": "El rombo relleno, en el lado del todo, indica composición: es una relación fuerte y el ciclo de vida de las partes depende del todo, como Pedido y sus LíneasPedido. El rombo vacío es la agregación, la herencia se dibuja con una flecha de punta triangular hueca y la dependencia con una flecha discontinua.",
+      "difficulty": 2,
+      "tags": [
+        "diagrama-clases"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-014",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de casos de uso, ¿qué diferencia hay entre las relaciones `<<include>>` y `<<extend>>`?",
+      "options": [
+        "`<<include>>` incorpora un comportamiento siempre; `<<extend>>` añade un comportamiento opcional o condicional",
+        "`<<extend>>` es siempre obligatoria; `<<include>>` es opcional",
+        "Las dos expresan herencia entre actores",
+        "`<<include>>` solo puede relacionar actores"
+      ],
+      "correct": 0,
+      "explanation": "Con `<<include>>`, el caso base siempre ejecuta el caso incluido, como «Realizar pago» que incluye «Validar tarjeta». Con `<<extend>>`, el caso extensor solo se añade en determinadas condiciones, en un punto de extensión. La herencia entre actores o casos de uso es la generalización.",
+      "difficulty": 2,
+      "tags": [
+        "casos-de-uso"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-015",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "¿Qué diagrama UML muestra el intercambio de mensajes entre objetos ordenado en el tiempo?",
+      "options": [
+        "El diagrama de clases",
+        "El diagrama de componentes",
+        "El diagrama de despliegue",
+        "El diagrama de secuencia"
+      ],
+      "correct": 3,
+      "explanation": "El diagrama de secuencia representa las líneas de vida en vertical y los mensajes como flechas ordenadas de arriba abajo; es un diagrama de interacción. Los diagramas de clases, componentes y despliegue son estructurales, así que no muestran el orden temporal.",
+      "difficulty": 1,
+      "tags": [
+        "diagrama-secuencia"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

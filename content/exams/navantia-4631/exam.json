@@ -1,0 +1,39 @@
+{
+  "id": "navantia-4631",
+  "name": "Navantia 4631 · Informática Junior (Ferrol)",
+  "organization": "Navantia",
+  "description": "Convocatoria 4631: 5 plazas de Empleado/a de Informática Junior, contrato indefinido, grupo GP3/GP4, nivel E10. Bases GP3/GP4 Junior_V2.",
+  "examDate": "2027-02-15",
+  "examWindow": { "from": "2027-02-15", "to": "2027-02-28" },
+  "scoring": { "testMaxPoints": 20, "testMinPoints": 8 },
+  "priorityWeights": { "high": 3, "medium": 2, "low": 1, "very-low": 0.25 },
+  "modules": [
+    { "moduleId": "si", "priority": "high" },
+    { "moduleId": "bd", "priority": "high" },
+    { "moduleId": "prog", "priority": "high" },
+    { "moduleId": "ed", "priority": "medium" },
+    { "moduleId": "ad", "priority": "medium" },
+    { "moduleId": "di", "priority": "medium" },
+    { "moduleId": "psp", "priority": "medium" },
+    { "moduleId": "sge", "priority": "low" },
+    { "moduleId": "diw", "priority": "low" },
+    { "moduleId": "dwec", "priority": "low" },
+    { "moduleId": "dwes", "priority": "low" },
+    { "moduleId": "desp", "priority": "low" },
+    { "moduleId": "extra", "priority": "very-low", "optional": true }
+  ],
+  "mockDefaults": {
+    "questionCount": 50,
+    "minutes": 60,
+    "optionsPerQuestion": 4,
+    "penalty": { "type": "standard" }
+  },
+  "notes": [
+    "Fase 1: prueba teórica tipo test, 20 puntos, mínimo 8.",
+    "Fase 2: psicotécnica (10 puntos) y práctica (30 puntos); mínimo 16 entre ambas.",
+    "Fase 3: concurso de méritos, 40 puntos.",
+    "Solo pasan a la fase 2 los 5 mejores del test por plaza (unos 25 candidatos).",
+    "La inscripción cierra el 7/12/2026. El test será entre el 15 y el 28 de febrero de 2027.",
+    "No se conocen el número de preguntas, el tiempo, el número de opciones ni la penalización: los valores del simulacro son configurables."
+  ]
+}

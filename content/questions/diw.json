@@ -1,0 +1,226 @@
+{
+  "moduleId": "diw",
+  "questions": [
+    {
+      "id": "diw-001",
+      "moduleId": "diw",
+      "topicId": "html",
+      "stem": "¿Qué elemento de HTML5 está pensado para agrupar los bloques principales de enlaces de navegación?",
+      "options": [
+        "`<menu>`",
+        "`<nav>`",
+        "`<aside>`",
+        "`<header>`"
+      ],
+      "correct": 1,
+      "explanation": "`<nav>` marca una sección de navegación principal, y los lectores de pantalla la anuncian como tal. `<menu>` representa una lista de comandos o elementos interactivos, `<aside>` contiene información complementaria y `<header>` es la cabecera de una página o sección, que puede contener un `<nav>`.",
+      "difficulty": 1,
+      "tags": [
+        "semantica"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-002",
+      "moduleId": "diw",
+      "topicId": "html",
+      "stem": "¿Qué elemento de HTML5 representa un contenido independiente y autocontenido que podría distribuirse por separado, como una entrada de blog o una noticia?",
+      "options": [
+        "`<article>`",
+        "`<section>`",
+        "`<div>`",
+        "`<main>`"
+      ],
+      "correct": 0,
+      "explanation": "`<article>` tiene sentido por sí mismo fuera de su contexto. `<section>` agrupa contenido temático, normalmente con un título, dentro de un documento, `<div>` no tiene significado semántico y `<main>` identifica el contenido principal de la página, que debe ser único.",
+      "difficulty": 2,
+      "tags": [
+        "semantica"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-003",
+      "moduleId": "diw",
+      "topicId": "css",
+      "stem": "¿Qué selector tiene **mayor especificidad**?",
+      "options": [
+        "`.nav .item a`",
+        "`nav ul li a`",
+        "`a:hover`",
+        "`#menu a`"
+      ],
+      "correct": 3,
+      "explanation": "La especificidad se compara como (ids, clases/atributos/pseudoclases, elementos). `#menu a` = (1,0,1); `.nav .item a` = (0,2,1); `nav ul li a` = (0,0,4); `a:hover` = (0,1,1). Un solo id supera a cualquier número de clases.",
+      "difficulty": 2,
+      "tags": [
+        "especificidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-004",
+      "moduleId": "diw",
+      "topicId": "css",
+      "stem": "¿Qué efecto tiene `box-sizing: border-box`?",
+      "options": [
+        "El `width` solo incluye el contenido",
+        "Se elimina el margen exterior",
+        "El `width` y el `height` incluyen el *padding* y el borde",
+        "El elemento pasa a ser un bloque flexible"
+      ],
+      "correct": 2,
+      "explanation": "Con `border-box`, el tamaño declarado es el de la caja completa sin el margen, y el *padding* y el borde se restan del contenido. Con el valor por defecto, `content-box`, se suman a `width`. No tiene nada que ver con el margen ni con flexbox.",
+      "difficulty": 1,
+      "tags": [
+        "box-model"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-005",
+      "moduleId": "diw",
+      "topicId": "css",
+      "stem": "En un contenedor con `display: flex` y `flex-direction: row`, ¿qué propiedad alinea los elementos en el eje horizontal (principal)?",
+      "options": [
+        "`align-items`",
+        "`justify-content`",
+        "`align-content`",
+        "`flex-wrap`"
+      ],
+      "correct": 1,
+      "explanation": "`justify-content` distribuye los elementos en el eje principal, que con `row` es el horizontal. `align-items` los alinea en el eje transversal, `align-content` reparte las líneas cuando hay varias por `flex-wrap`, y `flex-wrap` permite que los elementos pasen a otra línea.",
+      "difficulty": 1,
+      "tags": [
+        "flexbox"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-006",
+      "moduleId": "diw",
+      "topicId": "css",
+      "stem": "¿Qué produce `grid-template-columns: repeat(3, 1fr);` en un contenedor *grid*?",
+      "options": [
+        "Tres columnas que se reparten a partes iguales el espacio disponible",
+        "Tres filas de altura igual",
+        "Una columna de 3 *fr*",
+        "Tres columnas de 1 píxel"
+      ],
+      "correct": 0,
+      "explanation": "`fr` es una fracción del espacio libre, y `repeat(3, 1fr)` equivale a `1fr 1fr 1fr`. Las filas se definen con `grid-template-rows`.",
+      "difficulty": 2,
+      "tags": [
+        "grid"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-007",
+      "moduleId": "diw",
+      "topicId": "responsive",
+      "stem": "En un diseño *mobile-first*, ¿qué tipo de *media queries* se suele usar?",
+      "options": [
+        "`max-width`, para quitar estilos a medida que la pantalla crece",
+        "`orientation` exclusivamente",
+        "No se usan *media queries*",
+        "`min-width`, para añadir estilos a medida que la pantalla crece"
+      ],
+      "correct": 3,
+      "explanation": "Con *mobile-first*, los estilos base son los del móvil y se amplían con `@media (min-width: 768px) { ... }` y puntos de corte similares. `max-width` es lo típico del enfoque contrario, que parte del escritorio.",
+      "difficulty": 1,
+      "tags": [
+        "media-queries",
+        "mobile-first"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-008",
+      "moduleId": "diw",
+      "topicId": "responsive",
+      "stem": "¿Para qué sirve `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`?",
+      "options": [
+        "Para bloquear el zoom",
+        "Para cargar una hoja de estilos para móviles",
+        "Para que el navegador móvil use el ancho real del dispositivo en lugar de simular una pantalla de escritorio",
+        "Para que la página funcione sin conexión"
+      ],
+      "correct": 2,
+      "explanation": "Sin esta etiqueta, los navegadores móviles renderizan con un ancho virtual de unos 980 px y reducen la página, y las *media queries* no funcionan como se espera. Bloquear el zoom (`user-scalable=no`) se desaconseja por accesibilidad.",
+      "difficulty": 1,
+      "tags": [
+        "viewport"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-009",
+      "moduleId": "diw",
+      "topicId": "accesibilidad",
+      "stem": "¿Cuáles son los cuatro principios en los que se organizan las pautas WCAG?",
+      "options": [
+        "Visible, rápido, seguro y compatible",
+        "Perceptible, operable, comprensible y robusto",
+        "Accesible, usable, estético y responsive",
+        "Legible, navegable, traducible y medible"
+      ],
+      "correct": 1,
+      "explanation": "Las WCAG se organizan en cuatro principios, que forman el acrónimo POUR en inglés (*Perceivable, Operable, Understandable, Robust*), y cada uno contiene pautas y criterios de conformidad de niveles A, AA y AAA. Las otras opciones mezclan conceptos que no forman parte de la estructura de las WCAG.",
+      "difficulty": 1,
+      "tags": [
+        "wcag"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "diw-010",
+      "moduleId": "diw",
+      "topicId": "multimedia",
+      "stem": "¿Qué atributo del elemento `<video>` hace que el navegador muestre sus controles de reproducción?",
+      "options": [
+        "`autoplay`",
+        "`loop`",
+        "`poster`",
+        "`controls`"
+      ],
+      "correct": 3,
+      "explanation": "`controls` muestra el botón de reproducir y pausar, el volumen y la barra de progreso. `autoplay` inicia la reproducción automáticamente (muchos navegadores solo lo permiten con `muted`), `loop` la repite y `poster` define la imagen que se ve antes de reproducir.",
+      "difficulty": 1,
+      "tags": [
+        "video"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

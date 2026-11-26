@@ -1,0 +1,233 @@
+{
+  "moduleId": "desp",
+  "questions": [
+    {
+      "id": "desp-001",
+      "moduleId": "desp",
+      "topicId": "servidores-web",
+      "stem": "En Apache HTTP Server, ¿para qué sirve un fichero `.htaccess`?",
+      "options": [
+        "Para guardar las contraseñas de MySQL",
+        "Para definir los puertos de escucha del servidor",
+        "Para configurar Nginx",
+        "Para aplicar configuración a un directorio y sus subdirectorios sin modificar la configuración principal, si `AllowOverride` lo permite"
+      ],
+      "correct": 3,
+      "explanation": "Con `.htaccess` se pueden definir reglas como `mod_rewrite`, autenticación o cabeceras para un directorio concreto, siempre que la directiva `AllowOverride` lo permita. Apache lo lee en cada petición, así que tiene un coste de rendimiento. Los puertos se configuran con `Listen` en la configuración principal, y Nginx no usa ficheros `.htaccess`.",
+      "difficulty": 1,
+      "tags": [
+        "apache",
+        "htaccess"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-002",
+      "moduleId": "desp",
+      "topicId": "servidores-web",
+      "stem": "En Nginx, ¿qué directiva reenvía las peticiones de un `location` a una aplicación que escucha en otro puerto (proxy inverso)?",
+      "options": [
+        "`root`",
+        "`rewrite`",
+        "`proxy_pass`",
+        "`listen`"
+      ],
+      "correct": 2,
+      "explanation": "Un ejemplo sería `location /api/ { proxy_pass http://127.0.0.1:3000; }`. `root` indica el directorio de los ficheros estáticos, `rewrite` modifica la URI y `listen` el puerto en el que escucha el propio Nginx.",
+      "difficulty": 2,
+      "tags": [
+        "nginx",
+        "proxy-inverso"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-003",
+      "moduleId": "desp",
+      "topicId": "http",
+      "stem": "¿Qué puerto TCP usa HTTPS por defecto y qué protocolo cifra la comunicación?",
+      "options": [
+        "80, con TLS",
+        "443, con TLS",
+        "443, con SSH",
+        "8080, con SSL 2.0"
+      ],
+      "correct": 1,
+      "explanation": "HTTPS es HTTP sobre TLS en el puerto 443, y HTTP sin cifrar usa el 80. SSH es un protocolo diferente, y SSL 2.0 y 3.0 están obsoletos e inseguros; hoy se usa TLS 1.2 o 1.3. El 8080 es un puerto alternativo habitual para HTTP en desarrollo.",
+      "difficulty": 1,
+      "tags": [
+        "https",
+        "puertos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-004",
+      "moduleId": "desp",
+      "topicId": "http",
+      "stem": "¿Qué protocolo usa Let's Encrypt para emitir y renovar certificados automáticamente, por ejemplo con Certbot?",
+      "options": [
+        "ACME",
+        "LDAP",
+        "SNMP",
+        "OCSP"
+      ],
+      "correct": 0,
+      "explanation": "ACME (*Automatic Certificate Management Environment*, RFC 8555) permite demostrar el control del dominio mediante retos HTTP-01 o DNS-01 y obtener el certificado de forma automática. LDAP es un protocolo de directorio, SNMP sirve para la gestión de red y OCSP consulta si un certificado ha sido revocado.",
+      "difficulty": 2,
+      "tags": [
+        "certificados",
+        "acme"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-005",
+      "moduleId": "desp",
+      "topicId": "servidores-app",
+      "stem": "¿Qué formato de archivo se usa para desplegar una aplicación web Java en Apache Tomcat?",
+      "options": [
+        "`.ear`",
+        "`.exe`",
+        "`.deb`",
+        "`.war`"
+      ],
+      "correct": 3,
+      "explanation": "Un `.war` (*Web Application Archive*) contiene las clases, las librerías, los recursos web y, opcionalmente, `WEB-INF/web.xml`. Tomcat lo despliega si se copia en `webapps`. El `.ear` agrupa varios módulos para servidores Jakarta EE completos, como WildFly, y `.exe` y `.deb` son formatos de ejecutables o paquetes del sistema operativo.",
+      "difficulty": 1,
+      "tags": [
+        "tomcat",
+        "war"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-006",
+      "moduleId": "desp",
+      "topicId": "dns",
+      "stem": "¿Qué hace un registro DNS de tipo **CNAME**?",
+      "options": [
+        "Asocia un nombre a una dirección IPv4",
+        "Indica el servidor de correo del dominio",
+        "Define un nombre como alias de otro nombre de dominio",
+        "Delega una zona en otros servidores de nombres"
+      ],
+      "correct": 2,
+      "explanation": "Con un registro como `www.ejemplo.es CNAME ejemplo.es`, la resolución continúa por el nombre canónico. Asociar un nombre a una IPv4 es el registro A (para IPv6, AAAA), el servidor de correo es MX y la delegación de una zona es NS. Un CNAME no puede convivir con otros registros del mismo nombre.",
+      "difficulty": 1,
+      "tags": [
+        "registros"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-007",
+      "moduleId": "desp",
+      "topicId": "ftp",
+      "stem": "¿Cuál de las siguientes afirmaciones sobre SFTP es correcta?",
+      "options": [
+        "Es FTP con cifrado TLS",
+        "Funciona sobre SSH y usa por defecto el puerto TCP 22",
+        "Usa los puertos 20 y 21",
+        "Envía las credenciales en claro"
+      ],
+      "correct": 1,
+      "explanation": "SFTP (*SSH File Transfer Protocol*) es un protocolo distinto de FTP que se ejecuta dentro de una sesión SSH, con una sola conexión cifrada. FTP sobre TLS es **FTPS**, y los puertos 20 y 21 (datos y control) son los de FTP clásico, que transmite las credenciales en claro.",
+      "difficulty": 2,
+      "tags": [
+        "sftp",
+        "ftps"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-008",
+      "moduleId": "desp",
+      "topicId": "contenedores",
+      "stem": "En Docker, ¿qué relación hay entre una imagen y un contenedor?",
+      "options": [
+        "Un contenedor es una instancia en ejecución, con su propia capa escribible, creada a partir de una imagen",
+        "Son lo mismo",
+        "Una imagen es un contenedor detenido",
+        "Un contenedor es una máquina virtual con su propio kernel"
+      ],
+      "correct": 0,
+      "explanation": "La imagen es una plantilla inmutable formada por capas, que se construye con un `Dockerfile`, y a partir de ella se pueden lanzar muchos contenedores. Un contenedor detenido sigue siendo un contenedor, con su capa de escritura. Los contenedores comparten el kernel del anfitrión, y en eso se diferencian de las máquinas virtuales.",
+      "difficulty": 1,
+      "tags": [
+        "docker",
+        "conceptos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-009",
+      "moduleId": "desp",
+      "topicId": "contenedores",
+      "stem": "Un `Dockerfile` incluye `EXPOSE 8080`. ¿Qué hace falta para acceder a la aplicación desde el puerto 80 del anfitrión?",
+      "options": [
+        "Nada: `EXPOSE` ya publica el puerto en el anfitrión",
+        "Cambiar a `EXPOSE 80:8080`",
+        "Reiniciar el demonio de Docker",
+        "Publicar el puerto al lanzar el contenedor, por ejemplo con `docker run -p 80:8080 imagen`"
+      ],
+      "correct": 3,
+      "explanation": "`EXPOSE` solo documenta qué puerto usa el contenedor y no publica nada. La publicación se hace con `-p puerto_anfitrión:puerto_contenedor`, o con `-P` para publicar todos los puertos expuestos en puertos aleatorios. `EXPOSE` no admite la sintaxis `80:8080`.",
+      "difficulty": 2,
+      "tags": [
+        "docker",
+        "puertos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "desp-010",
+      "moduleId": "desp",
+      "topicId": "cicd",
+      "stem": "¿En qué consiste la **integración continua** (CI)?",
+      "options": [
+        "En desplegar en producción una vez al año",
+        "En integrar los cambios en la rama principal con frecuencia, y que cada integración se compile y se pruebe automáticamente",
+        "En que cada desarrollador trabaje en su rama durante meses antes de fusionar",
+        "En probar manualmente antes de cada entrega"
+      ],
+      "correct": 1,
+      "explanation": "La CI detecta pronto los errores de integración gracias a que un servidor (GitHub Actions, GitLab CI, Jenkins…) ejecuta la compilación, el *lint* y los tests en cada *push* o *pull request*. La entrega y el despliegue continuos (CD) amplían esa automatización hasta producción. Las ramas de larga duración y las pruebas solo manuales son justo lo que la CI intenta evitar.",
+      "difficulty": 1,
+      "tags": [
+        "integracion-continua"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

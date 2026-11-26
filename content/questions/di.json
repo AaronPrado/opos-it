@@ -1,0 +1,341 @@
+{
+  "moduleId": "di",
+  "questions": [
+    {
+      "id": "di-001",
+      "moduleId": "di",
+      "topicId": "componentes-eventos",
+      "stem": "En Java Swing, ¿qué interfaz se implementa para responder a la pulsación de un `JButton`?",
+      "options": [
+        "`ActionListener`",
+        "`KeyListener`",
+        "`WindowListener`",
+        "`ItemListener`"
+      ],
+      "correct": 0,
+      "explanation": "Al pulsar un botón se genera un `ActionEvent`, que recibe `actionPerformed(ActionEvent e)` de un `ActionListener` registrado con `addActionListener`. `KeyListener` atiende el teclado, `WindowListener` los eventos de ventana e `ItemListener` los cambios de selección en casillas o listas desplegables.",
+      "difficulty": 1,
+      "tags": [
+        "swing",
+        "listeners"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-002",
+      "moduleId": "di",
+      "topicId": "componentes-eventos",
+      "stem": "En el modelo de delegación de eventos de Java, ¿qué tres elementos intervienen?",
+      "options": [
+        "El hilo principal, el recolector de basura y el evento",
+        "La fuente del evento, el objeto evento y el oyente (*listener*) registrado en la fuente",
+        "El controlador, la vista y el modelo",
+        "El *layout*, el contenedor y el componente"
+      ],
+      "correct": 1,
+      "explanation": "La fuente, por ejemplo un botón, crea un objeto evento y se lo pasa a los oyentes que se han registrado en ella. Modelo, vista y controlador son el patrón MVC, y *layout*, contenedor y componente tienen que ver con la composición de la interfaz, no con los eventos.",
+      "difficulty": 2,
+      "tags": [
+        "modelo-delegacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-003",
+      "moduleId": "di",
+      "topicId": "componentes-eventos",
+      "stem": "En Swing, ¿en qué hilo deben hacerse las modificaciones de los componentes de la interfaz?",
+      "options": [
+        "En el hilo `main`",
+        "En cualquier hilo, porque Swing es *thread-safe*",
+        "En el *Event Dispatch Thread* (EDT), por ejemplo con `SwingUtilities.invokeLater`",
+        "En un hilo nuevo por cada componente"
+      ],
+      "correct": 2,
+      "explanation": "La mayoría de los componentes Swing no son seguros con hilos, así que se deben crear y modificar en el EDT. Las tareas largas se ejecutan fuera de él, por ejemplo con `SwingWorker`, para no congelar la interfaz, y los resultados se publican de vuelta en el EDT. En JavaFX ocurre lo mismo con el *JavaFX Application Thread* y `Platform.runLater`.",
+      "difficulty": 3,
+      "tags": [
+        "swing",
+        "hilos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-004",
+      "moduleId": "di",
+      "topicId": "diseno-gui",
+      "stem": "¿Qué *layout manager* de Swing organiza el contenedor en cinco regiones: NORTH, SOUTH, EAST, WEST y CENTER?",
+      "options": [
+        "`FlowLayout`",
+        "`GridLayout`",
+        "`BoxLayout`",
+        "`BorderLayout`"
+      ],
+      "correct": 3,
+      "explanation": "`BorderLayout` es el *layout* por defecto del panel de contenido de un `JFrame`. `FlowLayout` coloca los componentes en fila y salta de línea cuando no caben, `GridLayout` crea una rejilla de celdas iguales y `BoxLayout` apila los componentes en un solo eje.",
+      "difficulty": 1,
+      "tags": [
+        "layouts"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-005",
+      "moduleId": "di",
+      "topicId": "diseno-gui",
+      "stem": "En JavaFX, ¿qué ventaja aporta definir la interfaz en un fichero FXML?",
+      "options": [
+        "Separa la descripción de la vista (XML) de la lógica, que va en una clase controladora",
+        "Hace que la aplicación funcione sin la JVM",
+        "Sustituye a las hojas de estilo CSS",
+        "Compila la interfaz a código nativo"
+      ],
+      "correct": 0,
+      "explanation": "FXML es un lenguaje XML que se carga con `FXMLLoader`. Se enlaza con un controlador mediante `fx:controller`, `fx:id` y `@FXML`, y se puede editar con herramientas como Scene Builder. Se combina con CSS, no lo sustituye, y la aplicación sigue necesitando la JVM.",
+      "difficulty": 2,
+      "tags": [
+        "javafx",
+        "fxml"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-006",
+      "moduleId": "di",
+      "topicId": "usabilidad",
+      "stem": "Mostrar una barra de progreso durante una operación larga aplica principalmente ¿qué heurística de usabilidad de Nielsen?",
+      "options": [
+        "Prevención de errores",
+        "Visibilidad del estado del sistema",
+        "Flexibilidad y eficiencia de uso",
+        "Diseño estético y minimalista"
+      ],
+      "correct": 1,
+      "explanation": "La primera heurística de Nielsen dice que el sistema debe mantener informado al usuario de lo que ocurre, con una respuesta adecuada y en un tiempo razonable. La prevención de errores busca evitar que ocurran, la flexibilidad se refiere a atajos para usuarios expertos y el diseño minimalista a eliminar la información irrelevante.",
+      "difficulty": 1,
+      "tags": [
+        "nielsen"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-007",
+      "moduleId": "di",
+      "topicId": "usabilidad",
+      "stem": "Según las WCAG 2.1, nivel AA, ¿qué relación de contraste mínima debe tener el texto de tamaño normal con su fondo?",
+      "options": [
+        "3:1",
+        "7:1",
+        "4,5:1",
+        "2:1"
+      ],
+      "correct": 2,
+      "explanation": "El criterio 1.4.3 (nivel AA) exige 4,5:1 para el texto normal y 3:1 para el texto grande. 7:1 es lo que pide el nivel AAA para texto normal (criterio 1.4.6), y 2:1 no cumple ningún nivel.",
+      "difficulty": 2,
+      "tags": [
+        "accesibilidad",
+        "contraste"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-008",
+      "moduleId": "di",
+      "topicId": "usabilidad",
+      "stem": "¿Qué establece la ley de Fitts aplicada al diseño de interfaces?",
+      "options": [
+        "Que el tiempo de decisión crece con el número de opciones",
+        "Que la memoria de trabajo retiene unos siete elementos",
+        "Que los usuarios leen siguiendo un patrón en forma de F",
+        "Que el tiempo para alcanzar un objetivo depende de la distancia a la que está y de su tamaño"
+      ],
+      "correct": 3,
+      "explanation": "Según la ley de Fitts, los objetivos grandes y cercanos se alcanzan antes, y por eso los botones principales deben ser grandes y los bordes de la pantalla son fáciles de alcanzar. Que el tiempo de decisión crezca con las opciones es la ley de Hick-Hyman, los «siete elementos» proceden del trabajo de Miller sobre la memoria de trabajo y el patrón en F es un hallazgo sobre cómo se lee en la web.",
+      "difficulty": 2,
+      "tags": [
+        "fitts"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-009",
+      "moduleId": "di",
+      "topicId": "informes",
+      "stem": "En JasperReports, ¿qué fichero contiene la definición del diseño del informe en XML?",
+      "options": [
+        "El `.jrxml`",
+        "El `.jasper`",
+        "El `.jrprint`",
+        "El `.jar`"
+      ],
+      "correct": 0,
+      "explanation": "El diseño se escribe en `.jrxml` (con editores como Jaspersoft Studio) y se compila a `.jasper`. Al rellenarlo con datos se obtiene un `JasperPrint`, que se puede guardar como `.jrprint` y exportar a PDF, HTML u otros formatos. El `.jar` es simplemente un archivo de clases Java.",
+      "difficulty": 2,
+      "tags": [
+        "jasperreports"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-010",
+      "moduleId": "di",
+      "topicId": "informes",
+      "stem": "En un generador de informes por bandas, como JasperReports, ¿qué banda se repite una vez por cada registro de la fuente de datos?",
+      "options": [
+        "*Title*",
+        "*Page Header*",
+        "*Detail*",
+        "*Summary*"
+      ],
+      "correct": 2,
+      "explanation": "La banda *Detail* se imprime por cada fila de datos. *Title* aparece una vez al principio del informe, *Page Header* al inicio de cada página y *Summary* una vez al final, normalmente con los totales.",
+      "difficulty": 1,
+      "tags": [
+        "bandas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-011",
+      "moduleId": "di",
+      "topicId": "documentacion",
+      "stem": "¿Qué etiqueta de Javadoc documenta una excepción que puede lanzar un método?",
+      "options": [
+        "`@return`",
+        "`@throws`",
+        "`@see`",
+        "`@catch`"
+      ],
+      "correct": 1,
+      "explanation": "`@throws` (o su sinónimo `@exception`) describe cada excepción y cuándo se produce. `@return` documenta el valor devuelto, `@see` añade una referencia cruzada y `@catch` no es una etiqueta de Javadoc.",
+      "difficulty": 1,
+      "tags": [
+        "javadoc"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-012",
+      "moduleId": "di",
+      "topicId": "documentacion",
+      "stem": "¿A quién va dirigido el **manual de usuario** de una aplicación?",
+      "options": [
+        "Al usuario final, para explicarle cómo usar las funcionalidades",
+        "Al equipo de desarrollo, para describir la arquitectura interna",
+        "Al administrador, para explicar la instalación en servidores",
+        "Al equipo de pruebas, para definir los casos de prueba"
+      ],
+      "correct": 0,
+      "explanation": "El manual de usuario explica el uso de la aplicación sin entrar en detalles técnicos. La arquitectura interna se documenta en el manual técnico o de diseño, la instalación en el manual de instalación o administración, y los casos de prueba en el plan de pruebas.",
+      "difficulty": 1,
+      "tags": [
+        "manuales"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-013",
+      "moduleId": "di",
+      "topicId": "distribucion",
+      "stem": "Para que un `.jar` se pueda ejecutar con `java -jar app.jar`, ¿qué debe incluir su `META-INF/MANIFEST.MF`?",
+      "options": [
+        "La entrada `Class-Path` obligatoriamente",
+        "La lista de todos los ficheros `.class`",
+        "La versión mínima del sistema operativo",
+        "La entrada `Main-Class` con la clase que contiene el método `main`"
+      ],
+      "correct": 3,
+      "explanation": "`Main-Class: es.ejemplo.App` indica el punto de entrada. `Class-Path` es opcional y sirve para referenciar otros JAR de los que depende. El *manifest* no enumera las clases ni fija ninguna versión del sistema operativo.",
+      "difficulty": 2,
+      "tags": [
+        "jar",
+        "manifest"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-014",
+      "moduleId": "di",
+      "topicId": "distribucion",
+      "stem": "¿Qué herramienta del JDK, estable desde Java 16, genera instaladores nativos como `.msi`, `.deb` o `.dmg` para una aplicación Java?",
+      "options": [
+        "`jar`",
+        "`javadoc`",
+        "`jpackage`",
+        "`jdeps`"
+      ],
+      "correct": 2,
+      "explanation": "`jpackage` (JEP 392) empaqueta la aplicación junto con un *runtime* Java, que se puede reducir con `jlink`, y genera un instalador nativo de la plataforma. `jar` solo crea archivos JAR, `javadoc` genera documentación y `jdeps` analiza las dependencias entre clases y módulos.",
+      "difficulty": 2,
+      "tags": [
+        "jpackage"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "di-015",
+      "moduleId": "di",
+      "topicId": "pruebas",
+      "stem": "¿Qué herramienta se usa habitualmente para automatizar pruebas de interfaz de aplicaciones web en un navegador real?",
+      "options": [
+        "JaCoCo",
+        "Selenium WebDriver",
+        "Javadoc",
+        "SonarQube"
+      ],
+      "correct": 1,
+      "explanation": "Selenium WebDriver controla el navegador para simular las acciones del usuario: hacer clic, escribir, navegar y comprobar resultados. Otras herramientas parecidas son Playwright y Cypress, y TestFX hace lo mismo para JavaFX. JaCoCo mide la cobertura de código, Javadoc genera documentación y SonarQube hace análisis estático de calidad.",
+      "difficulty": 1,
+      "tags": [
+        "automatizacion",
+        "selenium"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

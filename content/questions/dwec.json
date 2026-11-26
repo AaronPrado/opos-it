@@ -1,0 +1,231 @@
+{
+  "moduleId": "dwec",
+  "questions": [
+    {
+      "id": "dwec-001",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "¿Qué devuelve `typeof null` en JavaScript?",
+      "options": [
+        "`\"null\"`",
+        "`\"undefined\"`",
+        "`\"object\"`",
+        "`\"number\"`"
+      ],
+      "correct": 2,
+      "explanation": "Es un fallo histórico del lenguaje que se ha mantenido por compatibilidad: `typeof null` devuelve `\"object\"`. Para comprobar si un valor es null se usa `valor === null`. `typeof undefined` devuelve `\"undefined\"`.",
+      "difficulty": 1,
+      "tags": [
+        "tipos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-002",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "¿Cuál de estas expresiones de JavaScript se evalúa a `true`?",
+      "options": [
+        "`0 === \"\"`",
+        "`null === undefined`",
+        "`NaN === NaN`",
+        "`0 == \"\"`"
+      ],
+      "correct": 3,
+      "explanation": "`==` aplica coerción: `\"\"` se convierte en 0, y por eso `0 == \"\"` da `true`. `===` compara sin coerción, así que `0 === \"\"` es `false`. `null == undefined` es `true`, pero con `===` da `false`. `NaN` no es igual a nada, ni siquiera a sí mismo; para comprobarlo se usa `Number.isNaN`.",
+      "difficulty": 2,
+      "tags": [
+        "comparacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-003",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nfunction contador() {\n  let n = 0;\n  return () => ++n;\n}\nconst c = contador();\nc();\nconsole.log(c());\n```",
+      "options": [
+        "`2`",
+        "`1`",
+        "`0`",
+        "`undefined`"
+      ],
+      "correct": 0,
+      "explanation": "La función flecha es un *closure*: conserva el acceso a la variable `n` del ámbito de `contador` incluso después de que esa función haya terminado. La primera llamada deja `n` en 1, y la segunda la incrementa a 2 y devuelve ese valor.",
+      "difficulty": 2,
+      "tags": [
+        "closures",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-004",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n```",
+      "options": [
+        "`0 1 2`",
+        "`3 3 3`",
+        "`0 0 0`",
+        "`undefined undefined undefined`"
+      ],
+      "correct": 1,
+      "explanation": "`var` tiene ámbito de función, así que las tres funciones comparten la misma `i`. Cuando se ejecutan los temporizadores, el bucle ya ha terminado e `i` vale 3. Con `let` se crea una variable nueva en cada iteración y se mostraría `0 1 2`.",
+      "difficulty": 3,
+      "tags": [
+        "var",
+        "let",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-005",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconsole.log(x);\nvar x = 5;\n```",
+      "options": [
+        "`5`",
+        "Lanza `ReferenceError`",
+        "`undefined`",
+        "`null`"
+      ],
+      "correct": 2,
+      "explanation": "Con `var`, la declaración se eleva (*hoisting*) al principio del ámbito, pero la asignación no. En el momento del `console.log`, `x` existe y vale `undefined`. Con `let` o `const` se lanzaría `ReferenceError`, porque la variable está en la zona muerta temporal (*temporal dead zone*).",
+      "difficulty": 2,
+      "tags": [
+        "hoisting",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-006",
+      "moduleId": "dwec",
+      "topicId": "dom",
+      "stem": "Dentro del manejador del evento `submit` de un formulario, ¿qué método evita que el navegador lo envíe y recargue la página?",
+      "options": [
+        "`event.stopPropagation()`",
+        "`return null`",
+        "`form.reset()`",
+        "`event.preventDefault()`"
+      ],
+      "correct": 3,
+      "explanation": "`preventDefault()` cancela la acción por defecto del evento: enviar el formulario, seguir un enlace, etc. `stopPropagation()` impide que el evento se propague a los ancestros, pero no cancela la acción por defecto. Devolver `null` no tiene efecto con `addEventListener`, y `reset()` vacía los campos.",
+      "difficulty": 1,
+      "tags": [
+        "eventos",
+        "formularios"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-007",
+      "moduleId": "dwec",
+      "topicId": "dom",
+      "stem": "¿Qué hace `event.stopPropagation()`?",
+      "options": [
+        "Impide que el evento siga propagándose a otros elementos (por ejemplo, a los ancestros en la fase de burbuja)",
+        "Cancela la acción por defecto del navegador",
+        "Elimina el *listener* del elemento",
+        "Detiene todos los temporizadores de la página"
+      ],
+      "correct": 0,
+      "explanation": "Un evento recorre las fases de captura, objetivo y burbuja. `stopPropagation()` corta ese recorrido, pero la acción por defecto se mantiene: para cancelarla se usa `preventDefault()`. Los *listeners* se eliminan con `removeEventListener`.",
+      "difficulty": 2,
+      "tags": [
+        "propagacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-008",
+      "moduleId": "dwec",
+      "topicId": "asincronia",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');\n```",
+      "options": [
+        "`A B C D`",
+        "`A D C B`",
+        "`A D B C`",
+        "`A C D B`"
+      ],
+      "correct": 1,
+      "explanation": "Primero se ejecuta el código síncrono: A y D. Después el *event loop* vacía la cola de **microtareas**, donde están las promesas (C), y solo entonces toma la siguiente **macrotarea**, el `setTimeout` (B). Por eso una promesa resuelta se ejecuta antes que un `setTimeout` con 0 ms.",
+      "difficulty": 3,
+      "tags": [
+        "event-loop",
+        "que-imprime"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-009",
+      "moduleId": "dwec",
+      "topicId": "asincronia",
+      "stem": "Si una petición `fetch` recibe una respuesta HTTP **404**, ¿qué ocurre con la promesa?",
+      "options": [
+        "Se rechaza con un `TypeError`",
+        "Se rechaza con un error 404",
+        "Se resuelve con un objeto `Response` cuyo `ok` es `false`; hay que comprobarlo explícitamente",
+        "No se resuelve nunca"
+      ],
+      "correct": 2,
+      "explanation": "`fetch` solo rechaza la promesa ante fallos de red, CORS o abortos. Cualquier respuesta HTTP, incluidas las 4xx y 5xx, la resuelve. Por eso es habitual escribir `if (!res.ok) throw new Error(res.status)`.",
+      "difficulty": 2,
+      "tags": [
+        "fetch"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-010",
+      "moduleId": "dwec",
+      "topicId": "almacenamiento",
+      "stem": "¿Qué diferencia hay entre `localStorage` y `sessionStorage`?",
+      "options": [
+        "`sessionStorage` se borra al cerrar la pestaña; `localStorage` persiste hasta que se elimina",
+        "`localStorage` se envía al servidor en cada petición",
+        "`sessionStorage` admite objetos y `localStorage` solo números",
+        "No hay diferencia"
+      ],
+      "correct": 0,
+      "explanation": "Las dos APIs guardan pares clave-valor de tipo cadena por origen. Para guardar objetos hay que convertirlos con `JSON.stringify` y recuperarlos con `JSON.parse`. `sessionStorage` está ligado a la pestaña. Ninguna de las dos se envía al servidor: lo que se envía en cada petición son las cookies.",
+      "difficulty": 1,
+      "tags": [
+        "web-storage"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

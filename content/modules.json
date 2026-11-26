@@ -1,0 +1,154 @@
+{
+  "modules": [
+    {
+      "id": "si",
+      "name": "Sistemas informáticos",
+      "topics": [
+        { "id": "hardware", "name": "Hardware y componentes" },
+        { "id": "numeracion", "name": "Sistemas de numeración y codificación" },
+        { "id": "so", "name": "Sistemas operativos: procesos, memoria, ficheros y permisos" },
+        { "id": "linux-windows", "name": "Linux y Windows: comandos y usuarios" },
+        { "id": "redes", "name": "Redes: OSI/TCP-IP, IPv4, subnetting, DNS, DHCP y puertos" }
+      ]
+    },
+    {
+      "id": "bd",
+      "name": "Bases de datos",
+      "topics": [
+        { "id": "er", "name": "Modelo entidad/relación" },
+        { "id": "relacional", "name": "Modelo relacional y paso a tablas" },
+        { "id": "normalizacion", "name": "Normalización (1FN–FNBC)" },
+        { "id": "sql-lenguajes", "name": "SQL: DDL, DML y DCL" },
+        { "id": "consultas", "name": "Consultas: JOIN, subconsultas, GROUP BY y HAVING" },
+        { "id": "transacciones", "name": "Vistas, índices y transacciones" },
+        { "id": "programacion-bd", "name": "Procedimientos, funciones y triggers" },
+        { "id": "nosql", "name": "NoSQL básico" }
+      ]
+    },
+    {
+      "id": "prog",
+      "name": "Programación",
+      "topics": [
+        { "id": "fundamentos", "name": "Java: tipos, control de flujo, arrays y cadenas" },
+        { "id": "poo", "name": "Programación orientada a objetos" },
+        { "id": "excepciones", "name": "Excepciones" },
+        { "id": "colecciones", "name": "Colecciones y genéricos" },
+        { "id": "ficheros", "name": "Ficheros y E/S" },
+        { "id": "lambdas", "name": "Lambdas y streams" },
+        { "id": "algoritmos", "name": "Ordenación, búsqueda y complejidad" }
+      ]
+    },
+    {
+      "id": "ed",
+      "name": "Entornos de desarrollo",
+      "topics": [
+        { "id": "metodologias", "name": "Ciclo de vida y metodologías" },
+        { "id": "ides", "name": "IDEs y herramientas" },
+        { "id": "git", "name": "Control de versiones con Git" },
+        { "id": "pruebas", "name": "Pruebas de software" },
+        { "id": "refactorizacion", "name": "Refactorización" },
+        { "id": "uml", "name": "UML" }
+      ]
+    },
+    {
+      "id": "ad",
+      "name": "Acceso a datos",
+      "topics": [
+        { "id": "ficheros", "name": "Ficheros: texto, binarios, XML y JSON" },
+        { "id": "jdbc", "name": "JDBC" },
+        { "id": "orm", "name": "ORM: JPA e Hibernate" },
+        { "id": "bd-objetos-nosql", "name": "Bases de datos de objetos y NoSQL" }
+      ]
+    },
+    {
+      "id": "di",
+      "name": "Desarrollo de interfaces",
+      "topics": [
+        { "id": "componentes-eventos", "name": "Componentes y eventos" },
+        { "id": "diseno-gui", "name": "Diseño de interfaces gráficas" },
+        { "id": "usabilidad", "name": "Usabilidad y accesibilidad" },
+        { "id": "informes", "name": "Informes" },
+        { "id": "documentacion", "name": "Documentación" },
+        { "id": "distribucion", "name": "Distribución de aplicaciones" },
+        { "id": "pruebas", "name": "Pruebas de interfaz" }
+      ]
+    },
+    {
+      "id": "psp",
+      "name": "Programación de servicios y procesos",
+      "topics": [
+        { "id": "procesos-hilos", "name": "Procesos e hilos" },
+        { "id": "concurrencia", "name": "Concurrencia en Java" },
+        { "id": "problemas", "name": "Condiciones de carrera e interbloqueos" },
+        { "id": "sockets", "name": "Sockets TCP y UDP" },
+        { "id": "servicios", "name": "Servicios en red" },
+        { "id": "seguridad", "name": "Seguridad y criptografía básica" }
+      ]
+    },
+    {
+      "id": "sge",
+      "name": "Sistemas de gestión empresarial",
+      "topics": [
+        { "id": "erp-crm", "name": "ERP y CRM" },
+        { "id": "odoo", "name": "Odoo" },
+        { "id": "bi", "name": "Business Intelligence" }
+      ]
+    },
+    {
+      "id": "diw",
+      "name": "Diseño de interfaces web",
+      "topics": [
+        { "id": "html", "name": "HTML semántico" },
+        { "id": "css", "name": "CSS: cascada, especificidad, flexbox y grid" },
+        { "id": "responsive", "name": "Diseño responsive" },
+        { "id": "accesibilidad", "name": "Accesibilidad (WCAG)" },
+        { "id": "usabilidad", "name": "Usabilidad" },
+        { "id": "multimedia", "name": "Multimedia web" }
+      ]
+    },
+    {
+      "id": "dwec",
+      "name": "Desarrollo web en entorno cliente",
+      "topics": [
+        { "id": "javascript", "name": "JavaScript: tipos, funciones, objetos y closures" },
+        { "id": "dom", "name": "DOM y eventos" },
+        { "id": "asincronia", "name": "Asincronía: promesas, async/await y fetch" },
+        { "id": "almacenamiento", "name": "Almacenamiento en el navegador" },
+        { "id": "frameworks", "name": "Frameworks" }
+      ]
+    },
+    {
+      "id": "dwes",
+      "name": "Desarrollo web en entorno servidor",
+      "topics": [
+        { "id": "arquitectura", "name": "Arquitectura cliente-servidor" },
+        { "id": "php", "name": "PHP: sintaxis, formularios, sesiones y cookies" },
+        { "id": "pdo", "name": "Acceso a bases de datos con PDO" },
+        { "id": "mvc", "name": "MVC" },
+        { "id": "rest", "name": "Servicios REST" },
+        { "id": "seguridad", "name": "Seguridad web" }
+      ]
+    },
+    {
+      "id": "desp",
+      "name": "Despliegue de aplicaciones web",
+      "topics": [
+        { "id": "servidores-web", "name": "Servidores web: Apache y Nginx" },
+        { "id": "http", "name": "HTTP, HTTPS y certificados" },
+        { "id": "servidores-app", "name": "Servidores de aplicaciones" },
+        { "id": "dns", "name": "DNS" },
+        { "id": "ftp", "name": "FTP y SFTP" },
+        { "id": "contenedores", "name": "Contenedores (Docker)" },
+        { "id": "cicd", "name": "CI/CD y control de versiones en el despliegue" }
+      ]
+    },
+    {
+      "id": "extra",
+      "name": "Bloque complementario",
+      "topics": [
+        { "id": "prl", "name": "Prevención de riesgos laborales básica" },
+        { "id": "navantia", "name": "Navantia como empresa" }
+      ]
+    }
+  ]
+}

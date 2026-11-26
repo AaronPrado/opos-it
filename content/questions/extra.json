@@ -1,0 +1,225 @@
+{
+  "moduleId": "extra",
+  "questions": [
+    {
+      "id": "extra-001",
+      "moduleId": "extra",
+      "topicId": "prl",
+      "stem": "¿Qué norma es la ley básica de prevención de riesgos laborales en España?",
+      "options": [
+        "El Real Decreto 39/1997",
+        "El Real Decreto 488/1997",
+        "El Estatuto de los Trabajadores",
+        "La Ley 31/1995, de Prevención de Riesgos Laborales"
+      ],
+      "correct": 3,
+      "explanation": "La Ley 31/1995, de 8 de noviembre, establece el marco general de la prevención. El RD 39/1997 aprueba el Reglamento de los Servicios de Prevención y el RD 488/1997 regula el trabajo con equipos de pantallas de visualización; ambos desarrollan esa ley. El Estatuto de los Trabajadores regula la relación laboral en general.",
+      "difficulty": 1,
+      "tags": [
+        "normativa"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-002",
+      "moduleId": "extra",
+      "topicId": "prl",
+      "stem": "¿Qué norma regula las disposiciones mínimas de seguridad y salud para el trabajo con equipos que incluyen pantallas de visualización?",
+      "options": [
+        "El Real Decreto 39/1997",
+        "La Ley Orgánica 3/2018",
+        "El Real Decreto 488/1997",
+        "El Real Decreto 486/1997"
+      ],
+      "correct": 2,
+      "explanation": "El RD 488/1997 es la norma específica para los puestos con pantalla, muy relevante en informática, y el INSHT (hoy INSST) publicó una guía técnica para aplicarlo. El RD 39/1997 regula los servicios de prevención y el RD 486/1997 los lugares de trabajo. La LO 3/2018 es la Ley de Protección de Datos Personales y garantía de los derechos digitales.",
+      "difficulty": 1,
+      "tags": [
+        "pantallas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-003",
+      "moduleId": "extra",
+      "topicId": "prl",
+      "stem": "Según la Ley 31/1995, ¿a partir de cuántos trabajadores es obligatorio constituir un **Comité de Seguridad y Salud** en una empresa o centro de trabajo?",
+      "options": [
+        "6 o más",
+        "50 o más",
+        "25 o más",
+        "250 o más"
+      ],
+      "correct": 1,
+      "explanation": "El artículo 38 establece que el Comité se constituye en las empresas o centros que cuenten con 50 o más trabajadores. Lo forman, a partes iguales, los delegados de prevención y representantes de la empresa.",
+      "difficulty": 2,
+      "tags": [
+        "participacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-004",
+      "moduleId": "extra",
+      "topicId": "prl",
+      "stem": "¿Quiénes son los **delegados de prevención**?",
+      "options": [
+        "Los representantes de los trabajadores con funciones específicas en materia de prevención de riesgos",
+        "Técnicos externos contratados por la empresa",
+        "Inspectores de Trabajo asignados a la empresa",
+        "Los responsables de recursos humanos"
+      ],
+      "correct": 0,
+      "explanation": "Según el artículo 35 de la Ley 31/1995, se designan por y entre los representantes del personal. Los técnicos externos pertenecen a un servicio de prevención ajeno, y la Inspección de Trabajo es un organismo público, no forma parte de la representación de los trabajadores.",
+      "difficulty": 1,
+      "tags": [
+        "participacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-005",
+      "moduleId": "extra",
+      "topicId": "prl",
+      "stem": "Entre los principios de la acción preventiva del artículo 15 de la Ley 31/1995, ¿qué debe anteponerse?",
+      "options": [
+        "La protección individual a la colectiva",
+        "La rapidez del trabajo a la evaluación de riesgos",
+        "La formación a la eliminación del riesgo",
+        "La protección colectiva a la individual"
+      ],
+      "correct": 3,
+      "explanation": "El artículo 15 incluye, entre otros principios: evitar los riesgos, evaluar los que no se puedan evitar, combatirlos en su origen, adaptar el trabajo a la persona y adoptar medidas que antepongan la protección colectiva a la individual. Los equipos de protección individual (EPI) son el último recurso.",
+      "difficulty": 2,
+      "tags": [
+        "principios"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-006",
+      "moduleId": "extra",
+      "topicId": "prl",
+      "stem": "Ante un riesgo **grave e inminente** para su vida o su salud, ¿qué derecho reconoce la Ley 31/1995 al trabajador?",
+      "options": [
+        "Ninguno: debe esperar instrucciones del superior",
+        "Solo comunicarlo por escrito al día siguiente",
+        "Interrumpir su actividad y, si es necesario, abandonar el lugar de trabajo",
+        "Exigir un aumento de sueldo por peligrosidad"
+      ],
+      "correct": 2,
+      "explanation": "El artículo 21 reconoce el derecho a interrumpir la actividad y abandonar el lugar de trabajo si se considera necesario, y el trabajador no puede sufrir perjuicio por ello, salvo que haya actuado de mala fe o con negligencia grave.",
+      "difficulty": 2,
+      "tags": [
+        "derechos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-007",
+      "moduleId": "extra",
+      "topicId": "navantia",
+      "stem": "¿Qué tipo de empresa es Navantia?",
+      "options": [
+        "Una empresa privada cotizada en el IBEX 35",
+        "Una empresa pública española, perteneciente a la SEPI",
+        "Una cooperativa de trabajadores",
+        "Un organismo del Ministerio de Defensa sin personalidad jurídica propia"
+      ],
+      "correct": 1,
+      "explanation": "Navantia es una sociedad mercantil estatal que pertenece al 100 % a la SEPI (Sociedad Estatal de Participaciones Industriales). No cotiza en bolsa ni es una cooperativa. Trabaja estrechamente con el Ministerio de Defensa como cliente, pero es una sociedad con personalidad jurídica propia.",
+      "difficulty": 1,
+      "tags": [
+        "empresa"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-008",
+      "moduleId": "extra",
+      "topicId": "navantia",
+      "stem": "¿Cuál es la actividad principal de Navantia?",
+      "options": [
+        "El diseño, construcción y mantenimiento de buques, especialmente militares, y sus sistemas",
+        "La fabricación de aviones de combate",
+        "La producción de vehículos blindados terrestres",
+        "La extracción de petróleo en alta mar"
+      ],
+      "correct": 0,
+      "explanation": "Navantia es una empresa de construcción naval que diseña y construye buques militares (fragatas, submarinos y buques anfibios, entre otros), así como sus sistemas de combate y de plataforma, y también da servicio de mantenimiento y reparación. Ha diversificado su actividad hacia, por ejemplo, las energías renovables marinas. Los aviones y los blindados son ámbitos de otras industrias de defensa.",
+      "difficulty": 1,
+      "tags": [
+        "actividad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-009",
+      "moduleId": "extra",
+      "topicId": "navantia",
+      "stem": "¿Cuál de estas localidades gallegas tiene un centro de construcción naval de Navantia?",
+      "options": [
+        "Vigo",
+        "Marín",
+        "Ribeira",
+        "Ferrol"
+      ],
+      "correct": 3,
+      "explanation": "Navantia tiene en la ría de Ferrol su centro Ferrol-Fene, donde está la plaza de esta convocatoria. Fuera de Galicia cuenta con centros en Cartagena y en la bahía de Cádiz. Marín es la sede de la Escuela Naval Militar, no un astillero de Navantia, y Vigo y Ribeira tienen astilleros, pero de empresas privadas.",
+      "difficulty": 1,
+      "tags": [
+        "centros"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "extra-010",
+      "moduleId": "extra",
+      "topicId": "navantia",
+      "stem": "¿Qué programa de la Armada española se construye en el astillero de Navantia en Ferrol?",
+      "options": [
+        "Los submarinos S-80",
+        "Las fragatas F-110",
+        "El avión de transporte A400M",
+        "El helicóptero de ataque Tigre"
+      ],
+      "correct": 1,
+      "explanation": "Las fragatas F-110 se construyen en Navantia Ferrol. Los submarinos S-80 se construyen en Cartagena. El A400M es un avión de Airbus y el Tigre un helicóptero de Airbus Helicopters, así que ninguno de los dos los fabrica Navantia.",
+      "difficulty": 2,
+      "tags": [
+        "programas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

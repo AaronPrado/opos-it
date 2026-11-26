@@ -1,0 +1,342 @@
+{
+  "moduleId": "ad",
+  "questions": [
+    {
+      "id": "ad-001",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "¿Qué clase de Java permite leer y escribir en cualquier posición de un fichero mediante el método `seek()`?",
+      "options": [
+        "`FileReader`",
+        "`BufferedWriter`",
+        "`RandomAccessFile`",
+        "`FileInputStream`"
+      ],
+      "correct": 2,
+      "explanation": "`RandomAccessFile` permite un acceso no secuencial: `seek(pos)` coloca el puntero en un byte concreto, y la misma instancia puede leer y escribir (modo \"rw\"). Las otras clases son *streams* secuenciales, y cada una sirve solo para leer o solo para escribir.",
+      "difficulty": 1,
+      "tags": [
+        "acceso-aleatorio"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-002",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "Al serializar un objeto Java con `ObjectOutputStream`, ¿qué ocurre con un atributo declarado `transient`?",
+      "options": [
+        "Se serializa cifrado",
+        "Provoca una `NotSerializableException`",
+        "Se serializa solo si es de tipo primitivo",
+        "No se serializa y, al deserializar, toma el valor por defecto de su tipo"
+      ],
+      "correct": 3,
+      "explanation": "`transient` excluye el atributo de la serialización. Se usa, por ejemplo, para contraseñas o datos que se pueden recalcular. Al deserializar queda a 0, `false` o `null`. `NotSerializableException` aparece cuando un atributo no `transient` es de una clase que no implementa `Serializable`.",
+      "difficulty": 2,
+      "tags": [
+        "serializacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-003",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "¿Qué diferencia principal hay entre los analizadores XML **DOM** y **SAX**?",
+      "options": [
+        "DOM carga todo el documento en memoria como un árbol; SAX lo recorre secuencialmente y genera eventos",
+        "SAX carga todo el documento en memoria; DOM genera eventos",
+        "Solo DOM puede leer atributos",
+        "SAX permite modificar el documento y volver a guardarlo"
+      ],
+      "correct": 0,
+      "explanation": "DOM construye un árbol navegable y modificable, cómodo de usar pero costoso en memoria con documentos grandes. SAX va notificando eventos como `startElement`, `characters` o `endElement` mientras lee, y consume poca memoria, pero no permite navegar hacia atrás ni modificar el documento. Ambos pueden leer atributos.",
+      "difficulty": 2,
+      "tags": [
+        "xml",
+        "sax",
+        "dom"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-004",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "Según el estándar JSON (RFC 8259), ¿cuál de estas afirmaciones es correcta?",
+      "options": [
+        "Las cadenas pueden ir entre comillas simples",
+        "Las claves de los objetos son cadenas entre comillas dobles",
+        "Admite comentarios con `//`",
+        "Tiene un tipo nativo para fechas"
+      ],
+      "correct": 1,
+      "explanation": "En JSON estricto, claves y cadenas van siempre entre comillas dobles. No se admiten comillas simples ni comentarios, aunque algunos formatos derivados, como JSON5, sí los permiten. Los tipos son: cadena, número, booleano, null, objeto y array. Las fechas suelen representarse como cadenas en formato ISO 8601.",
+      "difficulty": 2,
+      "tags": [
+        "json"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-005",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "¿Cuál es la principal ventaja de `PreparedStatement` frente a construir una consulta concatenando cadenas en un `Statement`?",
+      "options": [
+        "Permite ejecutar sentencias DDL",
+        "Devuelve los resultados ya ordenados",
+        "Separa el SQL de los datos mediante parámetros, lo que evita la inyección SQL y permite reutilizar la sentencia",
+        "No necesita una conexión abierta"
+      ],
+      "correct": 2,
+      "explanation": "Los parámetros `?` se envían como datos y nunca se interpretan como código SQL, así que una entrada maliciosa como `' OR '1'='1` no altera la consulta. Además, el SGBD puede precompilar la sentencia. Un `Statement` también ejecuta DDL, el orden lo determina el `ORDER BY` y cualquier sentencia necesita una conexión.",
+      "difficulty": 1,
+      "tags": [
+        "preparedstatement",
+        "seguridad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-006",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "Dada `PreparedStatement ps = con.prepareStatement(\"SELECT * FROM clientes WHERE ciudad = ? AND edad > ?\");`, ¿cómo se asigna la ciudad?",
+      "options": [
+        "`ps.setString(0, \"Ferrol\");`",
+        "`ps.setString(\"ciudad\", \"Ferrol\");`",
+        "`ps.set(1, \"Ferrol\");`",
+        "`ps.setString(1, \"Ferrol\");`"
+      ],
+      "correct": 3,
+      "explanation": "En JDBC los parámetros se numeran **desde 1**, según el orden de los `?`. `setString(0, ...)` lanza una `SQLException`, el `PreparedStatement` estándar no admite parámetros con nombre y no existe un método `set` genérico (sí existe `setObject`).",
+      "difficulty": 1,
+      "tags": [
+        "parametros"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-007",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "¿Cómo se agrupan varias sentencias en una transacción con JDBC?",
+      "options": [
+        "Con `con.setAutoCommit(false)`, ejecutando las sentencias y terminando con `con.commit()`, o con `con.rollback()` si hay un error",
+        "Ejecutando cada sentencia con `executeBatch()`, que siempre es transaccional",
+        "Llamando a `con.beginTransaction()`",
+        "No se puede: JDBC confirma siempre cada sentencia"
+      ],
+      "correct": 0,
+      "explanation": "Por defecto, la conexión está en modo *autocommit* y cada sentencia se confirma por separado. Al desactivarlo, los cambios quedan pendientes hasta `commit()`, y `rollback()` los deshace. `executeBatch` agrupa envíos por rendimiento, pero no garantiza por sí mismo que sea una transacción, y `beginTransaction()` no existe en `java.sql.Connection`.",
+      "difficulty": 2,
+      "tags": [
+        "transacciones"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-008",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "¿Qué devuelve `executeUpdate()` al ejecutar un `UPDATE` con JDBC?",
+      "options": [
+        "Un `ResultSet` con las filas modificadas",
+        "Un `int` con el número de filas afectadas",
+        "Un `boolean` que indica si hubo cambios",
+        "Nada (`void`)"
+      ],
+      "correct": 1,
+      "explanation": "`executeUpdate` se usa para INSERT, UPDATE, DELETE y DDL, y devuelve el número de filas afectadas (0 en las sentencias DDL). `executeQuery` devuelve un `ResultSet`, y `execute` devuelve un `boolean` que indica si el resultado es un `ResultSet`.",
+      "difficulty": 1,
+      "tags": [
+        "executeupdate"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-009",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "Tras ejecutar `ResultSet rs = st.executeQuery(sql);`, ¿dónde está situado inicialmente el cursor?",
+      "options": [
+        "En la primera fila",
+        "En la última fila",
+        "Antes de la primera fila, por lo que hay que llamar a `rs.next()` antes de leer",
+        "Fuera del conjunto, y solo se puede avanzar con `rs.first()`"
+      ],
+      "correct": 2,
+      "explanation": "El cursor empieza antes de la primera fila. Cada `next()` avanza una fila y devuelve `false` cuando no quedan más, de ahí el bucle `while (rs.next())`. Leer una columna sin haber llamado a `next()` lanza una `SQLException`.",
+      "difficulty": 1,
+      "tags": [
+        "resultset"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-010",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "En JPA, ¿qué anotaciones son imprescindibles para que una clase se mapee como entidad?",
+      "options": [
+        "`@Entity` en la clase y `@Id` en el atributo identificador",
+        "`@Table` y `@Column` en todos los atributos",
+        "`@Entity` y `@GeneratedValue`",
+        "`@Repository` y `@Id`"
+      ],
+      "correct": 0,
+      "explanation": "Una entidad necesita `@Entity` y una clave primaria marcada con `@Id`. `@Table` y `@Column` son opcionales: sin ellas se usan nombres por defecto. `@GeneratedValue` solo hace falta si el id se genera automáticamente, y `@Repository` es una anotación de Spring, no de JPA.",
+      "difficulty": 1,
+      "tags": [
+        "jpa",
+        "anotaciones"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-011",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "En JPA o Hibernate, ¿qué significa que una relación se declare con `FetchType.LAZY`?",
+      "options": [
+        "Que se cargan siempre junto a la entidad principal",
+        "Que la relación no se guarda en la base de datos",
+        "Que se cargan en un hilo en segundo plano",
+        "Que los datos relacionados se cargan solo cuando se accede a ellos por primera vez"
+      ],
+      "correct": 3,
+      "explanation": "Con LAZY, Hibernate pone un *proxy* o una colección perezosa y lanza la consulta al acceder a ella. Si eso ocurre con la sesión o el `EntityManager` ya cerrados, se produce `LazyInitializationException`. Cargar siempre los datos relacionados es EAGER, que es el valor por defecto en `@ManyToOne` y `@OneToOne`, mientras que `@OneToMany` y `@ManyToMany` son LAZY por defecto.",
+      "difficulty": 2,
+      "tags": [
+        "fetch",
+        "lazy"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-012",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "¿Sobre qué se escriben las consultas JPQL?",
+      "options": [
+        "Directamente sobre las tablas de la base de datos",
+        "Sobre ficheros XML de mapeo",
+        "Sobre las entidades y sus atributos, no sobre las tablas y columnas",
+        "Solo sobre vistas"
+      ],
+      "correct": 2,
+      "explanation": "Por ejemplo, `SELECT c FROM Cliente c WHERE c.ciudad = :ciudad` usa el nombre de la entidad (`Cliente`) y de su atributo, y el proveedor JPA lo traduce al SQL del SGBD. Para escribir SQL directamente se usan las consultas nativas (`createNativeQuery`).",
+      "difficulty": 2,
+      "tags": [
+        "jpql"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-013",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "En una relación bidireccional `@OneToMany` / `@ManyToOne` entre Departamento y Empleado, ¿para qué sirve `mappedBy`?",
+      "options": [
+        "Para indicar el nombre de la tabla intermedia",
+        "Para indicar el lado no propietario de la relación, de modo que la clave foránea la gestiona el otro lado",
+        "Para activar el borrado en cascada",
+        "Para indicar el nombre de la columna de la clave primaria"
+      ],
+      "correct": 1,
+      "explanation": "Se escribe `@OneToMany(mappedBy = \"departamento\")` en Departamento: la FK la gestiona el atributo `departamento` de Empleado, el lado `@ManyToOne` y propietario. Sin `mappedBy`, JPA trataría las dos anotaciones como dos relaciones distintas y podría crear una tabla de unión. La cascada se configura con `cascade` y las columnas con `@JoinColumn`.",
+      "difficulty": 3,
+      "tags": [
+        "relaciones",
+        "mappedby"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-014",
+      "moduleId": "ad",
+      "topicId": "bd-objetos-nosql",
+      "stem": "¿Qué documentos devuelve esta consulta de MongoDB?\n\n```javascript\ndb.clientes.find({ edad: { $gt: 30 }, ciudad: \"Ferrol\" })\n```",
+      "options": [
+        "Los clientes de Ferrol con edad mayor que 30",
+        "Los clientes de Ferrol o con edad mayor que 30",
+        "Los clientes con edad mayor o igual que 30",
+        "Solo el primer cliente de Ferrol mayor de 30"
+      ],
+      "correct": 0,
+      "explanation": "Las condiciones de un mismo objeto de filtro se combinan con un AND implícito, y `$gt` significa «mayor que» (para «mayor o igual» se usa `$gte`). Para un OR haría falta `$or: [...]`. `find` devuelve un cursor con todas las coincidencias; para obtener solo la primera se usa `findOne`.",
+      "difficulty": 2,
+      "tags": [
+        "mongodb",
+        "consultas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ad-015",
+      "moduleId": "ad",
+      "topicId": "bd-objetos-nosql",
+      "stem": "¿Qué ventaja principal ofrece una base de datos orientada a objetos (como ObjectDB o db4o) frente a una relacional usada desde Java?",
+      "options": [
+        "Usa siempre SQL estándar",
+        "No necesita definir clases",
+        "Garantiza mejor rendimiento en cualquier consulta",
+        "Guarda los objetos directamente, sin tener que traducirlos a tablas (sin desajuste de impedancia)"
+      ],
+      "correct": 3,
+      "explanation": "El desajuste de impedancia (*impedance mismatch*) es la diferencia entre el modelo de objetos y el relacional, que obliga a hacer el mapeo a mano o con un ORM. Una BDOO almacena el grafo de objetos tal cual. Estas bases suelen tener sus propios lenguajes de consulta (como OQL o JDOQL), trabajan sobre clases y no rinden siempre mejor.",
+      "difficulty": 1,
+      "tags": [
+        "bd-orientadas-objetos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

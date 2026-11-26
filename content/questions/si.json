@@ -1,0 +1,570 @@
+{
+  "moduleId": "si",
+  "questions": [
+    {
+      "id": "si-001",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cuál es el valor decimal del número hexadecimal `0x2F`?",
+      "options": [
+        "45",
+        "32",
+        "63",
+        "47"
+      ],
+      "correct": 3,
+      "explanation": "`0x2F` = 2·16 + 15 = 32 + 15 = **47**. 45 sale de tomar F como 13; 32 es solo el peso del 2 (2·16) sin sumar F; 63 es `0x3F`.",
+      "difficulty": 1,
+      "tags": [
+        "hexadecimal"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-002",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cómo se representa el número **−5** en complemento a dos con 8 bits?",
+      "options": [
+        "`10000101`",
+        "`11111010`",
+        "`11111011`",
+        "`00000101`"
+      ],
+      "correct": 2,
+      "explanation": "Se parte de +5 = `00000101`, se invierten los bits (`11111010`, que es el complemento a uno) y se suma 1: `11111011`. `10000101` es la representación en signo-magnitud, `11111010` es complemento a uno y `00000101` es +5.",
+      "difficulty": 2,
+      "tags": [
+        "complemento-a-dos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-003",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Qué rango de enteros puede representarse en complemento a dos con 8 bits?",
+      "options": [
+        "De −127 a 127",
+        "De −128 a 127",
+        "De −128 a 128",
+        "De 0 a 255"
+      ],
+      "correct": 1,
+      "explanation": "Con n bits en complemento a dos el rango es de −2^(n−1) a 2^(n−1) − 1, es decir, de −128 a 127 con 8 bits. De −127 a 127 corresponde a signo-magnitud o complemento a uno (que tienen dos ceros). De 0 a 255 es el rango sin signo. 128 no es representable con signo en 8 bits.",
+      "difficulty": 2,
+      "tags": [
+        "complemento-a-dos",
+        "rangos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-004",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cuál es el equivalente hexadecimal del binario `1101 0110`?",
+      "options": [
+        "`D6`",
+        "`B6`",
+        "`D5`",
+        "`6D`"
+      ],
+      "correct": 0,
+      "explanation": "Cada grupo de 4 bits es una cifra hexadecimal: `1101` = 13 = D y `0110` = 6, luego `D6`. `B6` toma `1101` como 11; `D5` toma `0110` como 5; `6D` invierte el orden de los nibbles.",
+      "difficulty": 1,
+      "tags": [
+        "binario",
+        "hexadecimal"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-005",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cuántos bits se necesitan como mínimo para codificar 1000 valores distintos?",
+      "options": [
+        "9",
+        "11",
+        "8",
+        "10"
+      ],
+      "correct": 3,
+      "explanation": "Se necesita el menor n con 2^n ≥ 1000. 2^9 = 512 no basta y 2^10 = 1024 sí, así que n = 10. Con 8 bits solo hay 256 combinaciones, y 11 bits funcionarían pero no es el mínimo.",
+      "difficulty": 1,
+      "tags": [
+        "bits"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-006",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Qué tipo de registro DNS indica los servidores de correo de un dominio?",
+      "options": [
+        "CNAME",
+        "PTR",
+        "MX",
+        "AAAA"
+      ],
+      "correct": 2,
+      "explanation": "El registro **MX** (Mail eXchanger) indica qué servidores reciben el correo del dominio y con qué preferencia. CNAME define un alias, PTR se usa en la resolución inversa (de IP a nombre) y AAAA asocia un nombre a una dirección IPv6.",
+      "difficulty": 1,
+      "tags": [
+        "dns"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-007",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Cuál de las siguientes memorias es volátil?",
+      "options": [
+        "ROM",
+        "DRAM",
+        "Memoria flash NAND",
+        "EEPROM"
+      ],
+      "correct": 1,
+      "explanation": "La DRAM pierde su contenido al quitar la alimentación (y además necesita refresco periódico), por eso es volátil. ROM, flash NAND y EEPROM son memorias no volátiles: conservan los datos sin alimentación.",
+      "difficulty": 1,
+      "tags": [
+        "memoria"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-008",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Qué componente se encarga de traducir direcciones lógicas (virtuales) a direcciones físicas?",
+      "options": [
+        "La MMU (unidad de gestión de memoria)",
+        "La ALU",
+        "El controlador DMA",
+        "La unidad de control"
+      ],
+      "correct": 0,
+      "explanation": "La **MMU** traduce direcciones virtuales a físicas usando las tablas de páginas (con ayuda de la TLB) y aplica la protección de memoria. La ALU hace operaciones aritméticas y lógicas, el controlador DMA transfiere datos entre dispositivos y memoria sin pasar por la CPU, y la unidad de control decodifica y secuencia las instrucciones.",
+      "difficulty": 2,
+      "tags": [
+        "memoria",
+        "mmu"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-009",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Cuál es el orden correcto de mayor a menor velocidad de acceso?",
+      "options": [
+        "Caché L1, registros, RAM, caché L2, SSD",
+        "Registros, RAM, caché L1, caché L2, SSD",
+        "SSD, RAM, caché L2, caché L1, registros",
+        "Registros, caché L1, caché L2, RAM, SSD"
+      ],
+      "correct": 3,
+      "explanation": "En la jerarquía de memoria, cuanto más cerca de la CPU, más rápida, más cara y más pequeña: registros, cachés L1, L2 (y L3), memoria principal y, por último, almacenamiento secundario como un SSD. El resto de opciones altera ese orden (la última lo da de menor a mayor).",
+      "difficulty": 1,
+      "tags": [
+        "jerarquia-memoria"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-010",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Qué nivel de RAID duplica los datos en espejo en dos o más discos?",
+      "options": [
+        "RAID 0",
+        "RAID 1",
+        "RAID 5",
+        "RAID 6"
+      ],
+      "correct": 1,
+      "explanation": "**RAID 1** (mirroring) escribe la misma información en todos los discos del conjunto. RAID 0 reparte los datos en bandas sin redundancia, RAID 5 usa paridad distribuida (tolera el fallo de un disco) y RAID 6 usa doble paridad (tolera dos).",
+      "difficulty": 2,
+      "tags": [
+        "raid",
+        "almacenamiento"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-011",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "¿Qué algoritmo de planificación asigna a cada proceso un *quantum* de tiempo y los atiende por turnos en una cola circular?",
+      "options": [
+        "FCFS (primero en llegar, primero en ser servido)",
+        "SJF (el trabajo más corto primero)",
+        "Round Robin",
+        "Por prioridades sin expulsión"
+      ],
+      "correct": 2,
+      "explanation": "Round Robin es apropiativo: cuando un proceso agota su quantum, se expulsa y vuelve al final de la cola de listos. FCFS atiende por orden de llegada sin expulsión, SJF elige el proceso con la ráfaga más corta y la planificación por prioridades elige según la prioridad, no por turnos.",
+      "difficulty": 1,
+      "tags": [
+        "planificacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-012",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "En un sistema con planificación apropiativa, ¿cuándo pasa un proceso del estado **en ejecución** al estado **listo**?",
+      "options": [
+        "Cuando solicita una operación de E/S",
+        "Cuando termina la operación de E/S que esperaba",
+        "Cuando crea un proceso hijo",
+        "Cuando agota su quantum o lo expulsa un proceso más prioritario"
+      ],
+      "correct": 3,
+      "explanation": "Pasar de ejecución a listo es una expulsión: el proceso puede seguir ejecutándose, pero pierde la CPU. Al solicitar E/S pasa a **bloqueado**; al terminar la E/S pasa de bloqueado a listo, no desde ejecución; crear un hijo no obliga a abandonar la CPU.",
+      "difficulty": 2,
+      "tags": [
+        "procesos",
+        "estados"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-013",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "La paginación elimina la fragmentación externa, pero ¿qué problema puede producir?",
+      "options": [
+        "Fragmentación interna en la última página de cada proceso",
+        "Fragmentación externa entre los marcos de página",
+        "La pérdida de la protección entre procesos",
+        "La imposibilidad de usar memoria virtual"
+      ],
+      "correct": 0,
+      "explanation": "Las páginas tienen un tamaño fijo, así que si un proceso no ocupa su última página completa, ese espacio se desperdicia: es fragmentación interna. No hay fragmentación externa porque cualquier marco libre sirve. La protección se mantiene mediante las tablas de páginas, y la paginación es precisamente la base habitual de la memoria virtual.",
+      "difficulty": 2,
+      "tags": [
+        "memoria",
+        "paginacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-014",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "¿Cuál de las siguientes **no** es una de las cuatro condiciones de Coffman necesarias para que se produzca un interbloqueo?",
+      "options": [
+        "Exclusión mutua",
+        "Inanición",
+        "Retención y espera",
+        "Espera circular"
+      ],
+      "correct": 1,
+      "explanation": "Las cuatro condiciones de Coffman son: exclusión mutua, retención y espera, no expropiación y espera circular. La inanición (*starvation*) es otro problema: un proceso que nunca llega a obtener un recurso porque siempre se atiende antes a otros, aunque no haya bloqueo mutuo.",
+      "difficulty": 2,
+      "tags": [
+        "interbloqueo"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-015",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "En un sistema de ficheros tipo ext4, ¿qué información **no** se guarda en el inodo de un fichero?",
+      "options": [
+        "Los permisos",
+        "El UID del propietario",
+        "El nombre del fichero",
+        "Las referencias a los bloques de datos"
+      ],
+      "correct": 2,
+      "explanation": "El nombre no está en el inodo, sino en las entradas de directorio, que asocian nombres con números de inodo. Por eso un mismo inodo puede tener varios nombres (enlaces duros). El inodo guarda los metadatos: tipo, permisos, propietario y grupo, tamaño, marcas de tiempo, contador de enlaces y la ubicación de los bloques (en ext4, mediante *extents*).",
+      "difficulty": 3,
+      "tags": [
+        "ficheros",
+        "inodos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-016",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué permisos deja el comando `chmod 754 informe.sh`?",
+      "options": [
+        "`rwxr-x-w-`",
+        "`rwxrw-r--`",
+        "`rw-r-xr--`",
+        "`rwxr-xr--`"
+      ],
+      "correct": 3,
+      "explanation": "Cada cifra octal se suma con r=4, w=2 y x=1. 7 = rwx (propietario), 5 = r-x (grupo) y 4 = r-- (otros), así que queda `rwxr-xr--`. `rwxr-x-w-` sería 752, `rwxrw-r--` sería 764 y `rw-r-xr--` sería 654.",
+      "difficulty": 1,
+      "tags": [
+        "permisos",
+        "chmod"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-017",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "Con `umask 022`, ¿qué permisos tendrá un fichero regular recién creado por un programa que solicita el modo 666?",
+      "options": [
+        "644 (`rw-r--r--`)",
+        "755 (`rwxr-xr-x`)",
+        "622 (`rw--w--w-`)",
+        "600 (`rw-------`)"
+      ],
+      "correct": 0,
+      "explanation": "La máscara quita los bits que tiene activos: 666 sin los bits 022 da 644. 755 es lo que se obtiene para directorios, que parten de 777. 622 no tiene sentido, porque la umask no añade permisos de escritura, y 600 correspondería a una umask 077.",
+      "difficulty": 2,
+      "tags": [
+        "permisos",
+        "umask"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-018",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué hace el comando `grep -v error registro.log`?",
+      "options": [
+        "Cuenta las líneas que contienen «error»",
+        "Muestra las líneas que **no** contienen «error»",
+        "Busca «error» sin distinguir mayúsculas y minúsculas",
+        "Muestra solo el nombre del fichero si contiene «error»"
+      ],
+      "correct": 1,
+      "explanation": "La opción `-v` (*invert match*) invierte la selección. Para contar se usa `-c`, para no distinguir mayúsculas `-i` y para mostrar solo los nombres de fichero `-l`.",
+      "difficulty": 1,
+      "tags": [
+        "comandos",
+        "grep"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-019",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿En qué fichero guardan normalmente las distribuciones Linux actuales los hashes de las contraseñas de los usuarios?",
+      "options": [
+        "`/etc/passwd`",
+        "`/etc/group`",
+        "`/etc/shadow`",
+        "`/etc/login.defs`"
+      ],
+      "correct": 2,
+      "explanation": "`/etc/shadow` contiene los hashes y los datos de caducidad de las contraseñas, y solo lo puede leer root. `/etc/passwd` es legible por todos y guarda la información de las cuentas (UID, GID, directorio personal, shell), con una `x` en el campo de contraseña. `/etc/group` define los grupos y `/etc/login.defs` la configuración por defecto de las cuentas.",
+      "difficulty": 1,
+      "tags": [
+        "usuarios",
+        "seguridad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-020",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "En Windows, ¿qué comando muestra la configuración completa de las interfaces de red, incluidas la dirección MAC y los servidores DNS?",
+      "options": [
+        "`ipconfig /release`",
+        "`netstat -an`",
+        "`ipconfig /all`",
+        "`tracert`"
+      ],
+      "correct": 2,
+      "explanation": "`ipconfig /all` muestra todos los detalles de cada adaptador. `ipconfig /release` libera la concesión DHCP, `netstat -an` lista conexiones y puertos en formato numérico, y `tracert` muestra la ruta hasta un destino.",
+      "difficulty": 1,
+      "tags": [
+        "windows",
+        "redes"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-021",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Cuántas direcciones de host utilizables tiene una subred IPv4 `/26`?",
+      "options": [
+        "64",
+        "62",
+        "30",
+        "126"
+      ],
+      "correct": 1,
+      "explanation": "Con un prefijo /26 quedan 32 − 26 = 6 bits para hosts: 2^6 = 64 direcciones, menos la de red y la de broadcast, lo que deja 62. 64 es el total de direcciones sin descontar esas dos, 30 corresponde a un /27 y 126 a un /25.",
+      "difficulty": 1,
+      "tags": [
+        "subnetting"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-022",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Cuál es la dirección de broadcast de la subred a la que pertenece `192.168.10.77/27`?",
+      "options": [
+        "192.168.10.95",
+        "192.168.10.64",
+        "192.168.10.127",
+        "192.168.10.96"
+      ],
+      "correct": 0,
+      "explanation": "Un /27 forma bloques de 32 direcciones en el último octeto: 0, 32, 64, 96… 77 cae en el bloque 64–95, así que la red es .64 y el broadcast .95. .96 es la red siguiente y .127 sería el broadcast de un /26 (bloque 64–127).",
+      "difficulty": 2,
+      "tags": [
+        "subnetting",
+        "broadcast"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-023",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Qué protocolo de transporte y qué puertos utiliza DHCP para IPv4?",
+      "options": [
+        "TCP, puerto 67 en el servidor y 68 en el cliente",
+        "TCP, puerto 53",
+        "UDP, puertos 161 y 162",
+        "UDP, puerto 67 en el servidor y 68 en el cliente"
+      ],
+      "correct": 3,
+      "explanation": "DHCP (sobre IPv4) usa UDP, porque el cliente todavía no tiene dirección IP y necesita difusión, algo que TCP no permite. El servidor escucha en el 67 y el cliente en el 68. El 53 es DNS, y los puertos 161 y 162 son SNMP.",
+      "difficulty": 1,
+      "tags": [
+        "dhcp",
+        "puertos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-024",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿En qué capa del modelo OSI trabaja principalmente un router?",
+      "options": [
+        "Capa 2, de enlace de datos",
+        "Capa 4, de transporte",
+        "Capa 3, de red",
+        "Capa 1, física"
+      ],
+      "correct": 2,
+      "explanation": "El router encamina paquetes entre redes usando direcciones lógicas (IP), lo que corresponde a la capa de red. Los switches tradicionales trabajan en la capa 2 con direcciones MAC, la capa 4 gestiona la comunicación extremo a extremo (TCP/UDP) y la capa 1 corresponde a las señales físicas (repetidores y hubs).",
+      "difficulty": 1,
+      "tags": [
+        "osi"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-025",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Cuál de las siguientes direcciones IPv4 es privada según la RFC 1918?",
+      "options": [
+        "172.32.0.1",
+        "172.20.5.1",
+        "192.169.1.1",
+        "11.0.0.1"
+      ],
+      "correct": 1,
+      "explanation": "Los rangos privados son 10.0.0.0/8, 172.16.0.0/12 (de 172.16.0.0 a 172.31.255.255) y 192.168.0.0/16. 172.20.5.1 está dentro de 172.16/12. 172.32.0.1 queda justo fuera de ese bloque, 192.169.1.1 no pertenece a 192.168/16 y 11.0.0.1 es pública (el rango privado es 10/8).",
+      "difficulty": 2,
+      "tags": [
+        "ipv4",
+        "direcciones-privadas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

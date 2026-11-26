@@ -1,0 +1,228 @@
+{
+  "moduleId": "sge",
+  "questions": [
+    {
+      "id": "sge-001",
+      "moduleId": "sge",
+      "topicId": "erp-crm",
+      "stem": "¿Qué caracteriza a un sistema ERP?",
+      "options": [
+        "Integra los procesos de negocio de la empresa (finanzas, compras, ventas, inventario, RR. HH.…) sobre una base de datos común",
+        "Gestiona únicamente la relación con los clientes",
+        "Es una herramienta de análisis de datos históricos",
+        "Es un sistema operativo para servidores empresariales"
+      ],
+      "correct": 0,
+      "explanation": "Un ERP (*Enterprise Resource Planning*) se organiza en módulos que comparten datos, de modo que se evitan duplicidades y la información está integrada. La relación con los clientes es el ámbito del CRM, que a menudo es un módulo más del ERP, y el análisis de datos históricos corresponde al BI.",
+      "difficulty": 1,
+      "tags": [
+        "erp"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-002",
+      "moduleId": "sge",
+      "topicId": "erp-crm",
+      "stem": "¿Cuál es el objetivo principal de un sistema CRM?",
+      "options": [
+        "Planificar la producción en fábrica",
+        "Gestionar la relación con los clientes: contactos, oportunidades, ventas y servicio posventa",
+        "Llevar la contabilidad general",
+        "Gestionar las nóminas"
+      ],
+      "correct": 1,
+      "explanation": "CRM significa *Customer Relationship Management*: centraliza la información de clientes y clientes potenciales y el seguimiento comercial. La producción (MRP), la contabilidad y las nóminas son áreas propias de otros módulos de un ERP.",
+      "difficulty": 1,
+      "tags": [
+        "crm"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-003",
+      "moduleId": "sge",
+      "topicId": "erp-crm",
+      "stem": "¿Qué sigla corresponde a la gestión de la cadena de suministro?",
+      "options": [
+        "CRM",
+        "BI",
+        "SCM",
+        "HRM"
+      ],
+      "correct": 2,
+      "explanation": "SCM es *Supply Chain Management* e incluye aprovisionamiento, logística y relación con los proveedores. CRM es la gestión de clientes, BI la inteligencia de negocio y HRM la gestión de recursos humanos.",
+      "difficulty": 1,
+      "tags": [
+        "siglas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-004",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "¿Qué sistema gestor de bases de datos utiliza Odoo?",
+      "options": [
+        "MySQL",
+        "Oracle Database",
+        "SQL Server",
+        "PostgreSQL"
+      ],
+      "correct": 3,
+      "explanation": "Odoo está escrito en Python y su ORM trabaja exclusivamente con PostgreSQL. No admite oficialmente MySQL, Oracle ni SQL Server.",
+      "difficulty": 1,
+      "tags": [
+        "arquitectura"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-005",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "En versiones actuales de Odoo (desde la 10), ¿qué fichero describe un módulo: nombre, versión, dependencias y ficheros de datos?",
+      "options": [
+        "`__manifest__.py`",
+        "`__init__.py`",
+        "`setup.py`",
+        "`module.xml`"
+      ],
+      "correct": 0,
+      "explanation": "`__manifest__.py` contiene un diccionario con `name`, `version`, `depends`, `data` y otras claves; antes de la versión 10 se llamaba `__openerp__.py`. `__init__.py` es el fichero que convierte la carpeta en un paquete Python e importa los submódulos. `setup.py` es para el empaquetado estándar de Python, y `module.xml` no existe en Odoo.",
+      "difficulty": 2,
+      "tags": [
+        "modulos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-006",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "En Odoo, ¿de qué clase hereda normalmente un modelo cuyos registros se guardan de forma permanente en la base de datos?",
+      "options": [
+        "`models.TransientModel`",
+        "`models.Model`",
+        "`models.AbstractModel`",
+        "`http.Controller`"
+      ],
+      "correct": 1,
+      "explanation": "`models.Model` crea una tabla persistente. `TransientModel` se usa en asistentes (*wizards*) y sus registros se borran periódicamente. `AbstractModel` no crea ninguna tabla y sirve para compartir comportamiento mediante herencia, y `http.Controller` define rutas web, no modelos.",
+      "difficulty": 2,
+      "tags": [
+        "orm",
+        "modelos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-007",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "¿En qué formato se definen las vistas (formulario, lista, kanban…) de un módulo Odoo?",
+      "options": [
+        "JSON",
+        "YAML",
+        "XML",
+        "HTML puro, sin plantillas"
+      ],
+      "correct": 2,
+      "explanation": "Las vistas se declaran como registros `ir.ui.view` en ficheros XML, que se cargan desde la clave `data` del *manifest*. Las plantillas web y los informes usan QWeb, que también se basa en XML.",
+      "difficulty": 1,
+      "tags": [
+        "vistas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-008",
+      "moduleId": "sge",
+      "topicId": "bi",
+      "stem": "¿Qué diferencia hay entre los sistemas OLTP y OLAP?",
+      "options": [
+        "OLAP procesa las transacciones del día a día; OLTP sirve para el análisis",
+        "Son sinónimos",
+        "OLTP solo funciona con bases de datos NoSQL",
+        "OLTP procesa muchas transacciones cortas del día a día; OLAP sirve para el análisis multidimensional de grandes volúmenes de datos históricos"
+      ],
+      "correct": 3,
+      "explanation": "Un sistema OLTP, como la base de datos de un ERP, está normalizado y optimizado para inserciones y actualizaciones. Un sistema OLAP, como un almacén de datos o un cubo, suele estar desnormalizado y optimizado para consultas de agregación por dimensiones como el tiempo, el producto o la región.",
+      "difficulty": 1,
+      "tags": [
+        "olap",
+        "oltp"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-009",
+      "moduleId": "sge",
+      "topicId": "bi",
+      "stem": "¿Qué significan las siglas ETL en un proyecto de Business Intelligence?",
+      "options": [
+        "Extracción, transformación y carga de datos",
+        "Evaluación, prueba y lanzamiento",
+        "Exportación, traducción y listado",
+        "Entrada, tratamiento y lectura"
+      ],
+      "correct": 0,
+      "explanation": "El proceso ETL (*Extract, Transform, Load*) extrae los datos de los sistemas de origen, los limpia y homogeneiza, y los carga en el almacén de datos. Una variante moderna es ELT, que carga los datos primero y los transforma después.",
+      "difficulty": 1,
+      "tags": [
+        "etl"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "sge-010",
+      "moduleId": "sge",
+      "topicId": "bi",
+      "stem": "En un almacén de datos con **esquema en estrella**, ¿cómo se organizan las tablas?",
+      "options": [
+        "Todas las tablas en tercera forma normal y sin una tabla central",
+        "Una única tabla con todos los datos",
+        "Una tabla de hechos central con las medidas, rodeada de tablas de dimensiones",
+        "Tablas de dimensiones normalizadas en varios niveles, sin tabla de hechos"
+      ],
+      "correct": 2,
+      "explanation": "La tabla de hechos (por ejemplo, ventas) contiene medidas numéricas y claves foráneas hacia las dimensiones (fecha, producto, cliente), que están desnormalizadas para que las consultas sean sencillas. Si las dimensiones se normalizan en varios niveles, el esquema pasa a llamarse en copo de nieve, pero sigue teniendo una tabla de hechos.",
+      "difficulty": 2,
+      "tags": [
+        "data-warehouse",
+        "estrella"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

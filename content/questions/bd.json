@@ -1,0 +1,564 @@
+{
+  "moduleId": "bd",
+  "questions": [
+    {
+      "id": "bd-001",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "Al pasar al modelo relacional una relación **N:M** entre las entidades ALUMNO y ASIGNATURA, ¿qué se hace normalmente?",
+      "options": [
+        "Se añade la clave de ASIGNATURA como clave foránea en ALUMNO",
+        "Se crea una tabla nueva cuya clave primaria combina las claves de ALUMNO y ASIGNATURA",
+        "Se añade la clave de ALUMNO como clave foránea en ASIGNATURA",
+        "Se fusionan ALUMNO y ASIGNATURA en una sola tabla"
+      ],
+      "correct": 1,
+      "explanation": "Una relación N:M no se puede representar con una sola clave foránea, porque cada fila tendría que referenciar a varias filas de la otra tabla. Por eso se crea una tabla intermedia (por ejemplo, MATRICULA) con las dos claves foráneas, que juntas forman la clave primaria, más los atributos propios de la relación. Propagar la clave a una de las dos tablas solo sirve en relaciones 1:N o 1:1, y fusionar las tablas provocaría redundancia.",
+      "difficulty": 1,
+      "tags": [
+        "er",
+        "cardinalidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-002",
+      "moduleId": "bd",
+      "topicId": "er",
+      "stem": "En el modelo entidad/relación, ¿qué es una entidad débil?",
+      "options": [
+        "Una entidad cuyas ocurrencias no se identifican solo con sus atributos y dependen de una entidad fuerte",
+        "Una entidad sin ningún atributo",
+        "Una entidad que participa en una sola relación",
+        "Una entidad cuyos atributos son todos opcionales"
+      ],
+      "correct": 0,
+      "explanation": "Una entidad débil necesita la clave de la entidad fuerte de la que depende para identificarse (dependencia en identificación), como LÍNEA_PEDIDO respecto a PEDIDO. También puede tener una dependencia solo en existencia. No tiene que ver con el número de atributos ni de relaciones en que participa, ni con su opcionalidad.",
+      "difficulty": 2,
+      "tags": [
+        "entidad-debil"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-003",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "Una entidad EMPLEADO tiene el atributo multivaluado *teléfonos*. ¿Cómo se representa correctamente en el modelo relacional?",
+      "options": [
+        "Con una columna *teléfonos* que contiene los números separados por comas",
+        "Con columnas telefono1, telefono2 y telefono3 en EMPLEADO",
+        "Con la tabla EMPLEADO repetida una vez por cada teléfono",
+        "Con una tabla aparte (empleado_id, teléfono) que tiene una clave foránea hacia EMPLEADO"
+      ],
+      "correct": 3,
+      "explanation": "Los atributos multivaluados se llevan a una tabla independiente, con clave primaria (empleado_id, teléfono). Guardar una lista separada por comas viola la 1FN porque el valor no es atómico. Las columnas fijas limitan cuántos teléfonos caben y dejan muchos nulos, y repetir el empleado introduce redundancia y anomalías de actualización.",
+      "difficulty": 2,
+      "tags": [
+        "er",
+        "atributo-multivaluado"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-004",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "¿Qué es una clave foránea (*foreign key*)?",
+      "options": [
+        "Un atributo que identifica de forma única cada fila de su propia tabla",
+        "Un índice que acelera las búsquedas por una columna",
+        "Un atributo o conjunto de atributos que referencia la clave primaria (o una clave candidata) de otra tabla o de la misma",
+        "Una clave que el SGBD genera automáticamente"
+      ],
+      "correct": 2,
+      "explanation": "La clave foránea establece la integridad referencial: sus valores tienen que existir en la clave referenciada o ser nulos. Lo que identifica de forma única cada fila es la clave primaria o candidata. Un índice es una estructura física de acceso (muchos SGBD crean uno automáticamente, pero no es lo que define una FK), y una clave autogenerada es un mecanismo (AUTO_INCREMENT, IDENTITY o secuencias) que no implica ninguna referencia.",
+      "difficulty": 1,
+      "tags": [
+        "claves"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-005",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "Si una clave foránea se define con `ON DELETE CASCADE`, ¿qué ocurre al borrar una fila de la tabla referenciada (padre)?",
+      "options": [
+        "Se ponen a NULL las claves foráneas de las filas hijas",
+        "Se borran automáticamente las filas de la tabla hija que la referencian",
+        "Se rechaza el borrado si hay filas hijas",
+        "Se borra la fila padre y las hijas quedan con una referencia inválida"
+      ],
+      "correct": 1,
+      "explanation": "`CASCADE` propaga el borrado a las filas dependientes. Ponerlas a NULL es `ON DELETE SET NULL`, y rechazar el borrado es el comportamiento de `RESTRICT` o `NO ACTION`, que suele ser el predeterminado. Dejar referencias inválidas violaría la integridad referencial, y el SGBD no lo permite.",
+      "difficulty": 2,
+      "tags": [
+        "integridad-referencial"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-006",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "En una relación **1:N** entre DEPARTAMENTO (1) y EMPLEADO (N), ¿dónde se coloca la clave foránea al pasar al modelo relacional?",
+      "options": [
+        "En EMPLEADO, referenciando a DEPARTAMENTO",
+        "En DEPARTAMENTO, referenciando a EMPLEADO",
+        "En una tabla intermedia obligatoria",
+        "En las dos tablas, cada una referenciando a la otra"
+      ],
+      "correct": 0,
+      "explanation": "En una relación 1:N la clave de la parte «1» se propaga a la parte «N»: cada empleado guarda el id de su departamento. Al revés, un departamento tendría que guardar varios empleados en una sola columna. La tabla intermedia es obligatoria en N:M y solo opcional en 1:N, y las referencias cruzadas en las dos tablas generan redundancia.",
+      "difficulty": 1,
+      "tags": [
+        "cardinalidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-007",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "¿Qué exige la primera forma normal (1FN)?",
+      "options": [
+        "Que no haya dependencias parciales respecto a la clave",
+        "Que no haya dependencias transitivas",
+        "Que todo determinante sea clave candidata",
+        "Que todos los atributos tengan valores atómicos, sin grupos repetitivos"
+      ],
+      "correct": 3,
+      "explanation": "La 1FN exige atomicidad: cada celda contiene un único valor y no hay grupos repetidos. Eliminar las dependencias parciales corresponde a la 2FN, las transitivas a la 3FN, y que todo determinante sea clave candidata es la FNBC.",
+      "difficulty": 1,
+      "tags": [
+        "1fn"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-008",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "Una tabla en 1FN con clave primaria compuesta (pedido_id, producto_id) tiene además el atributo *nombre_producto*, que depende solo de *producto_id*. ¿Qué forma normal incumple?",
+      "options": [
+        "La 1FN, por tener una clave compuesta",
+        "La 3FN únicamente, por una dependencia transitiva",
+        "La 2FN, por una dependencia parcial de la clave",
+        "Ninguna: la tabla está en FNBC"
+      ],
+      "correct": 2,
+      "explanation": "*nombre_producto* depende solo de una parte de la clave, *producto_id*: es una dependencia parcial, que la 2FN prohíbe. Una clave compuesta no incumple la 1FN. No es una dependencia transitiva (eso sería que un atributo no clave dependa de otro atributo no clave). Y como no cumple la 2FN, tampoco cumple la 3FN ni la FNBC.",
+      "difficulty": 2,
+      "tags": [
+        "2fn"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-009",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "¿Qué condición añade la tercera forma normal (3FN) a la segunda?",
+      "options": [
+        "Que todos los atributos sean atómicos",
+        "Que ningún atributo no primo dependa transitivamente de la clave",
+        "Que no existan dependencias multivaluadas",
+        "Que la clave primaria sea simple"
+      ],
+      "correct": 1,
+      "explanation": "La 3FN prohíbe dependencias del tipo clave → A → B, donde A y B no son primos: B tiene que depender directamente de la clave. La atomicidad es la 1FN, las dependencias multivaluadas se tratan en la 4FN, y la 3FN no exige que la clave sea simple.",
+      "difficulty": 2,
+      "tags": [
+        "3fn"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-010",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "¿Cuándo está una relación en forma normal de Boyce-Codd (FNBC)?",
+      "options": [
+        "Cuando está en 3FN y su clave primaria es simple",
+        "Cuando no tiene atributos nulos",
+        "Cuando está en 2FN y no tiene dependencias transitivas",
+        "Cuando, en toda dependencia funcional no trivial X → Y, X es superclave"
+      ],
+      "correct": 3,
+      "explanation": "La FNBC exige que todo determinante sea superclave (o, lo que es lo mismo, que contenga una clave candidata). Es más estricta que la 3FN, que permite X → Y con X no superclave si Y es un atributo primo. Estar en 2FN sin dependencias transitivas equivale a la 3FN, no a la FNBC. Los nulos no tienen nada que ver con la normalización.",
+      "difficulty": 3,
+      "tags": [
+        "fnbc"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-011",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "La relación R(A, B, C) tiene la clave A y las dependencias funcionales A → B y B → C. ¿En qué forma normal más alta está?",
+      "options": [
+        "2FN",
+        "1FN",
+        "3FN",
+        "FNBC"
+      ],
+      "correct": 0,
+      "explanation": "La clave es simple (A), así que no puede haber dependencias parciales y R está en 2FN. En cambio, A → B → C es una dependencia transitiva: C, que no es primo, depende de B, que no es superclave, y eso incumple la 3FN. Para llegar a 3FN se descompone en R1(A, B) y R2(B, C).",
+      "difficulty": 3,
+      "tags": [
+        "dependencias-funcionales"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-012",
+      "moduleId": "bd",
+      "topicId": "sql-lenguajes",
+      "stem": "¿A qué sublenguaje de SQL pertenece la sentencia `GRANT SELECT ON clientes TO analista;`?",
+      "options": [
+        "DDL (lenguaje de definición de datos)",
+        "DCL (lenguaje de control de datos)",
+        "DML (lenguaje de manipulación de datos)",
+        "TCL (lenguaje de control de transacciones)"
+      ],
+      "correct": 1,
+      "explanation": "GRANT y REVOKE gestionan permisos, así que son DCL. El DDL define estructuras (CREATE, ALTER, DROP), el DML manipula datos (SELECT, INSERT, UPDATE, DELETE) y el TCL controla transacciones (COMMIT, ROLLBACK, SAVEPOINT).",
+      "difficulty": 1,
+      "tags": [
+        "dcl"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-013",
+      "moduleId": "bd",
+      "topicId": "sql-lenguajes",
+      "stem": "¿Cuál de las siguientes afirmaciones sobre `DELETE` y `TRUNCATE` es correcta?",
+      "options": [
+        "`DELETE` elimina también la estructura de la tabla",
+        "`TRUNCATE` ejecuta los triggers `ON DELETE` fila a fila",
+        "`TRUNCATE` elimina todas las filas y no admite una cláusula `WHERE`",
+        "`DELETE` no puede deshacerse con `ROLLBACK`"
+      ],
+      "correct": 2,
+      "explanation": "`TRUNCATE` vacía la tabla entera; en la mayoría de SGBD se considera DDL, es más rápido y no ejecuta los triggers de fila. Para filtrar hay que usar `DELETE ... WHERE`. `DELETE` no elimina la estructura (eso lo hace `DROP TABLE`) y, al ser DML, se puede deshacer dentro de una transacción.",
+      "difficulty": 2,
+      "tags": [
+        "delete",
+        "truncate"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-014",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Qué devuelve `SELECT ... FROM empleados e LEFT JOIN departamentos d ON e.dept_id = d.id`?",
+      "options": [
+        "Solo los empleados que tienen departamento",
+        "Todos los departamentos, aunque no tengan empleados",
+        "El producto cartesiano de las dos tablas",
+        "Todos los empleados; los que no tienen departamento aparecen con NULL en las columnas de departamentos"
+      ],
+      "correct": 3,
+      "explanation": "El `LEFT JOIN` conserva todas las filas de la tabla izquierda (empleados) y rellena con NULL cuando no hay coincidencia. Quedarse solo con las filas que coinciden es el `INNER JOIN`, conservar todos los departamentos sería un `RIGHT JOIN` (o cambiar el orden de las tablas) y el producto cartesiano es un `CROSS JOIN`.",
+      "difficulty": 1,
+      "tags": [
+        "join"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-015",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "La columna *comision* de la tabla *empleados* tiene 10 filas, 3 de ellas con NULL. ¿Qué devuelve `SELECT COUNT(*), COUNT(comision) FROM empleados;`?",
+      "options": [
+        "10 y 7",
+        "10 y 10",
+        "7 y 7",
+        "7 y 10"
+      ],
+      "correct": 0,
+      "explanation": "`COUNT(*)` cuenta filas sin importar su contenido: 10. `COUNT(columna)` solo cuenta los valores no nulos: 7. Las demás funciones de agregado (SUM, AVG, MAX y MIN) también ignoran los NULL.",
+      "difficulty": 2,
+      "tags": [
+        "agregacion",
+        "null"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-016",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Cuál es la diferencia entre `WHERE` y `HAVING`?",
+      "options": [
+        "`HAVING` filtra filas antes de agrupar; `WHERE` filtra grupos",
+        "`WHERE` filtra filas antes de agrupar; `HAVING` filtra grupos después de `GROUP BY`",
+        "Son equivalentes, y `HAVING` solo se usa por legibilidad",
+        "`WHERE` solo admite columnas numéricas"
+      ],
+      "correct": 1,
+      "explanation": "El orden lógico de evaluación es FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Por eso en `WHERE` no se pueden usar agregados como `COUNT(*) > 2`, y en `HAVING` sí. No son equivalentes, y `WHERE` admite cualquier tipo de dato.",
+      "difficulty": 2,
+      "tags": [
+        "where",
+        "having"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-017",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "La tabla *emp* tiene en la columna *dept* los valores A, A, A, B, B y C. ¿Qué devuelve esta consulta?\n\n```sql\nSELECT dept, COUNT(*) AS n\nFROM emp\nGROUP BY dept\nHAVING COUNT(*) > 2;\n```",
+      "options": [
+        "Dos filas: (A, 3) y (B, 2)",
+        "Tres filas: (A, 3), (B, 2) y (C, 1)",
+        "Una fila: A, 3",
+        "Ninguna fila"
+      ],
+      "correct": 2,
+      "explanation": "Los grupos son A (3), B (2) y C (1), y `HAVING COUNT(*) > 2` solo deja A. Con `>= 2` se quedarían A y B; sin `HAVING` saldrían los tres grupos.",
+      "difficulty": 2,
+      "tags": [
+        "group-by",
+        "resultado"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-018",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "La subconsulta `SELECT jefe_id FROM empleados` devuelve los valores 1, 2 y NULL. ¿Qué devuelve la consulta siguiente?\n\n```sql\nSELECT nombre FROM empleados\nWHERE id NOT IN (SELECT jefe_id FROM empleados);\n```",
+      "options": [
+        "Los empleados que no son jefes",
+        "Todos los empleados",
+        "Un error de sintaxis",
+        "Ninguna fila"
+      ],
+      "correct": 3,
+      "explanation": "`x NOT IN (1, 2, NULL)` equivale a `x <> 1 AND x <> 2 AND x <> NULL`. La comparación con NULL da UNKNOWN, así que la condición completa nunca es TRUE y no se devuelve ninguna fila. Para obtener «los que no son jefes» hay que filtrar los nulos (`WHERE jefe_id IS NOT NULL`) o usar `NOT EXISTS`.",
+      "difficulty": 3,
+      "tags": [
+        "subconsultas",
+        "null"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-019",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "En las propiedades ACID de una transacción, ¿qué garantiza el **aislamiento** (*isolation*)?",
+      "options": [
+        "Que las transacciones concurrentes no vean los efectos intermedios de las demás, según el nivel de aislamiento",
+        "Que la transacción se ejecute entera o no se ejecute",
+        "Que los cambios confirmados sobrevivan a un fallo del sistema",
+        "Que la base de datos pase de un estado válido a otro válido"
+      ],
+      "correct": 0,
+      "explanation": "El aislamiento controla cómo interfieren entre sí las transacciones concurrentes. «Todo o nada» es la atomicidad, sobrevivir a un fallo tras el COMMIT es la durabilidad, y pasar de un estado válido a otro es la consistencia.",
+      "difficulty": 1,
+      "tags": [
+        "acid"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-020",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "¿Qué nivel de aislamiento del estándar SQL permite **lecturas sucias** (leer datos no confirmados de otra transacción)?",
+      "options": [
+        "READ UNCOMMITTED",
+        "READ COMMITTED",
+        "REPEATABLE READ",
+        "SERIALIZABLE"
+      ],
+      "correct": 0,
+      "explanation": "READ UNCOMMITTED es el único nivel que permite lecturas sucias. READ COMMITTED las evita, pero permite lecturas no repetibles; REPEATABLE READ evita también estas, aunque el estándar todavía permite lecturas fantasma; y SERIALIZABLE evita las tres anomalías.",
+      "difficulty": 2,
+      "tags": [
+        "aislamiento"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-021",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "¿Qué efecto tiene, en general, crear un índice sobre una columna muy consultada?",
+      "options": [
+        "Acelera todas las operaciones, también INSERT y UPDATE",
+        "Reduce el espacio que ocupa la tabla",
+        "Garantiza que los valores de la columna sean únicos",
+        "Acelera las búsquedas y los filtros por esa columna, pero hace más costosas las inserciones y actualizaciones"
+      ],
+      "correct": 3,
+      "explanation": "Un índice (normalmente un árbol B+) permite localizar filas sin recorrer toda la tabla, pero hay que mantenerlo en cada INSERT, UPDATE o DELETE que afecte a la columna, y ocupa espacio adicional. Solo garantiza unicidad si se crea como `UNIQUE`.",
+      "difficulty": 2,
+      "tags": [
+        "indices"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-022",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "¿Qué es una vista (no materializada) en SQL?",
+      "options": [
+        "Una copia física de una tabla que se actualiza cada noche",
+        "Un índice sobre varias tablas",
+        "Una consulta almacenada con nombre que se puede usar como una tabla y no guarda los datos por sí misma",
+        "Un procedimiento que devuelve un número"
+      ],
+      "correct": 2,
+      "explanation": "La vista se define con `CREATE VIEW nombre AS SELECT ...`, y su contenido se calcula al consultarla. Sirve para simplificar consultas y restringir el acceso a columnas o filas. Las vistas materializadas sí guardan el resultado físicamente, pero eso las distingue precisamente de las vistas normales.",
+      "difficulty": 1,
+      "tags": [
+        "vistas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-023",
+      "moduleId": "bd",
+      "topicId": "programacion-bd",
+      "stem": "En un trigger de fila (`FOR EACH ROW`) asociado a un `UPDATE`, ¿qué permite acceder a los valores de la fila **antes** de la modificación en MySQL y PostgreSQL?",
+      "options": [
+        "`NEW`",
+        "`OLD`",
+        "`PREVIOUS`",
+        "`BEFORE`"
+      ],
+      "correct": 1,
+      "explanation": "`OLD` contiene los valores anteriores y `NEW` los nuevos; en Oracle se escriben `:OLD` y `:NEW`. `PREVIOUS` no existe con ese significado, y `BEFORE` indica el momento en que se ejecuta el trigger, no los valores de la fila.",
+      "difficulty": 2,
+      "tags": [
+        "triggers"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-024",
+      "moduleId": "bd",
+      "topicId": "programacion-bd",
+      "stem": "¿Cuál es una diferencia habitual entre una función y un procedimiento almacenado?",
+      "options": [
+        "La función devuelve un valor y puede usarse dentro de una expresión o un SELECT; el procedimiento se invoca con CALL o EXECUTE",
+        "El procedimiento siempre devuelve un valor y la función nunca",
+        "Solo los procedimientos admiten parámetros",
+        "Las funciones no pueden contener sentencias condicionales"
+      ],
+      "correct": 0,
+      "explanation": "Las funciones devuelven un valor (con `RETURN`) y se usan en expresiones, por ejemplo `SELECT calcula_iva(precio)`. Los procedimientos se invocan como sentencias y devuelven datos, si acaso, mediante parámetros OUT. Ambos admiten parámetros y estructuras de control.",
+      "difficulty": 2,
+      "tags": [
+        "funciones",
+        "procedimientos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "bd-025",
+      "moduleId": "bd",
+      "topicId": "nosql",
+      "stem": "¿A qué tipo de base de datos NoSQL pertenece MongoDB?",
+      "options": [
+        "Clave-valor",
+        "Orientada a grafos",
+        "Columnar (familias de columnas)",
+        "Orientada a documentos"
+      ],
+      "correct": 3,
+      "explanation": "MongoDB guarda documentos BSON (un formato binario parecido a JSON) agrupados en colecciones. Redis es un ejemplo de base clave-valor, Neo4j de grafos y Cassandra de familias de columnas.",
+      "difficulty": 1,
+      "tags": [
+        "mongodb",
+        "documentos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    }
+  ]
+}

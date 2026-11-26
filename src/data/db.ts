@@ -1,0 +1,53 @@
+import Dexie, { type Table } from 'dexie';
+import type { Confidence } from '../domain/quizSession';
+
+export type StudyMode = 'practice' | 'mock' | 'review' | 'errors';
+
+export interface AnswerRecord {
+  id?: number;
+  sessionId: string;
+  questionId: string;
+  moduleId: string;
+  topicId: string;
+  mode: StudyMode;
+  /** Original option index, or null when left blank. */
+  chosen: number | null;
+  correct: boolean;
+  confidence: Confidence;
+  ms: number;
+  /** ISO timestamp. */
+  at: string;
+}
+
+export interface SessionRecord {
+  id: string;
+  mode: StudyMode;
+  profileId: string;
+  startedAt: string;
+  finishedAt?: string;
+  questionIds: string[];
+  config: Record<string, unknown>;
+  summary?: { correct: number; wrong: number; blank: number; totalMs: number };
+}
+
+export interface SettingRecord {
+  key: string;
+  value: unknown;
+}
+
+export class OposDb extends Dexie {
+  answers!: Table<AnswerRecord, number>;
+  sessions!: Table<SessionRecord, string>;
+  settings!: Table<SettingRecord, string>;
+
+  constructor(name = 'opos-it') {
+    super(name);
+    this.version(1).stores({
+      answers: '++id, sessionId, questionId, moduleId, mode, at',
+      sessions: 'id, mode, startedAt',
+      settings: 'key',
+    });
+  }
+}
+
+export const db = new OposDb();
