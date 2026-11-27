@@ -56,31 +56,3 @@ export function restoreQuiz(
   if (items.length === 0 || s.state.answers.length !== items.length) return null;
   return { ...s, quiz: { ...s.state, items, itemStartedAt: now } };
 }
-
-const PREFIX = 'opos-it:quiz:';
-
-/** Browser storage helpers. Storage can be unavailable (private mode): fail silently. */
-export const quizStorage = {
-  save(kind: string, data: SavedQuiz) {
-    try {
-      localStorage.setItem(PREFIX + kind, JSON.stringify(data));
-    } catch {
-      /* ignore */
-    }
-  },
-  load(kind: string): unknown {
-    try {
-      const raw = localStorage.getItem(PREFIX + kind);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  },
-  clear(kind: string) {
-    try {
-      localStorage.removeItem(PREFIX + kind);
-    } catch {
-      /* ignore */
-    }
-  },
-};

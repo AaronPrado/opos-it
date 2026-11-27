@@ -36,9 +36,22 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
   `src/generators/index.ts` y lleva tests que comprueben la respuesta con un cálculo
   independiente. Debe ser determinista: misma semilla, mismo ejercicio.
 - Los tests con corrección al final (simulacro, examen de errores) guardan su estado en
-  `localStorage` con `quizStorage` (`src/domain/quizPersistence.ts`) y se pueden reanudar tras
+  `localStorage` con `quizStorage` (`src/data/quizStorage.ts`, lógica en `src/domain/quizPersistence.ts`) y se pueden reanudar tras
   una recarga; el modo papel guarda su borrador igual. Un modo nuevo de ese tipo debe hacer lo
   mismo con `initialState` y `onStateChange` de `QuizRunner`.
+- Piezas reutilizables, en lugar de reimplementarlas:
+  - `CountdownTimer` para cualquier cuenta atrás (`formatClock` en `src/domain/dates.ts`);
+  - `browserStorage` (`src/data/browserStorage.ts`) para `localStorage`, que puede fallar en
+    modo privado; nunca accedas a `localStorage` directamente;
+  - `useLatest` para llamar al callback más reciente desde un efecto sin añadirlo a las
+    dependencias (no uses `eslint-disable` de `exhaustive-deps`);
+  - las piezas del test están en `src/components/quiz/`; la lógica de estado, en
+    `src/domain/quizSession.ts` (incluidos `primaryActionLabel` y `unansweredCount`).
+- Los hooks que derivan arrays de una consulta los memorizan (`useMemo`) y los valores por
+  defecto de `useLiveQuery` son constantes, para no invalidar memorizaciones en cada render.
+- Guardar varias respuestas a la vez se hace con `recordAnswers`, en una sola transacción.
+- La PWA está en modo «prompt» (`src/pwa.ts`): una versión nueva nunca recarga la página sola;
+  `AppNotices` avisa de la actualización y de los errores de guardado.
 - Todas las pantallas salvo la portada se cargan con `lazy()` en `src/App.tsx`; una pantalla
   nueva debe seguir el mismo patrón.
 - Cada flujo de usuario tiene tests E2E en `e2e/` (Playwright, contra `vite preview`). Si cambias
@@ -76,7 +89,7 @@ src/domain/                        lógica pura: azar, selección, sesión de te
 src/generators/                    generadores deterministas de ejercicios (semilla -> enunciado, respuesta y solución)
 src/data/                          Dexie (IndexedDB), ajustes, progreso, copia de seguridad y sincronización
 supabase/migrations/               esquema y políticas RLS del backend opcional
-src/components/                    QuizRunner, QuizReview, Markdown con resaltado (Prism)
+src/components/                    QuizRunner (y sus piezas en quiz/), AppShell, CountdownTimer, Markdown (Prism)
 src/features/                      pantallas
 ```
 

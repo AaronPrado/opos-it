@@ -149,3 +149,35 @@ describe('quizReducer, navigation in "end" mode', () => {
     expect(s.index).toBe(0);
   });
 });
+
+describe('quiz helpers', () => {
+  it('counts unanswered questions including the current selection', async () => {
+    const { unansweredCount } = await import('./quizSession');
+    let s = createQuiz(items, 'end', 0);
+    expect(unansweredCount(s)).toBe(3);
+    s = run(s, [{ type: 'select', displayIndex: 0 }]);
+    expect(unansweredCount(s)).toBe(2);
+    s = run(s, [{ type: 'next', now: 1 }, { type: 'blank' }]);
+    expect(unansweredCount(s)).toBe(2);
+  });
+
+  it('labels the main action', async () => {
+    const { primaryActionLabel } = await import('./quizSession');
+    let s = createQuiz(items, 'immediate', 0);
+    expect(primaryActionLabel(s)).toBe('Corregir');
+    s = run(s, [
+      { type: 'select', displayIndex: 0 },
+      { type: 'next', now: 1 },
+    ]);
+    expect(primaryActionLabel(s)).toBe('Siguiente');
+    let e = createQuiz(items, 'end', 0);
+    e = run(e, [{ type: 'goto', index: 2, now: 1 }]);
+    // q1 visited (blank), q2 not answered: the last question is not the end yet
+    expect(primaryActionLabel(e)).toBe('Siguiente');
+    e = run(e, [
+      { type: 'goto', index: 1, now: 2 },
+      { type: 'goto', index: 2, now: 3 },
+    ]);
+    expect(primaryActionLabel(e)).toBe('Terminar');
+  });
+});

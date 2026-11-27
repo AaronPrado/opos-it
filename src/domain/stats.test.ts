@@ -30,3 +30,15 @@ describe('daysUntil', () => {
     expect(daysUntil('2027-02-15', new Date(2027, 1, 15, 8))).toBe(0);
   });
 });
+
+describe('formatClock', () => {
+  it('formats remaining time', async () => {
+    const { formatClock } = await import('./dates');
+    expect(formatClock(0)).toBe('00:00');
+    expect(formatClock(-5000)).toBe('00:00');
+    expect(formatClock(59_001)).toBe('01:00');
+    expect(formatClock(61_000)).toBe('01:01');
+    expect(formatClock(3_600_000)).toBe('1:00:00');
+    expect(formatClock(5_025_000)).toBe('1:23:45');
+  });
+});

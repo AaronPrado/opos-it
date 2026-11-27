@@ -4,8 +4,11 @@ import { GENERATORS } from '../../generators';
 import { catalog } from '../../content/appCatalog';
 import { db } from '../../data/db';
 
+/** Stable default while the live query loads. */
+const NONE: never[] = [];
+
 export function GeneratorsPage() {
-  const attempts = useLiveQuery(() => db.exercises.toArray(), [], []);
+  const attempts = useLiveQuery(() => db.exercises.toArray(), [], NONE);
   return (
     <div className="space-y-4">
       <h1 className="page-title">Ejercicios</h1>

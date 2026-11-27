@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useActiveProfile } from '../hooks/useSettings';
 import { daysUntil } from '../domain/dates';
+import { AppNotices } from './AppNotices';
 
 interface NavEntry {
   to: string;
@@ -165,7 +166,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
 
       <main id="main" className="min-w-0 flex-1">
-        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</div>
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+          <AppNotices />
+          {children}
+        </div>
       </main>
     </div>
   );

@@ -31,12 +31,16 @@ export interface RecordResult {
  * Single entry point for storing an answer from any mode. In the same
  * transaction it updates the failed-questions list and the Leitner boxes.
  */
-export async function recordAnswer(
+type Rules = { blankCountsAsFail: boolean; errorsExitStreak: number };
+
+/** Stores one answer and updates the failed list and Leitner card. Must run inside a transaction. */
+async function storeAnswer(
   db: OposDb,
+  rules: Rules,
   session: Pick<SessionRecord, 'id' | 'mode'>,
   question: Question,
   answer: ItemAnswer,
-  now = new Date(),
+  now: Date,
 ): Promise<RecordResult> {
   const correct = answer.chosen !== null && answer.chosen === question.correct;
   const record: AnswerRecord = {
@@ -51,49 +55,69 @@ export async function recordAnswer(
     ms: answer.ms,
     at: now.toISOString(),
   };
+  record.id = await db.answers.add(record);
 
-  return db.transaction('rw', [db.answers, db.failed, db.leitner, db.settings], async () => {
-    const settings = await loadSettings(db);
-    record.id = await db.answers.add(record);
+  const failed = applyAnswer(
+    await db.failed.get(question.id),
+    { question, chosen: answer.chosen, correct, inErrorsExam: session.mode === 'errors' },
+    { blankCountsAsFail: rules.blankCountsAsFail, exitStreak: rules.errorsExitStreak },
+    now,
+  );
+  if (failed.entry) await db.failed.put(failed.entry);
+  else if (failed.event === 'removed') await db.failed.delete(question.id);
 
-    const failed = applyAnswer(
-      await db.failed.get(question.id),
-      { question, chosen: answer.chosen, correct, inErrorsExam: session.mode === 'errors' },
-      { blankCountsAsFail: settings.blankCountsAsFail, exitStreak: settings.errorsExitStreak },
-      now,
-    );
-    if (failed.entry) await db.failed.put(failed.entry);
-    else if (failed.event === 'removed') await db.failed.delete(question.id);
+  const card = applyLeitner(
+    await db.leitner.get(question.id),
+    {
+      question,
+      chosen: answer.chosen,
+      correct,
+      confidence: answer.confidence,
+      inReview: session.mode === 'review',
+    },
+    now,
+  );
+  if (card) await db.leitner.put(card);
+  else await db.leitner.delete(question.id);
 
-    const card = applyLeitner(
-      await db.leitner.get(question.id),
-      {
-        question,
-        chosen: answer.chosen,
-        correct,
-        confidence: answer.confidence,
-        inReview: session.mode === 'review',
-      },
-      now,
-    );
-    if (card) await db.leitner.put(card);
-    else await db.leitner.delete(question.id);
-
-    return { record, failedEvent: failed.event };
-  });
+  return { record, failedEvent: failed.event };
 }
 
-/** Stores all the answers of a quiz in order (used by modes corrected at the end). */
+const answerTables = (db: OposDb) => [db.answers, db.failed, db.leitner, db.settings];
+
+/**
+ * Single entry point for storing an answer from any mode. In the same transaction it
+ * updates the failed-questions list and the Leitner boxes.
+ */
+export async function recordAnswer(
+  db: OposDb,
+  session: Pick<SessionRecord, 'id' | 'mode'>,
+  question: Question,
+  answer: ItemAnswer,
+  now = new Date(),
+): Promise<RecordResult> {
+  return db.transaction('rw', answerTables(db), async () =>
+    storeAnswer(db, await loadSettings(db), session, question, answer, now),
+  );
+}
+
+/**
+ * Stores all the answers of a quiz in order (modes corrected at the end), in a single
+ * transaction: either every answer is saved or none is.
+ */
 export async function recordAnswers(
   db: OposDb,
   session: Pick<SessionRecord, 'id' | 'mode'>,
   answers: { question: Question; answer: ItemAnswer }[],
   now = new Date(),
 ): Promise<RecordResult[]> {
-  const results: RecordResult[] = [];
-  for (const { question, answer } of answers)
-    results.push(await recordAnswer(db, session, question, answer, now));
-  return results;
+  return db.transaction('rw', answerTables(db), async () => {
+    const rules = await loadSettings(db);
+    const results: RecordResult[] = [];
+    for (const { question, answer } of answers)
+      results.push(await storeAnswer(db, rules, session, question, answer, now));
+    return results;
+  });
 }
 
 export async function finishSession(

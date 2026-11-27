@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { restoreQuiz, serializeQuiz, quizStorage } from '../../domain/quizPersistence';
+import { restoreQuiz, serializeQuiz } from '../../domain/quizPersistence';
+import { quizStorage } from '../../data/quizStorage';
 import { ResumeBanner } from '../../components/ResumeBanner';
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../../hooks/useCatalog';

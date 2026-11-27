@@ -148,3 +148,17 @@ describe('other progress helpers', () => {
     expect(await db.reviews.count()).toBe(1);
   });
 });
+
+describe('recordAnswers in one transaction', () => {
+  it('applies the answers in order, so a repeated question updates its own entry', async () => {
+    const db = freshDb();
+    const q = makeQuestion({ id: 'z-1' });
+    const r = await recordAnswers(db, { id: 's', mode: 'mock' }, [
+      { question: q, answer: { chosen: 0, confidence: 'sure', ms: 1 } },
+      { question: q, answer: { chosen: 0, confidence: 'sure', ms: 1 } },
+    ]);
+    expect(r.map((x) => x.failedEvent)).toEqual(['added', 'incremented']);
+    expect((await db.failed.get('z-1'))?.failCount).toBe(2);
+    expect(await db.answers.count()).toBe(2);
+  });
+});

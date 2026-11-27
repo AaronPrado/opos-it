@@ -176,3 +176,22 @@ export function summarize(state: QuizState): QuizSummary {
   });
   return { total: state.items.length, correct, wrong, blank, totalMs };
 }
+
+/** Questions without an answer, counting the current selection as answered. */
+export function unansweredCount(state: QuizState): number {
+  return state.items.filter((_, i) =>
+    i === state.index
+      ? state.selected === null
+      : !state.answers[i] || state.answers[i]!.chosen === null,
+  ).length;
+}
+
+/** Label of the main action for the current state. */
+export function primaryActionLabel(state: QuizState): 'Corregir' | 'Siguiente' | 'Terminar' {
+  if (state.feedback === 'immediate' && !state.revealed) return 'Corregir';
+  const isLast = state.index === state.items.length - 1;
+  const others = state.answers.filter((a, i) => a && i !== state.index).length;
+  if (isLast && (state.feedback === 'immediate' || others >= state.items.length - 1))
+    return 'Terminar';
+  return 'Siguiente';
+}

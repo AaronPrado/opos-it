@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { LANG_LABEL, RUBRIC, RUBRIC_LEVELS, paperExercises } from '../../content/codeCatalog';
 import { Markdown } from '../../components/Markdown';
 import { CodeEditor } from '../../components/CodeEditor';
+import { CountdownTimer } from '../../components/CountdownTimer';
 import { db } from '../../data/db';
+import { browserStorage } from '../../data/browserStorage';
 
 type Stage = 'ready' | 'writing' | 'review' | 'saved';
 
@@ -13,51 +15,14 @@ interface Draft {
   startedAt: number;
   minutes: number;
 }
-const draftKey = (id: string) => `opos-it:paper:${id}`;
+const draftKey = (id: string) => `paper:${id}`;
 
 function loadDraft(id: string): Draft | null {
-  try {
-    const d = JSON.parse(localStorage.getItem(draftKey(id)) ?? 'null') as Draft | null;
-    return d && typeof d.code === 'string' && typeof d.startedAt === 'number' ? d : null;
-  } catch {
-    return null;
-  }
+  const d = browserStorage.get<Draft>(draftKey(id));
+  return d && typeof d.code === 'string' && typeof d.startedAt === 'number' ? d : null;
 }
-function saveDraft(id: string, d: Draft) {
-  try {
-    localStorage.setItem(draftKey(id), JSON.stringify(d));
-  } catch {
-    /* storage unavailable: the draft just is not kept */
-  }
-}
-function clearDraft(id: string) {
-  try {
-    localStorage.removeItem(draftKey(id));
-  } catch {
-    /* ignore */
-  }
-}
-
-function Clock({ deadline, onExpire }: { deadline: number; onExpire: () => void }) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 500);
-    return () => window.clearInterval(id);
-  }, []);
-  const left = Math.max(0, deadline - now);
-  useEffect(() => {
-    if (left === 0) onExpire();
-  }, [left, onExpire]);
-  const m = Math.floor(left / 60000);
-  const s = Math.floor((left % 60000) / 1000);
-  return (
-    <span
-      className={`font-mono font-semibold ${left < 120_000 ? 'text-rose-700 dark:text-rose-400' : ''}`}
-    >
-      {String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}
-    </span>
-  );
-}
+const saveDraft = (id: string, d: Draft) => browserStorage.set(draftKey(id), d);
+const clearDraft = (id: string) => browserStorage.remove(draftKey(id));
 
 export default function PaperExercisePage() {
   const { id = '' } = useParams();
@@ -143,7 +108,11 @@ export default function PaperExercisePage() {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <span className="label">Tu solución</span>
-            <Clock deadline={startedAt + minutes * 60_000} onExpire={finish} />
+            <CountdownTimer
+              warnBelowMs={120_000}
+              deadline={startedAt + minutes * 60_000}
+              onExpire={finish}
+            />
           </div>
           {draft && <p className="muted">Se ha recuperado el borrador que estabas escribiendo.</p>}
           <CodeEditor

@@ -4,10 +4,10 @@ import { HashRouter } from 'react-router-dom';
 import './index.css';
 import { App } from './App';
 import { CatalogProvider } from './content/CatalogProvider';
-import { registerSW } from 'virtual:pwa-register';
+import { startServiceWorker } from './pwa';
 
-// Offline support: the service worker updates itself when a new version is deployed.
-registerSW({ immediate: true });
+// Offline support. New versions are applied when the user accepts the notice.
+startServiceWorker();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

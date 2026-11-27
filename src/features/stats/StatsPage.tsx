@@ -15,6 +15,9 @@ import {
 import { GENERATORS } from '../../generators';
 import { ScoreChart } from './ScoreChart';
 
+/** Stable default while the live query loads. */
+const NONE: never[] = [];
+
 const MODE_LABEL = {
   practice: 'Práctica',
   mock: 'Simulacro',
@@ -39,9 +42,9 @@ export function StatsPage() {
   const catalog = useCatalog();
   const { exam, priorityOverrides } = useActiveProfile();
   const answers = useAnswers();
-  const sessions = useLiveQuery(() => db.sessions.toArray(), [], []);
-  const exercises = useLiveQuery(() => db.exercises.toArray(), [], []);
-  const paper = useLiveQuery(() => db.paperAttempts.toArray(), [], []);
+  const sessions = useLiveQuery(() => db.sessions.toArray(), [], NONE);
+  const exercises = useLiveQuery(() => db.exercises.toArray(), [], NONE);
+  const paper = useLiveQuery(() => db.paperAttempts.toArray(), [], NONE);
   const idx = useMemo(() => accuracyIndex(answers), [answers]);
   const modules = profileModules(catalog, exam, priorityOverrides);
 

@@ -8,7 +8,8 @@ import { QuizRunner } from '../../components/QuizRunner';
 import { QuizReview } from '../../components/QuizReview';
 import { ResultSummary } from '../../components/ResultSummary';
 import { db, type SessionRecord } from '../../data/db';
-import { finishSession, recordAnswer, startSession } from '../../data/progress';
+import { finishSession, startSession } from '../../data/progress';
+import { useAnswerRecorder } from '../../hooks/useAnswerRecorder';
 import { useActiveProfile } from '../../hooks/useSettings';
 import { PracticeSetup, type PracticeConfig } from './PracticeSetup';
 
@@ -22,6 +23,7 @@ export function PracticePage() {
   const [params] = useSearchParams();
   const { exam, settings } = useActiveProfile();
   const [stage, setStage] = useState<Stage>({ name: 'setup' });
+  const recorder = useAnswerRecorder();
   const [lastConfig, setLastConfig] = useState<PracticeConfig | null>(null);
 
   async function start(config: PracticeConfig) {
@@ -55,10 +57,11 @@ export function PracticePage() {
         title="Práctica"
         items={stage.items}
         feedback="immediate"
-        onAnswer={(item, answer) => void recordAnswer(db, session, item.question, answer)}
-        onFinish={(state) => {
-          const s = summarize(state);
-          void finishSession(db, session.id, s);
+        onAnswer={(item, answer) => recorder.onAnswer(session, item, answer)}
+        onFinish={async (state) => {
+          // Wait for every answer to be stored before closing the session.
+          await recorder.flush(session, state);
+          await finishSession(db, session.id, summarize(state));
           setStage({ name: 'done', state });
         }}
       />

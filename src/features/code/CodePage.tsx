@@ -3,6 +3,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { LANG_LABEL, paperExercises, sqlContent } from '../../content/codeCatalog';
 import { db } from '../../data/db';
 
+/** Stable default while the live query loads. */
+const NONE: never[] = [];
+
 const DIFFICULTY = ['', 'Básica', 'Media', 'Alta'];
 
 function Row({
@@ -45,7 +48,7 @@ export default function CodePage() {
     [],
     [],
   );
-  const paper = useLiveQuery(() => db.paperAttempts.toArray(), [], []);
+  const paper = useLiveQuery(() => db.paperAttempts.toArray(), [], NONE);
   const solved = new Set(sqlAttempts.filter((a) => a.correct).map((a) => a.variant));
   const lastScore = (id: string) => {
     const mine = paper.filter((p) => p.exerciseId === id).sort((a, b) => b.at.localeCompare(a.at));

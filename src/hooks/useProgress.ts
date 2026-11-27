@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../data/db';
 import type { FailedEntry } from '../domain/failedList';
@@ -11,10 +12,15 @@ const NO_CARDS: LeitnerCard[] = [];
 export function useFailed(): FailedEntry[] {
   const catalog = useCatalog();
   const all = useLiveQuery(() => db.failed.toArray(), [], NO_FAILED);
-  return all.filter((e) => {
-    const q = catalog.questionsById.get(e.questionId);
-    return q && q.status !== 'discarded';
-  });
+  // Memoised so consumers get a stable array between renders.
+  return useMemo(
+    () =>
+      all.filter((e) => {
+        const q = catalog.questionsById.get(e.questionId);
+        return q && q.status !== 'discarded';
+      }),
+    [all, catalog],
+  );
 }
 
 export function useLeitnerCards(): LeitnerCard[] {
@@ -25,11 +31,15 @@ export function useLeitnerCards(): LeitnerCard[] {
 export function useDueCards(): LeitnerCard[] {
   const catalog = useCatalog();
   const cards = useLeitnerCards();
-  return dueCards(
-    cards.filter((c) => {
-      const q = catalog.questionsById.get(c.questionId);
-      return q && q.status !== 'discarded';
-    }),
-    new Date(),
+  return useMemo(
+    () =>
+      dueCards(
+        cards.filter((c) => {
+          const q = catalog.questionsById.get(c.questionId);
+          return q && q.status !== 'discarded';
+        }),
+        new Date(),
+      ),
+    [cards, catalog],
   );
 }

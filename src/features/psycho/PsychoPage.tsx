@@ -3,6 +3,7 @@ import { seriesGenerator } from '../../generators/series';
 import type { Exercise } from '../../generators/types';
 import { InlineMarkdown, Markdown } from '../../components/Markdown';
 import { ResultSummary } from '../../components/ResultSummary';
+import { CountdownTimer } from '../../components/CountdownTimer';
 import { OPTION_LETTERS } from '../../domain/presentation';
 import { db } from '../../data/db';
 import { recordExercise } from '../../data/progress';
@@ -24,14 +25,12 @@ export function PsychoPage() {
   const [stage, setStage] = useState<Stage>({ name: 'setup' });
   const [items, setItems] = useState<Item[]>([]);
   const [current, setCurrent] = useState<Exercise | null>(null);
-  const [now, setNow] = useState(() => Date.now());
   const shownAt = useRef(0);
 
   function start() {
     setItems([]);
     setCurrent(seriesGenerator.generate(newSeed(), variant));
     shownAt.current = Date.now();
-    setNow(Date.now());
     setStage({ name: 'running', deadline: Date.now() + minutes * 60_000 });
   }
 
@@ -49,17 +48,6 @@ export function PsychoPage() {
     setCurrent(seriesGenerator.generate(newSeed(), variant));
     shownAt.current = Date.now();
   }
-
-  // Timer.
-  useEffect(() => {
-    if (stage.name !== 'running') return;
-    const id = window.setInterval(() => {
-      const t = Date.now();
-      setNow(t);
-      if (t >= stage.deadline) setStage({ name: 'done' });
-    }, 250);
-    return () => window.clearInterval(id);
-  }, [stage]);
 
   // Keyboard: 1-4 answer, B skip.
   useEffect(() => {
@@ -126,18 +114,15 @@ export function PsychoPage() {
     );
 
   if (stage.name === 'running' && current) {
-    const left = Math.max(0, stage.deadline - now);
-    const mm = String(Math.floor(left / 60000)).padStart(2, '0');
-    const ss = String(Math.floor((left % 60000) / 1000)).padStart(2, '0');
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between text-sm">
           <span className="font-medium">Psicotécnico · {items.length} respondidas</span>
-          <span
-            className={`font-mono font-semibold ${left < 30_000 ? 'text-rose-700 dark:text-rose-400' : ''}`}
-          >
-            {mm}:{ss}
-          </span>
+          <CountdownTimer
+            deadline={stage.deadline}
+            warnBelowMs={30_000}
+            onExpire={() => setStage({ name: 'done' })}
+          />
         </div>
         <div className="card text-lg">
           <Markdown>{current.prompt}</Markdown>
