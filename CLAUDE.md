@@ -8,7 +8,16 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
 
 - Interfaz y documentación en castellano de España. Código, identificadores y commits en inglés.
 - Diseño funcional y sencillo: sin emojis, sin iconos decorativos, sin librerías de componentes.
-  Tailwind con las clases de `src/index.css` (`btn`, `card`, `input`, `muted`, `kbd`).
+  Tailwind con los tokens y clases de `src/index.css`:
+  - color de marca `brand-*` para acciones, foco y selección; esmeralda y rosa solo para
+    acierto y error; ámbar para avisos (insignia «Sin verificar»);
+  - `page-title`, `page-lead` y `section-title` para las cabeceras; `eyebrow` para etiquetas;
+  - `btn`, `btn-primary`, `btn-ghost`, `btn-lg`; `card` y `card-link` (tarjeta entera clicable);
+  - `input`, `badge` (`badge-brand`, `badge-success`, `badge-danger`, `badge-warning`),
+    `stat-value` y `num` (cifras de ancho fijo), `link`, `muted`, `kbd`;
+  - las tablas dentro de `main` y los `legend` ya tienen estilo global.
+    Los resultados de una ronda usan `ResultSummary`; la navegación está en `AppShell`.
+    Comprueba el contraste (AA, 4,5:1) si añades combinaciones de color nuevas.
 - TypeScript estricto. La lógica va en funciones puras en `src/domain/` y se prueba con Vitest;
   los componentes solo orquestan.
 - Los componentes obtienen las preguntas con `useCatalog()`: incluye las preguntas importadas y

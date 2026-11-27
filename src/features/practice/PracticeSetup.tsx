@@ -54,14 +54,14 @@ export function PracticeSetup({
         onStart({ filter, count });
       }}
     >
-      <h1 className="text-2xl font-semibold">Práctica por tema</h1>
-      <p className="muted">
+      <h1 className="page-title">Práctica por tema</h1>
+      <p className="page-lead">
         Ves la corrección y la explicación después de cada respuesta. Sin módulos marcados se usan
         todos los del perfil; sin temas marcados, todos los temas de los módulos elegidos.
       </p>
 
       <fieldset className="card space-y-2">
-        <legend className="label px-1">Módulos y temas</legend>
+        <legend className="label">Módulos y temas</legend>
         {modules.map((m) => {
           const checked = moduleIds.includes(m.id);
           return (
@@ -101,7 +101,7 @@ export function PracticeSetup({
 
       <div className="grid gap-4 sm:grid-cols-3">
         <fieldset className="card space-y-1">
-          <legend className="label px-1">Dificultad</legend>
+          <legend className="label">Dificultad</legend>
           {([1, 2, 3] as const).map((d) => (
             <label key={d} className="flex items-center gap-2 text-sm">
               <input
@@ -114,7 +114,7 @@ export function PracticeSetup({
           ))}
         </fieldset>
         <fieldset className="card space-y-1">
-          <legend className="label px-1">Estado</legend>
+          <legend className="label">Estado</legend>
           {(Object.keys(STATUS_LABELS) as QuestionStatus[]).map((s) => (
             <label key={s} className="flex items-center gap-2 text-sm">
               <input

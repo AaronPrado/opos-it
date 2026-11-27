@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { seriesGenerator } from '../../generators/series';
 import type { Exercise } from '../../generators/types';
 import { InlineMarkdown, Markdown } from '../../components/Markdown';
+import { ResultSummary } from '../../components/ResultSummary';
 import { OPTION_LETTERS } from '../../domain/presentation';
 import { db } from '../../data/db';
 import { recordExercise } from '../../data/progress';
@@ -78,8 +79,8 @@ export function PsychoPage() {
   if (stage.name === 'setup')
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold">Psicotécnico</h1>
-        <p className="muted">
+        <h1 className="page-title">Psicotécnico</h1>
+        <p className="page-lead">
           Series numéricas y de letras contra el reloj, para entrenar el ritmo de la prueba
           psicotécnica (10 puntos en la fase 2). Responde tantas como puedas: cada respuesta pasa
           directamente a la siguiente serie. Las letras usan el alfabeto español de 27 letras, con
@@ -133,7 +134,7 @@ export function PsychoPage() {
         <div className="flex items-center justify-between text-sm">
           <span className="font-medium">Psicotécnico · {items.length} respondidas</span>
           <span
-            className={`font-mono font-semibold ${left < 30_000 ? 'text-red-700 dark:text-red-400' : ''}`}
+            className={`font-mono font-semibold ${left < 30_000 ? 'text-rose-700 dark:text-rose-400' : ''}`}
           >
             {mm}:{ss}
           </span>
@@ -181,24 +182,20 @@ export function PsychoPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Resultado del psicotécnico</h1>
-      <div className="card grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-        <p>
-          <span className="block text-2xl font-semibold">{correct}</span> aciertos
-        </p>
-        <p>
-          <span className="block text-2xl font-semibold">{wrong}</span> fallos
-        </p>
-        <p>
-          <span className="block text-2xl font-semibold">{skipped}</span> saltadas
-        </p>
-        <p>
-          <span className="block text-2xl font-semibold">
-            {items.length ? Math.round(elapsed / items.length / 100) / 10 : 0} s
-          </span>{' '}
-          por serie
-        </p>
-      </div>
+      <h1 className="page-title">Resultado del psicotécnico</h1>
+      <ResultSummary
+        stats={[
+          { label: 'Aciertos', value: correct, tone: 'success' },
+          { label: 'Fallos', value: wrong, tone: 'danger' },
+          { label: 'Saltadas', value: skipped },
+          {
+            label: 'Segundos por serie',
+            value: items.length
+              ? (Math.round(elapsed / items.length / 100) / 10).toLocaleString('es-ES')
+              : 0,
+          },
+        ]}
+      />
       <p className="muted">
         Acierto: {answered.length ? Math.round((correct / answered.length) * 100) : 0} %. Con una
         penalización de un tercio por fallo (habitual con 4 opciones), la puntuación neta sería{' '}
@@ -209,7 +206,7 @@ export function PsychoPage() {
       </button>
       {mistakes.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold">Fallos y saltadas</h2>
+          <h2 className="section-title">Fallos y saltadas</h2>
           {mistakes.map((m, i) => (
             <div key={i} className="card space-y-1">
               <Markdown>{m.exercise.prompt}</Markdown>

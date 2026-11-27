@@ -36,11 +36,11 @@ export function ExercisePage() {
   return (
     <div className="space-y-4">
       <p>
-        <Link to="/ejercicios" className="text-blue-700 underline dark:text-blue-400">
+        <Link to="/ejercicios" className="link">
           Ejercicios
         </Link>
       </p>
-      <h1 className="text-2xl font-semibold">{generator.name}</h1>
+      <h1 className="page-title">{generator.name}</h1>
       <div className="flex flex-wrap items-center gap-3">
         <label className="label" htmlFor="variant">
           Tipo
@@ -126,7 +126,7 @@ function ExerciseCard({
               <input
                 id={`f-${f.key}`}
                 className={`input font-mono ${
-                  checked ? (fieldResults![i] ? 'border-green-600' : 'border-red-600') : ''
+                  checked ? (fieldResults![i] ? 'border-emerald-500' : 'border-rose-500') : ''
                 }`}
                 autoComplete="off"
                 spellCheck={false}
@@ -141,7 +141,7 @@ function ExerciseCard({
                 }}
               />
               {checked && !fieldResults![i] && (
-                <span className="text-sm text-red-700 dark:text-red-400">
+                <span className="text-sm text-rose-700 dark:text-rose-400">
                   Correcto: <span className="font-mono">{f.expected}</span>
                 </span>
               )}
@@ -156,9 +156,11 @@ function ExerciseCard({
             const isRight = i === exercise.choices!.correct;
             let style =
               'border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
-            if (checked && isRight) style = 'border-green-600 bg-green-50 dark:bg-green-950';
-            else if (checked && choice === i) style = 'border-red-600 bg-red-50 dark:bg-red-950';
-            else if (choice === i) style = 'border-blue-600 bg-blue-50 dark:bg-blue-950';
+            if (checked && isRight)
+              style = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60';
+            else if (checked && choice === i)
+              style = 'border-rose-500 bg-rose-50 dark:bg-rose-950/60';
+            else if (choice === i) style = 'border-brand-600 bg-brand-50 dark:bg-brand-950';
             return (
               <li key={o}>
                 <button
@@ -181,7 +183,7 @@ function ExerciseCard({
 
       {checked && (
         <p
-          className={`font-semibold ${allCorrect ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}
+          className={`font-semibold ${allCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}
           aria-live="polite"
         >
           {allCorrect ? 'Correcto.' : 'Hay errores.'}
@@ -214,7 +216,7 @@ function ExerciseCard({
 
       {showSolution && (
         <section className="card">
-          <h2 className="mb-2 font-semibold">Solución</h2>
+          <h2 className="section-title mb-2">Solución</h2>
           <Markdown>{exercise.solution}</Markdown>
         </section>
       )}

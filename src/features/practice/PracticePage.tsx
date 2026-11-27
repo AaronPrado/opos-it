@@ -6,6 +6,7 @@ import { presentQuestion, type PresentedQuestion } from '../../domain/presentati
 import { summarize, type QuizState } from '../../domain/quizSession';
 import { QuizRunner } from '../../components/QuizRunner';
 import { QuizReview } from '../../components/QuizReview';
+import { ResultSummary } from '../../components/ResultSummary';
 import { db, type SessionRecord } from '../../data/db';
 import { finishSession, recordAnswer, startSession } from '../../data/progress';
 import { useActiveProfile } from '../../hooks/useSettings';
@@ -65,28 +66,22 @@ export function PracticePage() {
   const s = summarize(stage.state);
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Resultado de la práctica</h1>
-      <div className="card flex flex-wrap gap-6">
-        <p>
-          <span className="text-2xl font-semibold">{s.correct}</span> aciertos
-        </p>
-        <p>
-          <span className="text-2xl font-semibold">{s.wrong}</span> fallos
-        </p>
-        <p>
-          <span className="text-2xl font-semibold">{s.blank}</span> en blanco
-        </p>
-        <p>
-          <span className="text-2xl font-semibold">
-            {s.total ? Math.round(s.totalMs / s.total / 1000) : 0} s
-          </span>{' '}
-          por pregunta
-        </p>
-      </div>
+      <h1 className="page-title">Resultado de la práctica</h1>
+      <ResultSummary
+        stats={[
+          { label: 'Aciertos', value: s.correct, tone: 'success' },
+          { label: 'Fallos', value: s.wrong, tone: 'danger' },
+          { label: 'En blanco', value: s.blank },
+          {
+            label: 'Tiempo por pregunta',
+            value: `${s.total ? Math.round(s.totalMs / s.total / 1000) : 0} s`,
+          },
+        ]}
+      />
       <button type="button" className="btn btn-primary" onClick={() => setStage({ name: 'setup' })}>
         Nueva práctica
       </button>
-      <h2 className="text-lg font-semibold">Revisión</h2>
+      <h2 className="section-title">Revisión</h2>
       <QuizReview state={stage.state} />
     </div>
   );

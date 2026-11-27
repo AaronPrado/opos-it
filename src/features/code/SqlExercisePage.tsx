@@ -48,11 +48,11 @@ export default function SqlExercisePage() {
   return (
     <div className="space-y-4">
       <p>
-        <Link to="/codigo" className="text-blue-700 underline dark:text-blue-400">
+        <Link to="/codigo" className="link">
           Práctica de código
         </Link>
       </p>
-      <h1 className="text-2xl font-semibold">{exercise.title}</h1>
+      <h1 className="page-title">{exercise.title}</h1>
       <div className="card space-y-2">
         <Markdown>{exercise.prompt}</Markdown>
         <p className="muted">
@@ -119,7 +119,7 @@ export default function SqlExercisePage() {
       {check && (
         <p
           aria-live="polite"
-          className={`font-semibold ${check.ok ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}
+          className={`font-semibold ${check.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}
         >
           {check.ok
             ? 'Correcto: el resultado coincide con el esperado.'
@@ -127,7 +127,9 @@ export default function SqlExercisePage() {
         </p>
       )}
       {run?.error && (
-        <p className="card font-mono text-sm text-red-700 dark:text-red-400">Error: {run.error}</p>
+        <p className="card font-mono text-sm text-rose-700 dark:text-rose-400">
+          Error: {run.error}
+        </p>
       )}
       {run?.result && (
         <section className="card">
@@ -136,7 +138,7 @@ export default function SqlExercisePage() {
       )}
       {showSolution && (
         <section className="card">
-          <h2 className="mb-1 font-semibold">Solución propuesta</h2>
+          <h2 className="section-title mb-2">Solución propuesta</h2>
           <Markdown>{'```sql\n' + exercise.solution + '\n```'}</Markdown>
           <p className="muted">
             Hay otras formas válidas; se acepta cualquier consulta con el mismo resultado.

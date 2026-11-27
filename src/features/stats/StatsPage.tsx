@@ -27,7 +27,7 @@ function Bar({ rate }: { rate: number | null }) {
     <div className="h-2 w-full rounded bg-slate-200 dark:bg-slate-800" aria-hidden>
       {rate !== null && (
         <div
-          className="h-full rounded bg-blue-600 dark:bg-blue-400"
+          className="h-full rounded bg-brand-600 dark:bg-brand-400"
           style={{ width: `${rate * 100}%` }}
         />
       )}
@@ -85,18 +85,18 @@ export function StatsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Estadísticas</h1>
+      <h1 className="page-title">Estadísticas</h1>
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {tiles.map(([label, value]) => (
           <div key={label} className="card">
             <p className="muted">{label}</p>
-            <p className="text-2xl font-semibold">{value}</p>
+            <p className="stat-value mt-1">{value}</p>
           </div>
         ))}
       </section>
 
       <section className="card space-y-2">
-        <h2 className="font-semibold">Actividad de los últimos 28 días</h2>
+        <h2 className="section-title">Actividad de los últimos 28 días</h2>
         <div className="flex gap-1" role="list">
           {strip.map((d) => (
             <div
@@ -107,7 +107,7 @@ export function StatsPage() {
               className="h-6 flex-1 rounded-sm border border-slate-200 dark:border-slate-800"
               style={{
                 background: d.count
-                  ? `color-mix(in oklab, var(--color-blue-600) ${20 + (80 * d.count) / maxDay}%, transparent)`
+                  ? `color-mix(in oklab, var(--color-brand-600) ${20 + (80 * d.count) / maxDay}%, transparent)`
                   : undefined,
               }}
             />
@@ -119,7 +119,7 @@ export function StatsPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">
+        <h2 className="section-title">
           Nota de los simulacros (sobre {exam.scoring.testMaxPoints})
         </h2>
         {mocks.length === 0 ? (
@@ -157,7 +157,7 @@ export function StatsPage() {
       </section>
 
       <section className="card space-y-2">
-        <h2 className="font-semibold">Últimas sesiones</h2>
+        <h2 className="section-title">Últimas sesiones</h2>
         {recent.length === 0 ? (
           <p className="muted">Todavía no has terminado ninguna sesión.</p>
         ) : (
@@ -200,7 +200,7 @@ export function StatsPage() {
       </section>
 
       <section className="card space-y-2">
-        <h2 className="font-semibold">Acierto por módulo y tema</h2>
+        <h2 className="section-title">Acierto por módulo y tema</h2>
         <p className="muted">
           Sin contar las respuestas en blanco. Despliega un módulo para ver sus temas.
         </p>
@@ -243,7 +243,7 @@ export function StatsPage() {
       </section>
 
       <section className="card space-y-2">
-        <h2 className="font-semibold">Ejercicios y código</h2>
+        <h2 className="section-title">Ejercicios y código</h2>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left">

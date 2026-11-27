@@ -18,7 +18,7 @@ export function ResumeBanner({
   const answered = quiz.answers.filter((a) => a && a.chosen !== null).length;
   const left = msLeft ?? null;
   return (
-    <div className="card space-y-2 border-blue-600 dark:border-blue-500" role="status">
+    <div className="card space-y-2 border-brand-600 dark:border-brand-500" role="status">
       <p className="font-semibold">Tienes un {what} sin terminar.</p>
       <p className="text-sm">
         {answered} de {quiz.items.length} preguntas respondidas.

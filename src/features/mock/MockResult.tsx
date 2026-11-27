@@ -30,30 +30,31 @@ export function MockResult({
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Resultado del simulacro</h1>
-      <div className="card flex flex-wrap items-end gap-8">
-        <p>
-          <span className="text-4xl font-semibold">{fmt(actual.scaled)}</span>
-          <span className="muted"> / {maxPoints}</span>
-        </p>
-        <p>
-          <span className="text-2xl font-semibold">{fmt(actual.score10)}</span>
-          <span className="muted"> / 10</span>
-        </p>
-        <p
-          className={`font-medium ${passes ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}
-        >
-          {passes
-            ? `Llegas al mínimo de ${minPoints}/${maxPoints}.`
-            : `No llegas al mínimo de ${minPoints}/${maxPoints}.`}
-        </p>
-      </div>
-      <p className="muted">
-        Recuerda que el test es un ranking: solo pasan a la fase 2 los mejores por plaza, así que
-        llegar al mínimo no basta.
-      </p>
+      <h1 className="page-title">Resultado del simulacro</h1>
+      <section className="card flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div>
+          <p className="muted">Nota</p>
+          <p className="num mt-1 text-6xl font-semibold tracking-tight">
+            {fmt(actual.scaled)}
+            <span className="text-2xl font-normal text-slate-500 dark:text-slate-400">
+              {' '}
+              / {maxPoints}
+            </span>
+          </p>
+          <p className="muted num mt-1">{fmt(actual.score10)} sobre 10</p>
+        </div>
+        <div className="space-y-2 sm:ml-auto sm:max-w-xs">
+          <span className={`badge ${passes ? 'badge-success' : 'badge-danger'}`}>
+            {passes ? 'Llegas al mínimo' : 'No llegas al mínimo'} ({minPoints}/{maxPoints})
+          </span>
+          <p className="muted">
+            El test es un ranking: solo pasan a la fase 2 los mejores por plaza, así que llegar al
+            mínimo no basta.
+          </p>
+        </div>
+      </section>
 
-      <div className="card grid gap-2 text-sm sm:grid-cols-3">
+      <div className="card num grid gap-2 text-sm sm:grid-cols-3">
         <p>
           Aciertos: <strong>{actual.correct}</strong>
         </p>
@@ -79,7 +80,7 @@ export function MockResult({
       </div>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Estrategia en blanco</h2>
+        <h2 className="section-title">Estrategia en blanco</h2>
         <p className="muted">
           Nota que habrías sacado si hubieras dejado en blanco las preguntas según tu marcador de
           seguridad. Si dejarlas en blanco sube la nota, en el examen real te conviene no arriesgar
@@ -109,9 +110,9 @@ export function MockResult({
                 <td
                   className={
                     s.delta > 0
-                      ? 'text-green-700 dark:text-green-400'
+                      ? 'text-emerald-700 dark:text-emerald-400'
                       : s.delta < 0
-                        ? 'text-red-700 dark:text-red-400'
+                        ? 'text-rose-700 dark:text-rose-400'
                         : ''
                   }
                 >
@@ -155,7 +156,7 @@ export function MockResult({
         </Link>
       </div>
 
-      <h2 className="text-lg font-semibold">Revisión completa</h2>
+      <h2 className="section-title">Revisión completa</h2>
       <QuizReview state={state} />
     </div>
   );

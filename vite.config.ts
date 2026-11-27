@@ -33,7 +33,7 @@ export default defineConfig({
       workbox: {
         // Everything is precached, including the SQLite WebAssembly file, so the whole app
         // works offline after the first visit.
-        globPatterns: ['**/*.{js,css,html,svg,png,wasm,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,wasm,webmanifest,woff2}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,

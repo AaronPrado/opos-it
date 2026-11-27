@@ -3,7 +3,41 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { LANG_LABEL, paperExercises, sqlContent } from '../../content/codeCatalog';
 import { db } from '../../data/db';
 
-const DIFFICULTY = ['', 'básica', 'media', 'alta'];
+const DIFFICULTY = ['', 'Básica', 'Media', 'Alta'];
+
+function Row({
+  to,
+  title,
+  detail,
+  status,
+}: {
+  to: string;
+  title: string;
+  detail: string;
+  status?: { text: string; tone: 'success' | 'neutral' };
+}) {
+  return (
+    <li>
+      <Link
+        to={to}
+        className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+      >
+        <span className="flex-1">
+          <span className="block font-medium">{title}</span>
+          <span className="muted">{detail}</span>
+        </span>
+        {status && (
+          <span className={`badge ${status.tone === 'success' ? 'badge-success' : ''}`}>
+            {status.text}
+          </span>
+        )}
+        <span aria-hidden className="text-slate-400">
+          &rsaquo;
+        </span>
+      </Link>
+    </li>
+  );
+}
 
 export default function CodePage() {
   const sqlAttempts = useLiveQuery(
@@ -19,69 +53,69 @@ export default function CodePage() {
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Práctica de código</h1>
-      <p className="muted">
-        Para la prueba práctica de la fase 2. Las consultas SQL se ejecutan en el navegador con
-        SQLite y se corrigen comparando el resultado, no el texto. Java y C++ se practican en «modo
-        papel»: sin autocompletado ni ejecución, con tiempo y una rúbrica de autoevaluación.
-      </p>
+    <div className="space-y-8">
+      <header>
+        <h1 className="page-title">Práctica de código</h1>
+        <p className="page-lead">
+          Para la prueba práctica de la fase 2. Las consultas SQL se ejecutan en el navegador con
+          SQLite y se corrigen comparando el resultado, no el texto. Java y C++ se practican en
+          «modo papel»: sin autocompletado ni ejecución, con tiempo y una rúbrica de autoevaluación.
+        </p>
+      </header>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">SQL</h2>
-        {sqlContent.schemas.map((schema) => (
-          <div key={schema.id} className="card space-y-2">
-            <h3 className="font-semibold">
-              {schema.name} <span className="muted font-normal">· {schema.description}</span>
-            </h3>
-            <ul className="space-y-1">
-              {sqlContent.exercises
-                .filter((e) => e.schemaId === schema.id)
-                .map((e) => (
-                  <li key={e.id} className="flex flex-wrap items-center gap-2 text-sm">
-                    <Link
+        <h2 className="section-title">
+          SQL{' '}
+          <span className="muted font-normal">
+            · {sqlContent.exercises.length} ejercicios, {solved.size} resueltos
+          </span>
+        </h2>
+        <div className="grid gap-4 lg:grid-cols-3">
+          {sqlContent.schemas.map((schema) => (
+            <div key={schema.id} className="card">
+              <h3 className="font-semibold">{schema.name}</h3>
+              <p className="muted mt-0.5">{schema.description}</p>
+              <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+                {sqlContent.exercises
+                  .filter((e) => e.schemaId === schema.id)
+                  .map((e) => (
+                    <Row
+                      key={e.id}
                       to={`/codigo/sql/${e.id}`}
-                      className="text-blue-700 underline dark:text-blue-400"
-                    >
-                      {e.title}
-                    </Link>
-                    <span className="muted">dificultad {DIFFICULTY[e.difficulty]}</span>
-                    {solved.has(e.id) && (
-                      <span className="text-green-700 dark:text-green-400">Resuelto</span>
-                    )}
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
+                      title={e.title}
+                      detail={`Dificultad ${DIFFICULTY[e.difficulty]!.toLowerCase()}`}
+                      status={solved.has(e.id) ? { text: 'Resuelto', tone: 'success' } : undefined}
+                    />
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {(['java', 'cpp'] as const).map((lang) => (
-        <section key={lang} className="space-y-3">
-          <h2 className="text-lg font-semibold">{LANG_LABEL[lang]} en modo papel</h2>
-          <ul className="card space-y-1">
-            {paperExercises
-              .filter((e) => e.lang === lang)
-              .map((e) => {
-                const score = lastScore(e.id);
-                return (
-                  <li key={e.id} className="flex flex-wrap items-center gap-2 text-sm">
-                    <Link
+      <div className="grid gap-4 lg:grid-cols-2">
+        {(['java', 'cpp'] as const).map((lang) => (
+          <section key={lang} className="card">
+            <h2 className="section-title">{LANG_LABEL[lang]} en modo papel</h2>
+            <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+              {paperExercises
+                .filter((e) => e.lang === lang)
+                .map((e) => {
+                  const score = lastScore(e.id);
+                  return (
+                    <Row
+                      key={e.id}
                       to={`/codigo/papel/${e.id}`}
-                      className="text-blue-700 underline dark:text-blue-400"
-                    >
-                      {e.title}
-                    </Link>
-                    <span className="muted">
-                      {e.topics.join(', ')} · {e.minutes} min
-                    </span>
-                    {score && <span>Última nota: {score}</span>}
-                  </li>
-                );
-              })}
-          </ul>
-        </section>
-      ))}
+                      title={e.title}
+                      detail={`${e.topics.join(', ')} · ${e.minutes} min`}
+                      status={score ? { text: `Última nota ${score}`, tone: 'neutral' } : undefined}
+                    />
+                  );
+                })}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

@@ -39,8 +39,8 @@ export function MockSetup({ onStart }: { onStart: (config: MockConfig) => void }
         onStart(config);
       }}
     >
-      <h1 className="text-2xl font-semibold">Simulacro</h1>
-      <p className="muted">
+      <h1 className="page-title">Simulacro</h1>
+      <p className="page-lead">
         Sin corrección hasta el final. Las preguntas se reparten por módulo según las prioridades
         del perfil. Navantia no ha publicado el número de preguntas, el tiempo, las opciones ni si
         los fallos penalizan: ajusta estos valores cuando se conozcan.
@@ -82,18 +82,23 @@ export function MockSetup({ onStart }: { onStart: (config: MockConfig) => void }
             </label>
             <select
               id="m-options"
-              className="input"
+              className="input w-24"
               value={config.optionsPerQuestion}
               onChange={(e) => set({ optionsPerQuestion: Number(e.target.value) === 3 ? 3 : 4 })}
             >
               <option value={4}>4</option>
-              <option value={3}>3 (se quita una incorrecta al azar)</option>
+              <option value={3}>3</option>
             </select>
           </div>
+          {config.optionsPerQuestion === 3 && (
+            <p className="muted">
+              Con 3 opciones se quita al azar una incorrecta de cada pregunta.
+            </p>
+          )}
         </div>
 
         <fieldset className="card space-y-2">
-          <legend className="label px-1">Penalización por fallo</legend>
+          <legend className="label">Penalización por fallo</legend>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="radio"
@@ -145,7 +150,7 @@ export function MockSetup({ onStart }: { onStart: (config: MockConfig) => void }
       />
 
       <fieldset className="card flex flex-wrap gap-4">
-        <legend className="label px-1">Estado de las preguntas</legend>
+        <legend className="label">Estado de las preguntas</legend>
         {STATUS_LABELS.map(([s, label]) => (
           <label key={s} className="flex items-center gap-2 text-sm">
             <input

@@ -16,7 +16,7 @@ function TaskLine({ task }: { task: PlanTask }) {
     case 'mock':
       return (
         <>
-          <Link to="/simulacro" className="text-blue-700 underline dark:text-blue-400">
+          <Link to="/simulacro" className="link">
             Simulacro
           </Link>{' '}
           completo
@@ -25,7 +25,7 @@ function TaskLine({ task }: { task: PlanTask }) {
     case 'review':
       return (
         <>
-          <Link to="/repaso" className="text-blue-700 underline dark:text-blue-400">
+          <Link to="/repaso" className="link">
             Repaso espaciado
           </Link>{' '}
           ({task.count} pendientes hoy)
@@ -34,7 +34,7 @@ function TaskLine({ task }: { task: PlanTask }) {
     case 'errors':
       return (
         <>
-          <Link to="/examen-errores" className="text-blue-700 underline dark:text-blue-400">
+          <Link to="/examen-errores" className="link">
             Examen de errores
           </Link>{' '}
           ({task.count} preguntas)
@@ -43,10 +43,7 @@ function TaskLine({ task }: { task: PlanTask }) {
     case 'practice':
       return (
         <>
-          <Link
-            to={`/practica?modulo=${task.moduleId}`}
-            className="text-blue-700 underline dark:text-blue-400"
-          >
+          <Link to={`/practica?modulo=${task.moduleId}`} className="link">
             Práctica de {task.name}
           </Link>{' '}
           (unas {task.questions} preguntas)
@@ -86,7 +83,7 @@ export function PlanPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Plan semanal</h1>
+      <h1 className="page-title">Plan semanal</h1>
       <div className="card flex flex-wrap items-end gap-6">
         <p>
           <span className="text-3xl font-semibold">{Math.max(0, days)}</span> días
@@ -124,7 +121,7 @@ export function PlanPage() {
       <ol className="space-y-2">
         {plan.map((day) => (
           <li key={day.date.toISOString()} className="card">
-            <h2 className="font-semibold">
+            <h2 className="section-title">
               {upperFirst(
                 day.date.toLocaleDateString('es-ES', {
                   weekday: 'long',
@@ -148,7 +145,7 @@ export function PlanPage() {
       </ol>
 
       <section className="card">
-        <h2 className="mb-2 font-semibold">Reparto del tiempo de práctica</h2>
+        <h2 className="section-title mb-2">Reparto del tiempo de práctica</h2>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left">

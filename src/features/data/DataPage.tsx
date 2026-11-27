@@ -67,7 +67,7 @@ export function DataPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Datos</h1>
+      <h1 className="page-title">Datos</h1>
       {message && (
         <p className="card" aria-live="polite">
           {message}
@@ -75,7 +75,7 @@ export function DataPage() {
       )}
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Importar preguntas</h2>
+        <h2 className="section-title">Importar preguntas</h2>
         <p className="muted">
           Admite un fichero JSON con el formato del banco (un fichero de módulo, un objeto con
           <code> questions</code> o una lista) o un CSV con las columnas: enunciado, A, B, C, D,
@@ -101,7 +101,7 @@ export function DataPage() {
               <strong>{preview.errors.length}</strong> con errores.
             </p>
             {preview.errors.length > 0 && (
-              <ul className="max-h-48 list-disc overflow-y-auto pl-5 text-sm text-red-700 dark:text-red-400">
+              <ul className="max-h-48 list-disc overflow-y-auto pl-5 text-sm text-rose-700 dark:text-rose-400">
                 {preview.errors.slice(0, 100).map((e, i) => (
                   <li key={i}>{e}</li>
                 ))}
@@ -148,7 +148,7 @@ export function DataPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Exportar preguntas</h2>
+        <h2 className="section-title">Exportar preguntas</h2>
         <p className="muted">
           Descarga el banco con el estado de revisión actual, en el formato de{' '}
           <code>content/questions/&lt;módulo&gt;.json</code>. Sirve para pasar las preguntas
@@ -187,7 +187,7 @@ export function DataPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Copia de seguridad del progreso</h2>
+        <h2 className="section-title">Copia de seguridad del progreso</h2>
         <p className="muted">
           Incluye respuestas, sesiones, falladas, repaso, ejercicios, ajustes, revisiones y
           preguntas importadas. Al restaurar se sustituye todo lo que hay en este navegador.
@@ -229,7 +229,7 @@ export function DataPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Sincronización compartida</h2>
+        <h2 className="section-title">Sincronización compartida</h2>
         {!remote.configured ? (
           <p className="muted">
             No está configurada. Sin ella todo funciona igual, pero las revisiones y las preguntas

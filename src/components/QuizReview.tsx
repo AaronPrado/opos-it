@@ -19,9 +19,9 @@ export function QuizReview({ state }: { state: QuizState }) {
               : 'Incorrecta';
         const color =
           result === 'Correcta'
-            ? 'text-green-700 dark:text-green-400'
+            ? 'text-emerald-700 dark:text-emerald-400'
             : result === 'Incorrecta'
-              ? 'text-red-700 dark:text-red-400'
+              ? 'text-rose-700 dark:text-rose-400'
               : 'text-slate-600 dark:text-slate-400';
         return (
           <li key={q.id} className="card">
@@ -44,9 +44,9 @@ export function QuizReview({ state }: { state: QuizState }) {
                       key={orig}
                       className={
                         orig === q.correct
-                          ? 'font-medium text-green-700 dark:text-green-400'
+                          ? 'font-medium text-emerald-700 dark:text-emerald-400'
                           : orig === a?.chosen
-                            ? 'text-red-700 line-through dark:text-red-400'
+                            ? 'text-rose-700 line-through dark:text-rose-400'
                             : ''
                       }
                     >

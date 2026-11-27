@@ -8,6 +8,7 @@ import type { PresentedQuestion } from '../../domain/presentation';
 import { summarize, type FeedbackMode, type QuizState } from '../../domain/quizSession';
 import { QuizRunner } from '../../components/QuizRunner';
 import { QuizReview } from '../../components/QuizReview';
+import { ResultSummary } from '../../components/ResultSummary';
 import { ModuleChecklist } from '../../components/ModuleChecklist';
 import { InlineMarkdown } from '../../components/Markdown';
 import { db, type SessionRecord } from '../../data/db';
@@ -98,7 +99,7 @@ export function ErrorsExamPage() {
   if (entries.length === 0)
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold">Examen de errores</h1>
+        <h1 className="page-title">Examen de errores</h1>
         <p className="card">No tienes preguntas falladas.</p>
         <Link to="/practica" className="btn">
           Ir a la práctica
@@ -115,7 +116,7 @@ export function ErrorsExamPage() {
         void start();
       }}
     >
-      <h1 className="text-2xl font-semibold">Examen de errores</h1>
+      <h1 className="page-title">Examen de errores</h1>
       {pending && (
         <ResumeBanner
           what="examen de errores"
@@ -164,7 +165,7 @@ export function ErrorsExamPage() {
           <p className="muted">{available} disponibles</p>
         </div>
         <fieldset className="card space-y-1">
-          <legend className="label px-1">Corrección</legend>
+          <legend className="label">Corrección</legend>
           <label className="flex items-center gap-2 text-sm">
             <input type="radio" checked={feedback === 'end'} onChange={() => setFeedback('end')} />
             Al final
@@ -228,27 +229,21 @@ function ErrorsExamResult({
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Resultado del examen de errores</h1>
-      <div className="card flex flex-wrap gap-6">
-        <p>
-          <span className="text-2xl font-semibold">{grade.toFixed(1)}</span> sobre 10
-        </p>
-        <p>
-          <span className="text-2xl font-semibold">{s.correct}</span> aciertos
-        </p>
-        <p>
-          <span className="text-2xl font-semibold">{s.wrong}</span> fallos
-        </p>
-        <p>
-          <span className="text-2xl font-semibold">{s.blank}</span> en blanco
-        </p>
-      </div>
+      <h1 className="page-title">Resultado del examen de errores</h1>
+      <ResultSummary
+        stats={[
+          { label: 'Nota sobre 10', value: grade.toFixed(1) },
+          { label: 'Aciertos', value: s.correct, tone: 'success' },
+          { label: 'Fallos', value: s.wrong, tone: 'danger' },
+          { label: 'En blanco', value: s.blank },
+        ]}
+      />
       <section className="card space-y-2">
-        <h2 className="font-semibold">Han salido de la lista ({removed.length})</h2>
+        <h2 className="section-title">Han salido de la lista ({removed.length})</h2>
         {removed.length ? <QuestionList ids={removed} /> : <p className="muted">Ninguna.</p>}
       </section>
       <section className="card space-y-2">
-        <h2 className="font-semibold">Siguen en la lista ({remaining.length})</h2>
+        <h2 className="section-title">Siguen en la lista ({remaining.length})</h2>
         {remaining.length ? (
           <QuestionList ids={remaining.map((q) => q.id)} />
         ) : (
@@ -263,7 +258,7 @@ function ErrorsExamResult({
           Ver la lista de falladas
         </Link>
       </div>
-      <h2 className="text-lg font-semibold">Revisión</h2>
+      <h2 className="section-title">Revisión</h2>
       <QuizReview state={state} />
     </div>
   );

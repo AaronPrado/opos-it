@@ -9,10 +9,10 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Ajustes</h1>
+      <h1 className="page-title">Ajustes</h1>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Perfil de examen</h2>
+        <h2 className="section-title">Perfil de examen</h2>
         <div className="flex flex-wrap items-center gap-3">
           <label className="label" htmlFor="profile">
             Perfil activo
@@ -70,7 +70,7 @@ export function SettingsPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Interfaz</h2>
+        <h2 className="section-title">Interfaz</h2>
         <div className="flex flex-wrap items-center gap-3">
           <label className="label" htmlFor="theme">
             Tema
@@ -104,7 +104,7 @@ export function SettingsPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Preguntas falladas</h2>
+        <h2 className="section-title">Preguntas falladas</h2>
         <label className="flex items-center gap-2 text-sm">
           <input
             type="checkbox"
@@ -136,7 +136,7 @@ export function SettingsPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Datos</h2>
+        <h2 className="section-title">Datos</h2>
         <p className="muted">
           El progreso se guarda solo en este navegador (IndexedDB). La copia de seguridad, la
           importación y la exportación están en la página Datos.

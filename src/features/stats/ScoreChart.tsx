@@ -78,7 +78,7 @@ export function ScoreChart({
         <path
           d={path}
           fill="none"
-          className="stroke-blue-600 dark:stroke-blue-400"
+          className="stroke-brand-600 dark:stroke-brand-400"
           strokeWidth={2}
           strokeLinejoin="round"
         />
@@ -88,7 +88,7 @@ export function ScoreChart({
               cx={x(i)}
               cy={y(p.score)}
               r={active === i ? 6 : 4}
-              className="fill-blue-600 stroke-white dark:fill-blue-400 dark:stroke-slate-900"
+              className="fill-brand-600 stroke-white dark:fill-brand-400 dark:stroke-slate-900"
               strokeWidth={2}
             />
             {/* Larger invisible hit target */}

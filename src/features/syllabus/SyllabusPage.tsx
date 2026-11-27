@@ -31,8 +31,8 @@ export function SyllabusPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Temario</h1>
-      <p className="muted">
+      <h1 className="page-title">Temario</h1>
+      <p className="page-lead">
         Prioridades del perfil {exam.name}. Puedes cambiarlas; se guardan solo en este navegador y
         servirán para repartir las preguntas del simulacro y el plan semanal.
       </p>
@@ -93,7 +93,7 @@ export function SyllabusPage() {
                           {n > 0 && (
                             <Link
                               to={`/practica?modulo=${module.id}&tema=${t.id}`}
-                              className="text-blue-700 underline dark:text-blue-400"
+                              className="link"
                             >
                               Practicar
                             </Link>

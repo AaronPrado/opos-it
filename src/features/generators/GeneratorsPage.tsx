@@ -8,8 +8,8 @@ export function GeneratorsPage() {
   const attempts = useLiveQuery(() => db.exercises.toArray(), [], []);
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Ejercicios</h1>
-      <p className="muted">
+      <h1 className="page-title">Ejercicios</h1>
+      <p className="page-lead">
         Ejercicios infinitos generados sin IA, con la solución paso a paso. Cada ejercicio tiene una
         semilla: con la misma semilla se obtiene exactamente el mismo enunciado.
       </p>
@@ -18,15 +18,21 @@ export function GeneratorsPage() {
           const mine = attempts.filter((a) => a.kind === g.id);
           const ok = mine.filter((a) => a.correct).length;
           return (
-            <li key={g.id} className="card flex flex-col gap-2">
-              <h2 className="font-semibold">{g.name}</h2>
-              <p className="muted flex-1">{g.description}</p>
-              <p className="muted">
-                {g.moduleId ? catalog.modulesById.get(g.moduleId)?.name : 'Psicotécnico'} ·{' '}
-                {mine.length ? `${ok} de ${mine.length} correctos` : 'Sin intentos'}
-              </p>
-              <Link to={`/ejercicios/${g.id}`} className="btn btn-primary self-start">
-                Practicar
+            <li key={g.id}>
+              <Link
+                to={`/ejercicios/${g.id}`}
+                className="card card-link flex h-full flex-col gap-2"
+              >
+                <span className="flex items-start justify-between gap-3">
+                  <span className="font-semibold">{g.name}</span>
+                  <span className="badge shrink-0">
+                    {g.moduleId ? catalog.modulesById.get(g.moduleId)?.name : 'Psicotécnico'}
+                  </span>
+                </span>
+                <span className="muted flex-1">{g.description}</span>
+                <span className="num text-sm text-slate-500 dark:text-slate-400">
+                  {mine.length ? `${ok} de ${mine.length} correctos` : 'Sin intentos'}
+                </span>
               </Link>
             </li>
           );

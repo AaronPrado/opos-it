@@ -19,7 +19,7 @@ export function ModuleChecklist({
 }) {
   return (
     <fieldset className="card space-y-1">
-      <legend className="label px-1">{legend}</legend>
+      <legend className="label">{legend}</legend>
       {hint && <p className="muted">{hint}</p>}
       <div className="grid gap-1 sm:grid-cols-2">
         {modules.map((m) => (

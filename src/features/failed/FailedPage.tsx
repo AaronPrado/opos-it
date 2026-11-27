@@ -30,8 +30,8 @@ export function FailedPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Preguntas falladas</h1>
-      <p className="muted">
+      <h1 className="page-title">Preguntas falladas</h1>
+      <p className="page-lead">
         Cada pregunta que fallas en cualquier modo entra aquí; si ya estaba, aumenta su contador.
         Sale de la lista cuando la aciertas {settings.errorsExitStreak}{' '}
         {settings.errorsExitStreak === 1 ? 'vez' : 'veces seguidas'} en el examen de errores.
@@ -133,7 +133,9 @@ export function FailedPage() {
                       <li
                         key={i}
                         className={
-                          i === q.correct ? 'font-medium text-green-700 dark:text-green-400' : ''
+                          i === q.correct
+                            ? 'font-medium text-emerald-700 dark:text-emerald-400'
+                            : ''
                         }
                       >
                         {OPTION_LETTERS[i]}. <InlineMarkdown>{o}</InlineMarkdown>

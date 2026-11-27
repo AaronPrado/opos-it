@@ -6,6 +6,7 @@ import { summarize, type QuizState } from '../../domain/quizSession';
 import { shuffle } from '../../domain/random';
 import { QuizRunner } from '../../components/QuizRunner';
 import { QuizReview } from '../../components/QuizReview';
+import { ResultSummary } from '../../components/ResultSummary';
 import { db, type SessionRecord } from '../../data/db';
 import { finishSession, startSession } from '../../data/progress';
 import { useDueCards, useLeitnerCards } from '../../hooks/useProgress';
@@ -64,18 +65,15 @@ export function ReviewPage() {
     const s = summarize(stage.state);
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold">Repaso terminado</h1>
-        <div className="card flex flex-wrap gap-6">
-          <p>
-            <span className="text-2xl font-semibold">{s.correct}</span> aciertos
-          </p>
-          <p>
-            <span className="text-2xl font-semibold">{s.wrong}</span> fallos
-          </p>
-          <p>
-            <span className="text-2xl font-semibold">{s.blank}</span> en blanco
-          </p>
-        </div>
+        <h1 className="page-title">Repaso terminado</h1>
+        <ResultSummary
+          stats={[
+            { label: 'Aciertos', value: s.correct, tone: 'success' },
+            { label: 'Fallos', value: s.wrong, tone: 'danger' },
+            { label: 'En blanco', value: s.blank },
+            { label: 'Preguntas', value: s.total },
+          ]}
+        />
         <button
           type="button"
           className="btn btn-primary"
@@ -95,8 +93,8 @@ export function ReviewPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Repaso espaciado</h1>
-      <p className="muted">
+      <h1 className="page-title">Repaso espaciado</h1>
+      <p className="page-lead">
         Sistema Leitner de {LEITNER_BOXES} cajas. Entran las preguntas que fallas o dejas en blanco
         y las que marcas como «dudo» o «a ciegas», en cualquier modo. En el repaso, cada acierto
         seguro sube la pregunta una caja y la vuelve a programar más adelante ({' '}

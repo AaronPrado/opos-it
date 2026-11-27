@@ -99,8 +99,8 @@ export function ReviewQuestionsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Revisión de preguntas</h1>
-      <p className="muted">
+      <h1 className="page-title">Revisión de preguntas</h1>
+      <p className="page-lead">
         Comprueba cada pregunta: que la respuesta marcada sea correcta, que las demás sean
         incorrectas y que la explicación no contenga errores. Las preguntas generadas por IA
         empiezan sin verificar. Verificadas: {counts.verified} · sin verificar: {counts.unverified}{' '}
@@ -222,14 +222,16 @@ export function ReviewQuestionsPage() {
                 key={i}
                 className={`rounded border px-2 py-1 ${
                   i === q.correct
-                    ? 'border-green-600 bg-green-50 dark:bg-green-950'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60'
                     : 'border-slate-200 dark:border-slate-800'
                 }`}
               >
                 <span className="font-mono font-semibold">{OPTION_LETTERS[i]}.</span>{' '}
                 <InlineMarkdown>{o}</InlineMarkdown>
                 {i === q.correct && (
-                  <span className="ml-2 text-sm text-green-700 dark:text-green-400">Correcta</span>
+                  <span className="ml-2 text-sm text-emerald-700 dark:text-emerald-400">
+                    Correcta
+                  </span>
                 )}
               </li>
             ))}

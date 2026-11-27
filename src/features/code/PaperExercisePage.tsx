@@ -52,7 +52,7 @@ function Clock({ deadline, onExpire }: { deadline: number; onExpire: () => void 
   const s = Math.floor((left % 60000) / 1000);
   return (
     <span
-      className={`font-mono font-semibold ${left < 120_000 ? 'text-red-700 dark:text-red-400' : ''}`}
+      className={`font-mono font-semibold ${left < 120_000 ? 'text-rose-700 dark:text-rose-400' : ''}`}
     >
       {String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}
     </span>
@@ -96,11 +96,11 @@ export default function PaperExercisePage() {
   return (
     <div className="space-y-4">
       <p>
-        <Link to="/codigo" className="text-blue-700 underline dark:text-blue-400">
+        <Link to="/codigo" className="link">
           Práctica de código
         </Link>
       </p>
-      <h1 className="text-2xl font-semibold">
+      <h1 className="page-title">
         {exercise.title} <span className="muted font-normal">· {LANG_LABEL[exercise.lang]}</span>
       </h1>
       <div className="card">
@@ -168,16 +168,16 @@ export default function PaperExercisePage() {
           </p>
           <div className="grid gap-4 lg:grid-cols-2">
             <section className="card space-y-2">
-              <h2 className="font-semibold">Tu solución</h2>
+              <h2 className="section-title">Tu solución</h2>
               <Markdown>{'```' + lang + '\n' + (code.trim() || '// (vacío)') + '\n```'}</Markdown>
             </section>
             <section className="card space-y-2">
-              <h2 className="font-semibold">Solución modelo</h2>
+              <h2 className="section-title">Solución modelo</h2>
               <Markdown>{'```' + lang + '\n' + exercise.modelSolution + '\n```'}</Markdown>
             </section>
           </div>
           <section className="card">
-            <h2 className="mb-1 font-semibold">Claves de la corrección</h2>
+            <h2 className="section-title mb-2">Claves de la corrección</h2>
             <Markdown>{exercise.notes}</Markdown>
           </section>
           <form
@@ -199,7 +199,7 @@ export default function PaperExercisePage() {
                 .then(() => setStage('saved'));
             }}
           >
-            <h2 className="font-semibold">Rúbrica de autoevaluación</h2>
+            <h2 className="section-title">Rúbrica de autoevaluación</h2>
             {RUBRIC.map((r) => (
               <fieldset key={r.id} className="flex flex-wrap items-center gap-3">
                 <legend className="sr-only">{r.label}</legend>
@@ -222,7 +222,7 @@ export default function PaperExercisePage() {
               Puntuación: {total} / {max}
             </p>
             {stage === 'saved' ? (
-              <p className="text-green-700 dark:text-green-400">Guardado.</p>
+              <p className="text-emerald-700 dark:text-emerald-400">Guardado.</p>
             ) : (
               <button type="submit" className="btn btn-primary" disabled={!complete}>
                 Guardar puntuación
@@ -247,7 +247,7 @@ export default function PaperExercisePage() {
 
       {history.length > 0 && (
         <section className="card">
-          <h2 className="mb-1 font-semibold">Intentos anteriores</h2>
+          <h2 className="section-title mb-2">Intentos anteriores</h2>
           <ul className="text-sm">
             {history.map((h) => (
               <li key={h.id}>
