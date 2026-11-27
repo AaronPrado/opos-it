@@ -86,6 +86,23 @@ export function ReviewPage() {
     );
   }
 
+  // Earliest day after today with cards due, for the "next review" hint.
+  const dueIds = new Set(due.map((c) => c.questionId));
+  const upcoming = cards
+    .filter((c) => !dueIds.has(c.questionId))
+    .sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+  const firstDay = upcoming[0] ? new Date(upcoming[0].dueAt).toDateString() : null;
+  const nextDue = firstDay
+    ? {
+        date: new Date(upcoming[0]!.dueAt).toLocaleDateString('es-ES', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+        }),
+        count: upcoming.filter((c) => new Date(c.dueAt).toDateString() === firstDay).length,
+      }
+    : null;
+
   const byBox = Array.from(
     { length: LEITNER_BOXES },
     (_, i) => cards.filter((c) => c.box === i + 1).length,
@@ -104,8 +121,23 @@ export function ReviewPage() {
 
       <div className="card space-y-3">
         <p>
-          <span className="text-3xl font-semibold">{due.length}</span> preguntas para repasar hoy
+          <span className="stat-value">{due.length}</span>{' '}
+          {due.length === 1 ? 'pregunta para repasar hoy' : 'preguntas para repasar hoy'}
         </p>
+        {nextDue ? (
+          <p className="muted">
+            Próximo repaso: {nextDue.date} ({nextDue.count}{' '}
+            {nextDue.count === 1 ? 'pregunta' : 'preguntas'}). Las preguntas que fallas o marcas con
+            dudas hoy entran en el repaso de mañana.
+          </p>
+        ) : (
+          cards.length === 0 && (
+            <p className="muted">
+              Todavía no hay preguntas en el repaso. Entran las que fallas, dejas en blanco o marcas
+              como «dudo» o «a ciegas» en cualquier modo, a partir del día siguiente.
+            </p>
+          )
+        )}
         <div className="flex flex-wrap items-center gap-3">
           <label className="label" htmlFor="r-limit">
             Máximo por sesión

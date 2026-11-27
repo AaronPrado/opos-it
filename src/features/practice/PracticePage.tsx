@@ -22,8 +22,10 @@ export function PracticePage() {
   const [params] = useSearchParams();
   const { exam, settings } = useActiveProfile();
   const [stage, setStage] = useState<Stage>({ name: 'setup' });
+  const [lastConfig, setLastConfig] = useState<PracticeConfig | null>(null);
 
   async function start(config: PracticeConfig) {
+    setLastConfig(config);
     const pool = filterQuestions(catalog.questions, config.filter);
     const items = pickQuestions(pool, config.count).map((q) =>
       presentQuestion(q, { shuffleOptions: settings.shuffleOptions }),
@@ -78,9 +80,16 @@ export function PracticePage() {
           },
         ]}
       />
-      <button type="button" className="btn btn-primary" onClick={() => setStage({ name: 'setup' })}>
-        Nueva práctica
-      </button>
+      <div className="flex flex-wrap gap-2">
+        {lastConfig && (
+          <button type="button" className="btn btn-primary" onClick={() => void start(lastConfig)}>
+            Repetir con la misma configuración
+          </button>
+        )}
+        <button type="button" className="btn" onClick={() => setStage({ name: 'setup' })}>
+          Cambiar la configuración
+        </button>
+      </div>
       <h2 className="section-title">Revisión</h2>
       <QuizReview state={stage.state} />
     </div>

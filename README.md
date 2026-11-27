@@ -29,17 +29,20 @@ npm run dev
 
 Atajos de teclado durante un test:
 
-| Tecla     | Acción                            |
-| --------- | --------------------------------- |
-| 1–4       | Elegir opción                     |
-| B         | Dejar en blanco                   |
-| S / D / C | Seguridad: seguro, dudo, a ciegas |
-| Intro     | Corregir o pasar a la siguiente   |
+| Tecla     | Práctica, repaso y examen de errores con corrección inmediata | Simulacro y corrección al final |
+| --------- | ------------------------------------------------------------- | ------------------------------- |
+| 1–4       | Elegir opción (se puede cambiar antes de corregir)            | Elegir opción                   |
+| S / D / C | Seguridad: seguro, dudo, a ciegas                             | Igual                           |
+| Intro     | Corregir; otra vez para pasar a la siguiente                  | Siguiente pregunta              |
+| B         | No la sé: muestra la respuesta y cuenta como en blanco        | Quitar la respuesta elegida     |
+| ←         | —                                                             | Pregunta anterior               |
 
-En el simulacro y en el examen de errores con corrección al final, la flecha izquierda vuelve a
-la pregunta anterior y la barra de números permite saltar a cualquiera.
+En corrección inmediata, primero eliges (y marcas tu seguridad) y después corriges, para que el
+marcador de seguridad refleje lo que pensabas antes de ver la solución. En el simulacro, la
+barra de números permite saltar a cualquier pregunta y «Entregar examen» termina y corrige; las
+preguntas sin responder cuentan como en blanco.
 
-Las letras A–D no eligen opción porque B, C y D ya se usan para «en blanco» y para la seguridad.
+Las letras A–D no eligen opción porque B, C y D ya se usan para otras acciones.
 
 ## Modos de estudio
 

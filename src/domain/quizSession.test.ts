@@ -11,13 +11,29 @@ const items = [
 const run = (state: QuizState, actions: QuizAction[]) => actions.reduce(quizReducer, state);
 
 describe('quizReducer, immediate feedback', () => {
-  it('reveals on select and locks the answer', () => {
+  it('lets the user change the answer until checking it, then locks it', () => {
     let s = createQuiz(items, 'immediate', 0);
-    s = run(s, [{ type: 'select', displayIndex: 0 }]);
+    s = run(s, [
+      { type: 'select', displayIndex: 0 },
+      { type: 'select', displayIndex: 2 },
+    ]);
+    expect(s.revealed).toBe(false);
+    expect(s.selected).toBe(2);
+    s = run(s, [{ type: 'next', now: 10 }]);
     expect(s.revealed).toBe(true);
-    expect(s.selected).toBe(0);
     s = run(s, [{ type: 'select', displayIndex: 1 }]);
-    expect(s.selected).toBe(0);
+    expect(s.selected).toBe(2);
+  });
+
+  it('allows setting the confidence after choosing and before checking', () => {
+    let s = createQuiz(items, 'immediate', 0);
+    s = run(s, [
+      { type: 'select', displayIndex: 1 },
+      { type: 'confidence', value: 'doubt' },
+      { type: 'next', now: 10 },
+      { type: 'next', now: 20 },
+    ]);
+    expect(s.answers[0]).toMatchObject({ chosen: 1, confidence: 'doubt' });
   });
 
   it('ignores confidence changes once revealed', () => {
@@ -25,16 +41,19 @@ describe('quizReducer, immediate feedback', () => {
     s = run(s, [
       { type: 'confidence', value: 'doubt' },
       { type: 'select', displayIndex: 1 },
+      { type: 'next', now: 5 },
       { type: 'confidence', value: 'guess' },
     ]);
     expect(s.confidence).toBe('doubt');
   });
 
-  it('first "next" on an unanswered question reveals it, the second advances as blank', () => {
+  it('"next" with nothing chosen does nothing; "blank" reveals it as unanswered', () => {
     let s = createQuiz(items, 'immediate', 0);
     s = run(s, [{ type: 'next', now: 100 }]);
-    expect(s.revealed).toBe(true);
+    expect(s.revealed).toBe(false);
     expect(s.index).toBe(0);
+    s = run(s, [{ type: 'blank' }]);
+    expect(s.revealed).toBe(true);
     s = run(s, [{ type: 'next', now: 200 }]);
     expect(s.index).toBe(1);
     expect(s.answers[0]).toEqual({ chosen: null, confidence: 'sure', ms: 200 });
@@ -44,8 +63,10 @@ describe('quizReducer, immediate feedback', () => {
     let s = createQuiz(items, 'immediate', 0);
     s = run(s, [
       { type: 'select', displayIndex: 1 },
+      { type: 'next', now: 900 },
       { type: 'next', now: 1000 },
       { type: 'select', displayIndex: 0 },
+      { type: 'next', now: 2400 },
       { type: 'next', now: 2500 },
       { type: 'blank' },
       { type: 'next', now: 3000 },

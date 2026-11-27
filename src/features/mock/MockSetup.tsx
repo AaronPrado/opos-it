@@ -192,6 +192,11 @@ export function MockSetup({ onStart }: { onStart: (config: MockConfig) => void }
           Solo hay {total} preguntas disponibles con estos filtros; el simulacro tendrá {total}.
         </p>
       )}
+      {total === 0 && (
+        <p className="text-sm text-rose-700 dark:text-rose-400">
+          No hay preguntas con esta configuración: marca al menos un módulo y un estado.
+        </p>
+      )}
       <button type="submit" className="btn btn-primary" disabled={total === 0}>
         Empezar simulacro ({total} preguntas, {config.minutes} min)
       </button>

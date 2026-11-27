@@ -17,6 +17,9 @@ export default function SqlExercisePage() {
   const [check, setCheck] = useState<CompareOutcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
+  /** Solution opened before solving it: later correct checks do not mark it as solved. */
+  const [peeked, setPeeked] = useState(false);
+  const [solved, setSolved] = useState(false);
 
   if (!exercise)
     return (
@@ -40,7 +43,13 @@ export default function SqlExercisePage() {
         ? compareResults(expected.result!, mine.result, exercise.orderMatters)
         : { ok: false, reason: 'La consulta tiene errores.' };
       setCheck(outcome);
-      await recordExercise(db, { kind: 'sql', variant: exercise.id, seed: 0, correct: outcome.ok });
+      if (outcome.ok && !peeked) setSolved(true);
+      await recordExercise(db, {
+        kind: 'sql',
+        variant: exercise.id,
+        seed: 0,
+        correct: outcome.ok && !peeked,
+      });
     } else setCheck(null);
     setBusy(false);
   }
@@ -94,8 +103,19 @@ export default function SqlExercisePage() {
         >
           Comprobar
         </button>
-        <button type="button" className="btn" onClick={() => setShowSolution((s) => !s)}>
-          {showSolution ? 'Ocultar solución' : 'Ver solución'}
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            if (!showSolution && !solved) setPeeked(true);
+            setShowSolution((s) => !s);
+          }}
+        >
+          {showSolution
+            ? 'Ocultar solución'
+            : solved
+              ? 'Ver solución'
+              : 'Ver solución (no contará como resuelto)'}
         </button>
         {next && (
           <Link
@@ -119,10 +139,12 @@ export default function SqlExercisePage() {
       {check && (
         <p
           aria-live="polite"
-          className={`font-semibold ${check.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}
+          className={`font-semibold ${check.ok ? (peeked && !solved ? 'text-slate-700 dark:text-slate-300' : 'text-emerald-700 dark:text-emerald-400') : 'text-rose-700 dark:text-rose-400'}`}
         >
           {check.ok
-            ? 'Correcto: el resultado coincide con el esperado.'
+            ? peeked && !solved
+              ? 'El resultado coincide, pero como habías visto la solución no cuenta como resuelto.'
+              : 'Correcto: el resultado coincide con el esperado.'
             : `Incorrecto. ${check.reason}`}
         </p>
       )}

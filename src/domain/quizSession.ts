@@ -110,13 +110,12 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
       if (state.revealed) return state;
       const original = item.order[action.displayIndex];
       if (original === undefined) return state;
-      return {
-        ...state,
-        selected: original,
-        revealed: state.feedback === 'immediate',
-      };
+      // The answer can be changed (and its confidence set) until it is checked with "next".
+      return { ...state, selected: original };
     }
     case 'blank': {
+      // Immediate mode: "I don't know", reveals the answer as blank.
+      // End mode: removes the current answer.
       if (state.revealed) return state;
       return { ...state, selected: null, revealed: state.feedback === 'immediate' };
     }
@@ -125,8 +124,11 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
       if (state.revealed) return state;
       return { ...state, confidence: action.value };
     case 'next': {
-      // In immediate mode, "next" on an unanswered question reveals it as blank first.
-      if (state.feedback === 'immediate' && !state.revealed) return { ...state, revealed: true };
+      // Immediate mode: the first "next" checks the chosen answer; with nothing chosen it does
+      // nothing (skipping is an explicit "blank").
+      if (state.feedback === 'immediate' && !state.revealed) {
+        return state.selected === null ? state : { ...state, revealed: true };
+      }
       return advance(commit(state, state.selected, action.now), action.now);
     }
     case 'goto': {

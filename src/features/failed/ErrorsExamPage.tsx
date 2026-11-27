@@ -14,7 +14,7 @@ import { InlineMarkdown } from '../../components/Markdown';
 import { db, type SessionRecord } from '../../data/db';
 import { finishSession, startSession, type RecordResult } from '../../data/progress';
 import { useFailed } from '../../hooks/useProgress';
-import { useActiveProfile } from '../../hooks/useSettings';
+import { useActiveProfile, useSettings } from '../../hooks/useSettings';
 import { useAnswerRecorder } from '../../hooks/useAnswerRecorder';
 
 type Stage =
@@ -195,21 +195,6 @@ export function ErrorsExamPage() {
   );
 }
 
-function QuestionList({ ids }: { ids: string[] }) {
-  const catalog = useCatalog();
-  return (
-    <ul className="list-disc space-y-1 pl-5 text-sm">
-      {ids.map((id) => (
-        <li key={id}>
-          <InlineMarkdown>
-            {catalog.questionsById.get(id)?.stem.split('\n')[0] ?? id}
-          </InlineMarkdown>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function ErrorsExamResult({
   state,
   results,
@@ -226,29 +211,60 @@ function ErrorsExamResult({
     .map((r) => r.record.questionId);
   const removedSet = new Set(removed);
   const remaining = state.items.map((i) => i.question).filter((q) => !removedSet.has(q.id));
+  const catalog = useCatalog();
+  const settings = useSettings();
+  const streaks = new Map(useFailed().map((e) => [e.questionId, e.correctStreak]));
 
   return (
     <div className="space-y-4">
       <h1 className="page-title">Resultado del examen de errores</h1>
       <ResultSummary
         stats={[
-          { label: 'Nota sobre 10', value: grade.toFixed(1) },
+          {
+            label: 'Nota sobre 10',
+            value: grade.toLocaleString('es-ES', {
+              minimumFractionDigits: 1,
+              maximumFractionDigits: 1,
+            }),
+          },
           { label: 'Aciertos', value: s.correct, tone: 'success' },
           { label: 'Fallos', value: s.wrong, tone: 'danger' },
           { label: 'En blanco', value: s.blank },
         ]}
       />
-      <section className="card space-y-2">
-        <h2 className="section-title">Han salido de la lista ({removed.length})</h2>
-        {removed.length ? <QuestionList ids={removed} /> : <p className="muted">Ninguna.</p>}
-      </section>
-      <section className="card space-y-2">
-        <h2 className="section-title">Siguen en la lista ({remaining.length})</h2>
-        {remaining.length ? (
-          <QuestionList ids={remaining.map((q) => q.id)} />
-        ) : (
-          <p className="muted">Ninguna.</p>
-        )}
+      <section className="card space-y-3">
+        <h2 className="section-title">Cómo queda cada pregunta</h2>
+        <p className="muted">
+          {removed.length} {removed.length === 1 ? 'ha salido' : 'han salido'} de la lista y{' '}
+          {remaining.length} {remaining.length === 1 ? 'sigue' : 'siguen'} en ella. Para salir hay
+          que acertar una pregunta {settings.errorsExitStreak}{' '}
+          {settings.errorsExitStreak === 1 ? 'vez' : 'veces seguidas'} en este examen.
+        </p>
+        <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+          {results.map((r) => {
+            const q = catalog.questionsById.get(r.record.questionId);
+            const streak = streaks.get(r.record.questionId);
+            const outcome =
+              r.failedEvent === 'removed'
+                ? { text: 'Sale de la lista', cls: 'badge-success' }
+                : r.failedEvent === 'streak'
+                  ? {
+                      text: `Acertada · ${streak ?? 1} de ${settings.errorsExitStreak}`,
+                      cls: 'badge-brand',
+                    }
+                  : r.record.chosen === null
+                    ? { text: 'En blanco', cls: '' }
+                    : { text: 'Fallada · racha a 0', cls: 'badge-danger' };
+            return (
+              <li key={r.record.questionId} className="flex items-start gap-3 py-2.5 text-sm">
+                <span className="flex-1">
+                  <InlineMarkdown>{q?.stem.split('\n')[0] ?? r.record.questionId}</InlineMarkdown>
+                </span>
+                <span className={`badge ${outcome.cls}`}>{outcome.text}</span>
+              </li>
+            );
+          })}
+        </ul>
       </section>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={onAgain}>

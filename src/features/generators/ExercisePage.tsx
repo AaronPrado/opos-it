@@ -61,7 +61,7 @@ export function ExercisePage() {
           ))}
         </select>
         <span className="muted">
-          Semilla {seed} · En esta sesión: {streak.ok} de {streak.done} correctos
+          Código del ejercicio {seed} · En esta sesión: {streak.ok} de {streak.done} correctos
         </span>
       </div>
       <ExerciseCard
@@ -90,17 +90,32 @@ function ExerciseCard({
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
+  /** The solution was opened before answering: the exercise counts as not solved. */
+  const [peeked, setPeeked] = useState(false);
 
   const fieldResults = exercise.fields?.map((f) => checkField(f, values[f.key] ?? ''));
   const allCorrect = exercise.choices
     ? choice === exercise.choices.correct
     : (fieldResults ?? []).every(Boolean);
 
+  const complete = exercise.choices
+    ? choice !== null
+    : (exercise.fields ?? []).every((f) => (values[f.key] ?? '').trim() !== '');
+
   function check() {
-    if (checked) return;
+    if (checked || !complete) return;
     setChecked(true);
     setShowSolution(true);
     onChecked(allCorrect);
+  }
+
+  function revealSolution() {
+    if (!checked) {
+      setPeeked(true);
+      setChecked(true);
+      onChecked(false);
+    }
+    setShowSolution(true);
   }
 
   return (
@@ -183,10 +198,14 @@ function ExerciseCard({
 
       {checked && (
         <p
-          className={`font-semibold ${allCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}
+          className={`font-semibold ${peeked ? 'text-slate-700 dark:text-slate-300' : allCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}
           aria-live="polite"
         >
-          {allCorrect ? 'Correcto.' : 'Hay errores.'}
+          {peeked
+            ? 'Has visto la solución antes de responder: el ejercicio no cuenta como acierto.'
+            : allCorrect
+              ? 'Correcto.'
+              : 'Hay errores: revisa los campos marcados y la solución.'}
         </p>
       )}
 
@@ -195,7 +214,8 @@ function ExerciseCard({
           <button
             type="submit"
             className="btn btn-primary"
-            disabled={exercise.choices ? choice === null : false}
+            disabled={!complete}
+            title={complete ? undefined : 'Responde todos los campos para comprobar'}
           >
             Comprobar <span className="kbd">Intro</span>
           </button>
@@ -204,9 +224,15 @@ function ExerciseCard({
             Otro ejercicio <span className="kbd">Intro</span>
           </button>
         )}
-        <button type="button" className="btn" onClick={() => setShowSolution((s) => !s)}>
-          {showSolution ? 'Ocultar solución' : 'Ver solución'}
-        </button>
+        {showSolution ? (
+          <button type="button" className="btn" onClick={() => setShowSolution(false)}>
+            Ocultar solución
+          </button>
+        ) : (
+          <button type="button" className="btn" onClick={revealSolution}>
+            {checked ? 'Ver solución' : 'Rendirse y ver la solución'}
+          </button>
+        )}
         {!checked && (
           <button type="button" className="btn" onClick={onNext}>
             Saltar

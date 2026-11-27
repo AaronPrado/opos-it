@@ -148,7 +148,7 @@ export function HomePage() {
         <Link to="/repaso" className="card card-link">
           <p className="muted">Repaso de hoy</p>
           <p className="stat-value mt-1">{due.length}</p>
-          <p className="muted mt-1">Tarjetas del sistema Leitner</p>
+          <p className="muted mt-1">Preguntas que toca repasar hoy</p>
         </Link>
       </section>
 

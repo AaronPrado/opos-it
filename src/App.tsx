@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes, useParams } from 'react-router-dom';
+import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import type { ComponentType } from 'react';
 import { useSettings } from './hooks/useSettings';
 import { useApplyTheme } from './hooks/useTheme';
@@ -64,10 +64,13 @@ function KeyedByParam({ Page }: { Page: ComponentType }) {
 
 export function App() {
   const settings = useSettings();
+  // Every navigation remounts the page, so clicking the section you are in (for example
+  // "Simulacro" from a result) takes you back to its start, as users expect.
+  const location = useLocation();
   useApplyTheme(settings.theme);
   return (
     <AppShell>
-      <Suspense fallback={<p className="muted">Cargando…</p>}>
+      <Suspense key={location.key} fallback={<p className="muted">Cargando…</p>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/temario" element={<SyllabusPage />} />

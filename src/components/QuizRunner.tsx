@@ -373,17 +373,30 @@ export function QuizRunner({
               Anterior <span className="kbd">&larr;</span>
             </button>
           )}
-          <button
-            type="button"
-            className="btn"
-            onClick={() => dispatch({ type: 'blank' })}
-            disabled={state.revealed}
-          >
-            En blanco <span className="kbd">B</span>
-          </button>
+          {feedback === 'immediate' ? (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => dispatch({ type: 'blank' })}
+              disabled={state.revealed}
+              title="Ver la respuesta sin contestar: cuenta como en blanco"
+            >
+              No la sé <span className="kbd">B</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => dispatch({ type: 'blank' })}
+              disabled={state.selected === null}
+            >
+              Quitar respuesta <span className="kbd">B</span>
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-primary btn-lg flex-1 sm:flex-none"
+            disabled={feedback === 'immediate' && !state.revealed && state.selected === null}
             onClick={() => dispatch({ type: 'next', now: now() })}
           >
             {feedback === 'immediate' && !state.revealed
@@ -404,26 +417,34 @@ export function QuizRunner({
               ).length;
               const msg =
                 pending > 0
-                  ? `¿Terminar ahora? Hay ${pending} preguntas sin responder, que contarán como en blanco.`
-                  : '¿Terminar y corregir?';
+                  ? `¿${feedback === 'end' ? 'Entregar el examen' : 'Terminar'}? Hay ${pending} preguntas sin responder, que contarán como en blanco.`
+                  : feedback === 'end'
+                    ? '¿Entregar el examen y ver la nota?'
+                    : '¿Terminar la sesión?';
               if (window.confirm(msg)) dispatch({ type: 'finish', now: now() });
             }}
           >
-            Terminar ahora
+            {feedback === 'end' ? 'Entregar examen' : 'Terminar'}
           </button>
         </div>
       </div>
       <p className="muted keyboard-help hidden sm:block">
-        Teclado: <span className="kbd">1</span>–<span className="kbd">4</span> elegir opción,{' '}
-        <span className="kbd">B</span> en blanco, <span className="kbd">S</span>/
-        <span className="kbd">D</span>/<span className="kbd">C</span> seguridad,{' '}
-        <span className="kbd">Intro</span> continuar
-        {feedback === 'end' && (
+        {feedback === 'immediate' ? (
           <>
-            , <span className="kbd">&larr;</span> anterior
+            Teclado: <span className="kbd">1</span>–<span className="kbd">4</span> elegir,{' '}
+            <span className="kbd">S</span>/<span className="kbd">D</span>/
+            <span className="kbd">C</span> seguridad, <span className="kbd">Intro</span> corregir y
+            continuar, <span className="kbd">B</span> no la sé.
+          </>
+        ) : (
+          <>
+            Teclado: <span className="kbd">1</span>–<span className="kbd">4</span> elegir,{' '}
+            <span className="kbd">S</span>/<span className="kbd">D</span>/
+            <span className="kbd">C</span> seguridad, <span className="kbd">Intro</span> siguiente,{' '}
+            <span className="kbd">&larr;</span> anterior, <span className="kbd">B</span> quitar
+            respuesta. Las preguntas sin responder cuentan como en blanco.
           </>
         )}
-        .
       </p>
     </div>
   );

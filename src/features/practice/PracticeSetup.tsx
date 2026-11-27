@@ -44,7 +44,9 @@ export function PracticeSetup({
     statuses,
   };
   // A few hundred questions: filtering on every render is cheap.
-  const available = filterQuestions(catalog.questions, filter).length;
+  // No difficulty or no status ticked means no questions (unlike modules, where none means all).
+  const available =
+    difficulties.length && statuses.length ? filterQuestions(catalog.questions, filter).length : 0;
 
   return (
     <form
@@ -139,7 +141,11 @@ export function PracticeSetup({
             value={count}
             onChange={(e) => setCount(Math.max(1, Number(e.target.value) || 1))}
           />
-          <p className="muted">{available} disponibles con estos filtros</p>
+          <p className={available ? 'muted' : 'text-sm text-rose-700 dark:text-rose-400'}>
+            {available
+              ? `${available} disponibles con estos filtros`
+              : 'Ninguna pregunta cumple estos filtros: marca al menos una dificultad y un estado.'}
+          </p>
         </div>
       </div>
 
