@@ -41,6 +41,10 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
   mismo con `initialState` y `onStateChange` de `QuizRunner`.
 - Todas las pantallas salvo la portada se cargan con `lazy()` en `src/App.tsx`; una pantalla
   nueva debe seguir el mismo patrón.
+- Cada flujo de usuario tiene tests E2E en `e2e/` (Playwright, contra `vite preview`). Si cambias
+  un flujo o un texto de botón, actualiza su test; si añades uno, añade su test. Los tests
+  responden bien o mal a propósito buscando la pregunta en `content/` (`e2e/fixtures.ts`), y
+  usan el reloj simulado de Playwright para los temporizadores y el repaso.
 - Las tablas de Dexie se añaden con una nueva `version()` en `src/data/db.ts`; nunca se
   modifica una versión ya publicada.
 
@@ -52,6 +56,7 @@ npm test                  # Vitest
 npm run lint              # ESLint
 npm run format            # Prettier
 npm run validate:content  # valida content/ (también en CI)
+npm run e2e               # tests E2E con Playwright sobre el build (escritorio y móvil)
 npm run build             # tsc -b && vite build
 npm run import:questions -- f.csv [--write]   # CSV -> preguntas
 npm run apply:review -- revisiones.json       # aplica revisiones exportadas desde la app

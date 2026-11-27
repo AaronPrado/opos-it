@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyAnswer,
   buildErrorsExam,
+  errorsExamOutcomes,
   sortFailed,
   type FailedEntry,
   type FailedRules,
@@ -163,5 +164,40 @@ describe('sortFailed', () => {
   it('sorts by number of failures or by date, most relevant first', () => {
     expect(sortFailed(list, 'count').map((x) => x.questionId)).toEqual(['b', 'c', 'a']);
     expect(sortFailed(list, 'date').map((x) => x.questionId)).toEqual(['a', 'c', 'b']);
+  });
+});
+
+describe('errorsExamOutcomes', () => {
+  it('derives each outcome from the final failed list', () => {
+    const entry = (questionId: string, correctStreak: number): FailedEntry => ({
+      questionId,
+      moduleId: 'bd',
+      topicId: 'x',
+      failCount: 1,
+      firstFailedAt: '',
+      lastFailedAt: '',
+      correctStreak,
+    });
+    const failed = new Map([
+      ['b', entry('b', 1)],
+      ['c', entry('c', 0)],
+      ['d', entry('d', 0)],
+    ]);
+    expect(
+      errorsExamOutcomes(
+        [
+          { questionId: 'a', chosen: 1, correct: true },
+          { questionId: 'b', chosen: 1, correct: true },
+          { questionId: 'c', chosen: 0, correct: false },
+          { questionId: 'd', chosen: null, correct: false },
+        ],
+        failed,
+      ),
+    ).toEqual([
+      { kind: 'removed' },
+      { kind: 'streak', streak: 1 },
+      { kind: 'failed' },
+      { kind: 'blank' },
+    ]);
   });
 });

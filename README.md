@@ -253,13 +253,19 @@ sigue funcionando en local.
 ## Desarrollo
 
 ```bash
-npm test                 # tests (Vitest)
+npm test                 # tests unitarios (Vitest)
+npm run e2e              # tests E2E en navegador (Playwright): compila y prueba todos los flujos
 npm run lint             # ESLint
 npm run format           # Prettier
 npm run build            # compilación de producción
 ```
 
-La integración continua (GitHub Actions) ejecuta lint, formato, `validate:content`, tests y build.
+La integración continua (GitHub Actions) ejecuta lint, formato, `validate:content`, tests,
+build y los tests E2E. Estos últimos recorren en el navegador la práctica, el simulacro (nota,
+navegación, reanudación y tiempo agotado), la lista de falladas y el examen de errores (salida
+tras dos aciertos), el repaso espaciado, los ejercicios, SQL y modo papel, el psicotécnico, la
+importación, la revisión, la copia de seguridad, la navegación, el uso sin conexión y la vista
+de móvil.
 
 ### Despliegue en GitHub Pages
 

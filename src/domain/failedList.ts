@@ -117,3 +117,24 @@ export function sortFailed(entries: readonly FailedEntry[], by: FailedSort): Fai
         : b.lastFailedAt.localeCompare(a.lastFailedAt),
     );
 }
+
+export type ExamOutcome =
+  { kind: 'removed' } | { kind: 'streak'; streak: number } | { kind: 'failed' } | { kind: 'blank' };
+
+/**
+ * Outcome of each question of an errors exam, derived from the final state of the failed
+ * list (so it is complete even if the exam was resumed after a reload).
+ */
+export function errorsExamOutcomes(
+  answers: readonly { questionId: string; chosen: number | null; correct: boolean }[],
+  failed: ReadonlyMap<string, FailedEntry>,
+): ExamOutcome[] {
+  return answers.map((a) => {
+    const entry = failed.get(a.questionId);
+    if (!entry) return { kind: 'removed' };
+    if (a.chosen === null) return { kind: 'blank' };
+    if (a.correct && entry.correctStreak > 0)
+      return { kind: 'streak', streak: entry.correctStreak };
+    return { kind: 'failed' };
+  });
+}

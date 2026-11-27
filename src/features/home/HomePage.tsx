@@ -8,6 +8,7 @@ import { useDueCards, useFailed } from '../../hooks/useProgress';
 import { daysUntil, formatDate } from '../../domain/dates';
 import { accuracyIndex, formatRate } from '../../domain/stats';
 import { buildWeeklyPlan, type PlanTask } from '../../domain/plan';
+import { ErrorsExamButton } from '../../components/ErrorsExamButton';
 
 const SHORTCUTS = [
   {
@@ -149,6 +150,16 @@ export function HomePage() {
           <p className="muted">Repaso de hoy</p>
           <p className="stat-value mt-1">{due.length}</p>
           <p className="muted mt-1">Preguntas que toca repasar hoy</p>
+        </Link>
+      </section>
+
+      <section className="flex flex-wrap gap-2" aria-label="Acciones principales">
+        <ErrorsExamButton primary />
+        <Link to="/simulacro" className="btn">
+          Empezar un simulacro
+        </Link>
+        <Link to="/practica" className="btn">
+          Práctica por tema
         </Link>
       </section>
 

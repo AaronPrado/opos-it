@@ -3,7 +3,8 @@ import { restoreQuiz, serializeQuiz, quizStorage } from '../../domain/quizPersis
 import { ResumeBanner } from '../../components/ResumeBanner';
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../../hooks/useCatalog';
-import { buildErrorsExam } from '../../domain/failedList';
+import { buildErrorsExam, errorsExamOutcomes } from '../../domain/failedList';
+import { useLiveQuery } from 'dexie-react-hooks';
 import type { PresentedQuestion } from '../../domain/presentation';
 import { summarize, type FeedbackMode, type QuizState } from '../../domain/quizSession';
 import { QuizRunner } from '../../components/QuizRunner';
@@ -25,6 +26,7 @@ type Stage =
       items: PresentedQuestion[];
       feedback: FeedbackMode;
       initialState?: QuizState;
+      recordedIndexes?: number[];
     }
   | { name: 'done'; state: QuizState; results: RecordResult[] };
 
@@ -75,6 +77,7 @@ export function ErrorsExamPage() {
         items={stage.items}
         feedback={stage.feedback}
         initialState={stage.initialState}
+        recordedIndexes={stage.recordedIndexes}
         onStateChange={(state) =>
           quizStorage.save(
             'errors',
@@ -121,9 +124,19 @@ export function ErrorsExamPage() {
         <ResumeBanner
           what="examen de errores"
           quiz={pending.quiz}
-          onResume={() =>
+          onResume={async () => {
+            // Answers already stored for this session; any other committed answer is stored again.
+            const stored = new Set(
+              (await db.answers.where('sessionId').equals(pending.sessionId).toArray()).map(
+                (a) => a.questionId,
+              ),
+            );
+            const recordedIndexes = pending.quiz.items.flatMap((it, i) =>
+              stored.has(it.question.id) ? [i] : [],
+            );
             setStage({
               name: 'running',
+              recordedIndexes,
               session: {
                 id: pending.sessionId,
                 mode: 'errors',
@@ -135,8 +148,8 @@ export function ErrorsExamPage() {
               items: pending.quiz.items,
               feedback: pending.quiz.feedback,
               initialState: pending.quiz,
-            })
-          }
+            });
+          }}
           onDiscard={() => {
             quizStorage.clear('errors');
             setPending(null);
@@ -197,7 +210,6 @@ export function ErrorsExamPage() {
 
 function ErrorsExamResult({
   state,
-  results,
   onAgain,
 }: {
   state: QuizState;
@@ -206,14 +218,23 @@ function ErrorsExamResult({
 }) {
   const s = summarize(state);
   const grade = s.total ? Math.round((s.correct / s.total) * 100) / 10 : 0;
-  const removed = results
-    .filter((r) => r.failedEvent === 'removed')
-    .map((r) => r.record.questionId);
-  const removedSet = new Set(removed);
-  const remaining = state.items.map((i) => i.question).filter((q) => !removedSet.has(q.id));
-  const catalog = useCatalog();
   const settings = useSettings();
-  const streaks = new Map(useFailed().map((e) => [e.questionId, e.correctStreak]));
+  // Undefined while loading, so no outcome is shown from an empty list by mistake.
+  const failedList = useLiveQuery(() => db.failed.toArray(), []);
+  const answers = state.items.map((item, i) => {
+    const a = state.answers[i];
+    const chosen = a?.chosen ?? null;
+    return {
+      questionId: item.question.id,
+      chosen,
+      correct: chosen !== null && chosen === item.question.correct,
+    };
+  });
+  const outcomes = failedList
+    ? errorsExamOutcomes(answers, new Map(failedList.map((e) => [e.questionId, e])))
+    : null;
+  const removed = outcomes?.filter((o) => o.kind === 'removed').length ?? 0;
+  const remainingCount = outcomes ? outcomes.length - removed : 0;
 
   return (
     <div className="space-y-4">
@@ -235,30 +256,29 @@ function ErrorsExamResult({
       <section className="card space-y-3">
         <h2 className="section-title">Cómo queda cada pregunta</h2>
         <p className="muted">
-          {removed.length} {removed.length === 1 ? 'ha salido' : 'han salido'} de la lista y{' '}
-          {remaining.length} {remaining.length === 1 ? 'sigue' : 'siguen'} en ella. Para salir hay
-          que acertar una pregunta {settings.errorsExitStreak}{' '}
+          {removed} {removed === 1 ? 'ha salido' : 'han salido'} de la lista y {remainingCount}{' '}
+          {remainingCount === 1 ? 'sigue' : 'siguen'} en ella. Para salir hay que acertar una
+          pregunta {settings.errorsExitStreak}{' '}
           {settings.errorsExitStreak === 1 ? 'vez' : 'veces seguidas'} en este examen.
         </p>
         <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-          {results.map((r) => {
-            const q = catalog.questionsById.get(r.record.questionId);
-            const streak = streaks.get(r.record.questionId);
+          {outcomes?.map((o, i) => {
+            const q = state.items[i]!.question;
             const outcome =
-              r.failedEvent === 'removed'
+              o.kind === 'removed'
                 ? { text: 'Sale de la lista', cls: 'badge-success' }
-                : r.failedEvent === 'streak'
+                : o.kind === 'streak'
                   ? {
-                      text: `Acertada · ${streak ?? 1} de ${settings.errorsExitStreak}`,
+                      text: `Acertada · ${o.streak} de ${settings.errorsExitStreak}`,
                       cls: 'badge-brand',
                     }
-                  : r.record.chosen === null
+                  : o.kind === 'blank'
                     ? { text: 'En blanco', cls: '' }
                     : { text: 'Fallada · racha a 0', cls: 'badge-danger' };
             return (
-              <li key={r.record.questionId} className="flex items-start gap-3 py-2.5 text-sm">
+              <li key={q.id} className="flex items-start gap-3 py-2.5 text-sm">
                 <span className="flex-1">
-                  <InlineMarkdown>{q?.stem.split('\n')[0] ?? r.record.questionId}</InlineMarkdown>
+                  <InlineMarkdown>{q.stem.split('\n')[0]!}</InlineMarkdown>
                 </span>
                 <span className={`badge ${outcome.cls}`}>{outcome.text}</span>
               </li>

@@ -27,6 +27,11 @@ export interface QuizRunnerProps {
   initialState?: QuizState;
   /** Called after every change, e.g. to save the quiz so it can be resumed. */
   onStateChange?: (state: QuizState) => void;
+  /**
+   * When resuming: indexes whose answers are confirmed stored. Other committed answers are
+   * reported again (a reload can interrupt a pending write). Defaults to every committed answer.
+   */
+  recordedIndexes?: number[];
 }
 
 const CONFIDENCE: { value: Confidence; label: string; key: string }[] = [
@@ -84,6 +89,7 @@ export function QuizRunner({
   deadline,
   initialState,
   onStateChange,
+  recordedIndexes,
 }: QuizRunnerProps) {
   const [state, dispatch] = useReducer(
     quizReducer,
@@ -92,7 +98,9 @@ export function QuizRunner({
   );
   // Answers already committed before a resume were reported then; do not report them twice.
   const reported = useRef(
-    new Set<number>((initialState?.answers ?? []).flatMap((a, i) => (a ? [i] : []))),
+    new Set<number>(
+      recordedIndexes ?? (initialState?.answers ?? []).flatMap((a, i) => (a ? [i] : [])),
+    ),
   );
   const finished = useRef(false);
 
