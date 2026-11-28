@@ -108,15 +108,16 @@ src/features/                      pantallas
   SQLite y devolver filas. Si pide «el máximo» con `LIMIT 1`, asegúrate de que no hay empates.
 - Ejecuta `npm run validate:content` antes de hacer commit.
 
-## Punto actual (26/11/2026)
+## Punto actual (28/11/2026)
 
-- Hechas y subidas las seis fases del plan en la rama `claude/hopeful-volta-t1ghtk`, más una
-  revisión de la versión móvil y la reanudación de tests interrumpidos.
-- Para publicar: fusionar en `main` y activar Pages con origen «GitHub Actions».
+- Publicada en GitHub Pages: https://aaronprado.github.io/opos-it/ (se despliega con cada push
+  a `main`). El entorno `github-pages` permite desplegar desde `main`.
+- El trabajo se hace en `claude/hopeful-volta-t1ghtk`; para publicarlo, el usuario lo pasa a
+  `main` (`git checkout main && git pull origin claude/hopeful-volta-t1ghtk && git push`).
 - La sincronización con Supabase está probada solo con tests unitarios: falta probarla contra
-  un proyecto real (crear el proyecto, ejecutar la migración y configurar `.env.local`).
-- Pendientes: enlaces exactos de la sección «Recursos» del README (edu.xunta.gal e INAP),
-  revisión humana del banco semilla (195 preguntas sin verificar) y ampliar el banco con
-  preguntas oficiales.
+  un proyecto real (crear el proyecto, ejecutar la migración y configurar los secrets).
+- Pendientes: ampliar y corregir el banco con los apuntes del usuario, revisión humana del banco
+  semilla (195 preguntas sin verificar), enlaces exactos de «Recursos» en el README y actualizar
+  las acciones de GitHub que avisan de Node.js 20.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
   dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).
