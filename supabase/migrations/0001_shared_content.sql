@@ -57,3 +57,15 @@ create policy "allowed users read questions" on public.imported_questions
   for select to authenticated using (public.is_allowed());
 create policy "allowed users add questions" on public.imported_questions
   for insert to authenticated with check (public.is_allowed() and user_id = auth.uid());
+
+-- Explicit privileges, so the migration works even when the project does not grant Data API
+-- access to new tables automatically. Only signed-in users get access, and RLS above still
+-- limits them to the allowlist. Anonymous visitors get nothing.
+revoke all on public.allowed_users from anon, authenticated;
+revoke all on public.question_reviews from anon;
+revoke all on public.imported_questions from anon;
+grant usage on schema public to authenticated;
+grant select, insert on public.question_reviews to authenticated;
+grant select, insert on public.imported_questions to authenticated;
+revoke execute on function public.is_allowed() from public, anon;
+grant execute on function public.is_allowed() to authenticated;
