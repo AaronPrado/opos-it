@@ -62,7 +62,7 @@ export function ReviewQuestionsPage() {
   async function review(next: QuestionStatus) {
     if (!q) return;
     if (!reviewer) {
-      setMessage('Escribe tu nombre de revisor antes de revisar.');
+      setMessage('Escribe tu nombre (arriba, en «Tu nombre») antes de verificar o descartar.');
       return;
     }
     await db.reviews.add({
@@ -110,11 +110,13 @@ export function ReviewQuestionsPage() {
       <div className="card flex flex-wrap items-end gap-3">
         <div className="flex flex-col gap-1">
           <label className="label" htmlFor="reviewer">
-            Tu nombre de revisor
+            Tu nombre
           </label>
           <input
             id="reviewer"
             className="input"
+            placeholder="Por ejemplo, Aarón"
+            aria-describedby="reviewer-hint"
             value={settings.reviewerName}
             maxLength={60}
             onChange={(e) => {
@@ -122,6 +124,9 @@ export function ReviewQuestionsPage() {
               void saveSettings((s) => ({ ...s, reviewerName }));
             }}
           />
+          <span id="reviewer-hint" className="text-xs text-slate-500 dark:text-slate-400">
+            Aparece junto a tus revisiones para que los demás sepan quién revisó cada pregunta.
+          </span>
         </div>
         <div className="flex flex-col gap-1">
           <label className="label" htmlFor="r-module">
