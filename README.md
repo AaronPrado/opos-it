@@ -219,9 +219,12 @@ varias personas las **revisiones** y las **preguntas importadas**, podéis usar 
 gratuito de [Supabase](https://supabase.com) (PostgreSQL gestionado). El progreso personal
 (respuestas, falladas, simulacros…) nunca se envía.
 
-1. Crea un proyecto en Supabase.
-2. En _SQL Editor_, ejecuta `supabase/migrations/0001_shared_content.sql` y después añade los
-   correos de las personas que pueden usarlo:
+1. Crea un proyecto en Supabase. En «Data access», deja activada la _Data API_, desactivada la
+   opción de dar acceso automático a las tablas nuevas y activado RLS automático: la migración
+   concede solo los permisos necesarios.
+2. En _SQL Editor_, ejecuta **entera** la versión actual de
+   `supabase/migrations/0001_shared_content.sql` y después añade los correos reales de las
+   personas que pueden usarlo, escritos exactamente como en _Authentication → Users_:
 
    ```sql
    insert into public.allowed_users (email) values ('persona1@example.com'), ('persona2@example.com');
@@ -229,21 +232,36 @@ gratuito de [Supabase](https://supabase.com) (PostgreSQL gestionado). El progres
 
 3. En _Authentication → Users_, **invita** a esas mismas personas. La app solo envía enlaces de
    acceso a usuarios ya existentes, así que nadie más puede registrarse.
-4. En _Authentication → URL Configuration_, añade la URL donde se publica la app (por ejemplo,
-   `https://<usuario>.github.io/opos-it/` y `http://localhost:5173/` para desarrollo).
-5. Crea un fichero `.env.local` (no se sube al repositorio) con la URL y la clave pública
-   (_anon key_) del proyecto:
+4. En _Authentication → URL Configuration_, pon como **Site URL** la dirección publicada
+   (`https://<usuario>.github.io/opos-it/`, con la barra final) y añádela también en **Redirect
+   URLs**, junto con `http://localhost:5173/` para desarrollo.
+5. Copia la **Project URL** (`https://<id-del-proyecto>.supabase.co`; el id aparece en la
+   dirección del panel y en _Project Settings → General_) y la clave pública (_Publishable key_
+   o _anon key_, en _Project Settings → API Keys_; nunca la _secret_ ni la _service_role_).
+   Guárdalas como _secrets_ del repositorio y vuelve a desplegar:
 
+   ```bash
+   gh secret set VITE_SUPABASE_URL --body "https://<id-del-proyecto>.supabase.co"
+   gh secret set VITE_SUPABASE_ANON_KEY
+   gh workflow run "Deploy to GitHub Pages" --ref main
    ```
-   VITE_SUPABASE_URL=https://xxxx.supabase.co
-   VITE_SUPABASE_ANON_KEY=eyJ...
-   ```
 
-   Para el despliegue en GitHub Pages, guarda esos dos valores como _secrets_ del repositorio
-   con los mismos nombres.
+   Para desarrollo local, los mismos dos valores en un fichero `.env.local` (no se sube al
+   repositorio).
 
-6. En la página **Datos**, introduce tu correo, abre el enlace que recibes y pulsa
-   «Sincronizar ahora». Las revisiones se envían también automáticamente al hacerlas.
+6. En la página **Datos**, introduce tu correo, abre el enlace que recibes **en el mismo
+   navegador** y pulsa «Sincronizar ahora». Las revisiones se envían también automáticamente al
+   hacerlas.
+
+#### Problemas frecuentes
+
+| Mensaje o síntoma                            | Causa y solución                                                                                                                                                                                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| «email rate limit exceeded»                  | El correo gratuito de Supabase envía muy pocos emails por hora (las invitaciones también cuentan). Espera una hora o configura un SMTP propio en _Authentication → Emails_. Una vez dentro, la sesión se mantiene y no hace falta pedir más enlaces. |
+| El enlace del correo lleva a `localhost`     | La _Site URL_ o las _Redirect URLs_ del paso 4 no están bien. Corrígelas; para no pedir otro correo, cambia en la barra de direcciones `http://localhost:3000/` por la dirección de la app, conservando el `?code=…`.                                |
+| Al otro no le llega ningún correo            | El correo gratuito solo envía a miembros del equipo del proyecto: invítalo a la organización de Supabase o configura un SMTP propio.                                                                                                                 |
+| «permission denied for table …»              | La migración se ejecutó sin el bloque final de permisos (`grant …`). Ejecuta ese bloque.                                                                                                                                                             |
+| «new row violates row-level security policy» | El correo con el que has entrado no está en `allowed_users` o está escrito distinto. Compara `select email from public.allowed_users;` con `select email from auth.users;`.                                                                          |
 
 La clave _anon_ es pública por diseño: lo que protege los datos son las políticas RLS de la
 migración, que solo dejan leer y escribir a los correos de `allowed_users`. El plan gratuito
