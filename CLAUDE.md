@@ -114,9 +114,10 @@ src/features/                      pantallas
   a `main`). El entorno `github-pages` permite desplegar desde `main`.
 - El trabajo se hace en `claude/hopeful-volta-t1ghtk`; para publicarlo, el usuario lo pasa a
   `main` (`git checkout main && git pull origin claude/hopeful-volta-t1ghtk && git push`).
-- Supabase configurado y funcionando (inicio de sesión y envío de revisiones probados por el
-  usuario). Los problemas encontrados en la puesta en marcha están en el README («Problemas
-  frecuentes»).
+- Supabase configurado y funcionando: inicio de sesión, permisos y envío de revisiones probados
+  por el usuario. Sin comprobar todavía la descarga en un segundo dispositivo (basta otro
+  navegador o una ventana privada con el mismo correo). Los problemas de la puesta en marcha
+  están en el README («Problemas frecuentes»).
 - Pendientes: ampliar y corregir el banco con los apuntes del usuario, revisión humana del banco
   semilla (195 preguntas sin verificar), enlaces exactos de «Recursos» en el README y actualizar
   las acciones de GitHub que avisan de Node.js 20.
