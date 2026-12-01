@@ -108,8 +108,9 @@ El contenido está en `content/code/`: `sql/schemas/*.sql`, `sql/exercises.json`
   tiempo ni la penalización, todo eso es configurable.
 
 El banco inicial tiene 195 preguntas generadas por IA (25 por módulo de prioridad alta, 15 por
-módulo de prioridad media, 10 por módulo de prioridad baja y 10 del bloque `extra`). **Todas
-están sin verificar**: revísalas antes de fiarte de ellas.
+módulo de prioridad media, 10 por módulo de prioridad baja y 10 del bloque `extra`), más 28
+que cubren huecos de los apuntes (numeración y complemento a dos, ordenación y complejidad,
+diagramas de actividad y de estados): 223 en total. **Todas están sin verificar**: revísalas antes de fiarte de ellas.
 
 Antes de hacer commit de contenido:
 

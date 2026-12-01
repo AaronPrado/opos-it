@@ -570,6 +570,237 @@
         "type": "ai"
       },
       "status": "unverified"
+    },
+    {
+      "id": "prog-026",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "El método de la burbuja con la mejora de terminar cuando una pasada no hace intercambios, ¿qué complejidad tiene en el **mejor** caso (array ya ordenado)?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "correct": 2,
+      "explanation": "Con el array ya ordenado, la primera pasada recorre los n elementos sin intercambiar nada y el algoritmo termina: O(n). O(n²) es su peor caso y su caso medio, o el mejor caso sin la mejora. No puede ser O(1) ni O(log n), porque hay que mirar todos los elementos al menos una vez para saber que están ordenados.",
+      "difficulty": 2,
+      "tags": [
+        "burbuja",
+        "complejidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-027",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Cuándo alcanza **quicksort** su peor caso, O(n²)?",
+      "options": [
+        "Cuando hay muchos elementos repetidos con cualquier pivote",
+        "Cuando el array tiene un número impar de elementos",
+        "Cuando el pivote elegido es siempre el mínimo o el máximo del subarray",
+        "Nunca: quicksort es O(n log n) en todos los casos"
+      ],
+      "correct": 2,
+      "explanation": "Si el pivote es siempre el extremo (por ejemplo, el primer elemento de un array ya ordenado), cada partición deja un lado vacío y el otro con n − 1 elementos: n niveles de recursión de coste lineal, O(n²). La paridad del tamaño no influye. Los repetidos solo empeoran algunas versiones de la partición, no todas. Y quicksort es O(n log n) solo en el caso medio, no en el peor.",
+      "difficulty": 2,
+      "tags": [
+        "quicksort",
+        "complejidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-028",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Cuál de estos algoritmos de ordenación es **estable** en su implementación habitual, es decir, mantiene el orden relativo de los elementos iguales?",
+      "options": [
+        "Heapsort",
+        "Mergesort",
+        "Ordenación por selección",
+        "Quicksort"
+      ],
+      "correct": 1,
+      "explanation": "Mergesort es estable: al mezclar, si dos elementos son iguales toma primero el de la mitad izquierda. Quicksort y heapsort mueven elementos a distancia y pueden cambiar el orden de los iguales. La selección habitual intercambia el mínimo con la primera posición, lo que también puede saltarse a un elemento igual.",
+      "difficulty": 2,
+      "tags": [
+        "estabilidad",
+        "mergesort"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-029",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "En una búsqueda binaria sobre un array ordenado de 1.000.000 de elementos, ¿cuántas comparaciones hacen falta como máximo, aproximadamente?",
+      "options": [
+        "20",
+        "1.000",
+        "500.000",
+        "1.000.000"
+      ],
+      "correct": 0,
+      "explanation": "Cada comparación divide a la mitad el tramo que queda, así que el máximo es unas log₂(1.000.000) ≈ 20 comparaciones (2²⁰ ≈ 1.048.576). 1.000.000 es el peor caso de la búsqueda lineal y 500.000 su caso medio. 1.000 sería la raíz cuadrada, que no corresponde a este algoritmo.",
+      "difficulty": 1,
+      "tags": [
+        "busqueda-binaria",
+        "complejidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-030",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué complejidad tiene este fragmento en función de `n`?\n\n```java\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < i; j++) {\n        suma += j;\n    }\n}\n```",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(2ⁿ)"
+      ],
+      "correct": 2,
+      "explanation": "El bucle interno da 0, 1, 2… n − 1 vueltas, en total n(n − 1)/2, que crece como n²: O(n²). Que el bucle interno no llegue hasta n solo divide el número de vueltas por dos, y las constantes no cambian la complejidad. No es lineal ni n log n, porque las vueltas internas crecen con i, y no hay nada que se duplique en cada paso para llegar a O(2ⁿ).",
+      "difficulty": 2,
+      "tags": [
+        "complejidad",
+        "bucles"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-031",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué complejidad tiene este bucle en función de `n`?\n\n```java\nfor (int i = 1; i < n; i *= 2) {\n    System.out.println(i);\n}\n```",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "correct": 1,
+      "explanation": "`i` se duplica en cada vuelta (1, 2, 4, 8…), así que el bucle termina tras unas log₂(n) vueltas: O(log n). Sería O(n) si `i` aumentara de uno en uno. No es O(1) porque el número de vueltas crece con n, y no hay bucles anidados que den O(n²).",
+      "difficulty": 2,
+      "tags": [
+        "complejidad",
+        "bucles"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-032",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué algoritmo de ordenación es más eficiente con un array que ya está **casi ordenado**?",
+      "options": [
+        "Burbuja sin la mejora de parada anticipada",
+        "Inserción",
+        "Quicksort tomando siempre el primer elemento como pivote",
+        "Selección"
+      ],
+      "correct": 1,
+      "explanation": "La inserción desplaza cada elemento solo hasta su sitio, así que con pocos elementos descolocados hace un trabajo casi lineal (O(n) en el mejor caso). La selección busca siempre el mínimo del resto y hace O(n²) comparaciones aunque el array esté ordenado. La burbuja sin parada anticipada siempre completa todas las pasadas. Y quicksort con el primer elemento como pivote cae en su peor caso, O(n²), con datos ordenados.",
+      "difficulty": 2,
+      "tags": [
+        "insercion",
+        "complejidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-033",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué inconveniente tiene **mergesort** frente a quicksort al ordenar arrays?",
+      "options": [
+        "Necesita memoria adicional proporcional a n para mezclar",
+        "No es estable",
+        "No funciona con elementos repetidos",
+        "Su peor caso es O(n²)"
+      ],
+      "correct": 0,
+      "explanation": "Mezclar dos mitades ordenadas en un array requiere un array auxiliar, O(n) de memoria extra, mientras que quicksort ordena en el sitio (solo usa la pila de la recursión). Mergesort sí es estable, admite repetidos sin problema y su peor caso es O(n log n); el peor caso O(n²) es el de quicksort.",
+      "difficulty": 2,
+      "tags": [
+        "mergesort",
+        "quicksort",
+        "memoria"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-034",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué garantiza la documentación de Java sobre `Collections.sort` aplicado a una lista de objetos?",
+      "options": [
+        "Que es estable y hace como mucho del orden de n log n comparaciones",
+        "Que usa quicksort y no es estable",
+        "Que solo funciona con `ArrayList`",
+        "Que ordena en O(n²) para listas pequeñas y no garantiza nada más"
+      ],
+      "correct": 0,
+      "explanation": "La documentación de `Collections.sort` garantiza que la ordenación es estable (los iguales no se reordenan) y de coste n log n; la implementación actual es una variante de mergesort (TimSort). Quicksort, en su versión dual-pivot, lo usa `Arrays.sort` solo con arrays de tipos primitivos, donde la estabilidad no importa. Funciona con cualquier `List`.",
+      "difficulty": 3,
+      "tags": [
+        "collections",
+        "estabilidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "prog-035",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué complejidad **media** tiene obtener el valor de una clave con `get` en un `HashMap` de Java?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correct": 0,
+      "explanation": "El `HashMap` calcula el hash de la clave y va directamente a su cubo, así que en media es O(1). O(log n) es lo que cuesta en un `TreeMap`, que es un árbol rojo-negro. O(n) sería recorrer una lista entera, que solo pasa en el peor caso con muchas colisiones (y desde Java 8 los cubos muy llenos se convierten en árboles). O(n log n) es el coste de ordenar, no de buscar.",
+      "difficulty": 1,
+      "tags": [
+        "hashmap",
+        "complejidad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
     }
   ]
 }

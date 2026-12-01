@@ -333,6 +333,141 @@
         "type": "ai"
       },
       "status": "unverified"
+    },
+    {
+      "id": "ed-016",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de actividad UML, ¿qué representa un **rombo**?",
+      "options": [
+        "Una acción que se ejecuta",
+        "Un nodo de decisión o de fusión entre flujos alternativos",
+        "El inicio de la actividad",
+        "La división del flujo en ramas concurrentes"
+      ],
+      "correct": 1,
+      "explanation": "El rombo es el nodo de decisión (una entrada y varias salidas con guardas) o de fusión (varias entradas alternativas y una salida). Las acciones se dibujan como rectángulos de esquinas redondeadas, el inicio como un círculo negro relleno, y la división en ramas concurrentes como una barra gruesa (fork).",
+      "difficulty": 1,
+      "tags": [
+        "diagrama-actividad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-017",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de actividad, ¿qué indica una **barra gruesa** con una entrada y varias salidas?",
+      "options": [
+        "Que el flujo se divide en ramas que se ejecutan de forma concurrente",
+        "Que se elige una sola de las salidas según una condición",
+        "Que la actividad termina",
+        "Que se envía una señal a otro objeto"
+      ],
+      "correct": 0,
+      "explanation": "Es un nodo de bifurcación (fork): todas las salidas se activan a la vez y se ejecutan en paralelo. Su pareja es la unión (join), otra barra con varias entradas que espera a que terminen todas. Elegir una sola salida según una condición es el nodo de decisión (rombo); el final se dibuja con un círculo, y el envío de señal tiene forma de pentágono.",
+      "difficulty": 2,
+      "tags": [
+        "diagrama-actividad",
+        "concurrencia"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-018",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "¿Para qué sirven las **calles** (particiones) en un diagrama de actividad?",
+      "options": [
+        "Para indicar qué actor, rol o departamento realiza cada acción",
+        "Para marcar el orden temporal de los mensajes",
+        "Para separar los estados de un objeto",
+        "Para agrupar las clases en paquetes"
+      ],
+      "correct": 0,
+      "explanation": "Las particiones dividen el diagrama en franjas, una por responsable, y cada acción se coloca en la franja de quien la ejecuta. El orden temporal de los mensajes es propio del diagrama de secuencia, los estados de un objeto del diagrama de estados, y los paquetes agrupan elementos en los diagramas estructurales.",
+      "difficulty": 1,
+      "tags": [
+        "diagrama-actividad",
+        "particiones"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-019",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de actividad, ¿qué diferencia hay entre el nodo **final de actividad** y el nodo **final de flujo**?",
+      "options": [
+        "El final de actividad termina toda la actividad; el final de flujo solo termina la rama que llega a él",
+        "El final de flujo termina toda la actividad; el final de actividad solo termina una rama",
+        "Son equivalentes y se usan indistintamente",
+        "El final de flujo solo puede aparecer en diagramas de estados"
+      ],
+      "correct": 0,
+      "explanation": "El final de actividad (círculo con otro relleno dentro, como una diana) detiene todos los flujos en curso. El final de flujo (círculo con un aspa) termina solo la rama que llega a él, y las demás ramas concurrentes siguen. Por eso no son intercambiables, y el final de flujo es un elemento propio de los diagramas de actividad.",
+      "difficulty": 3,
+      "tags": [
+        "diagrama-actividad"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-020",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de actividad, ¿cómo se indica la condición que debe cumplirse para seguir por una de las salidas de un nodo de decisión?",
+      "options": [
+        "Con una guarda entre corchetes junto al flujo, por ejemplo `[stock > 0]`",
+        "Con un estereotipo entre comillas angulares, como `<<extend>>`",
+        "Con una nota anclada al rombo",
+        "Con el nombre de la condición dentro del rombo y sin marcar las salidas"
+      ],
+      "correct": 0,
+      "explanation": "Cada flujo que sale de una decisión lleva una guarda entre corchetes, y las guardas deben ser excluyentes; se suele usar `[else]` para el resto de casos. `<<extend>>` es una relación de los diagramas de casos de uso. Una nota es solo un comentario sin semántica. Y escribir la condición en el rombo sin marcar las salidas no dice qué salida corresponde a cada resultado.",
+      "difficulty": 2,
+      "tags": [
+        "diagrama-actividad",
+        "guardas"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "ed-021",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "¿Qué diagrama UML describe los estados por los que pasa un objeto a lo largo de su vida y los eventos que provocan los cambios entre ellos?",
+      "options": [
+        "El diagrama de actividad",
+        "El diagrama de casos de uso",
+        "El diagrama de estados (máquina de estados)",
+        "El diagrama de secuencia"
+      ],
+      "correct": 2,
+      "explanation": "El diagrama de estados muestra los estados de un objeto (por ejemplo, un pedido: pendiente, pagado, enviado) y las transiciones, con el evento, la guarda y la acción que las provocan. El diagrama de actividad modela un flujo de trabajo o algoritmo, el de casos de uso lo que el sistema ofrece a cada actor, y el de secuencia los mensajes entre objetos en orden temporal.",
+      "difficulty": 1,
+      "tags": [
+        "diagrama-estados"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
     }
   ]
 }

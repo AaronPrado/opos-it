@@ -565,6 +565,282 @@
         "type": "ai"
       },
       "status": "unverified"
+    },
+    {
+      "id": "si-026",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cuál es el valor decimal del número octal `157`?",
+      "options": [
+        "109",
+        "111",
+        "119",
+        "157"
+      ],
+      "correct": 1,
+      "explanation": "Cada cifra octal pesa una potencia de 8: 1·64 + 5·8 + 7·1 = 64 + 40 + 7 = 111. El valor 157 sería leer las cifras como si fueran decimales; 109 y 119 son errores de cálculo en alguna de las potencias.",
+      "difficulty": 1,
+      "tags": [
+        "octal",
+        "conversion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-027",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cuál es la representación binaria del número decimal **45**?",
+      "options": [
+        "`100111`",
+        "`101011`",
+        "`101101`",
+        "`110101`"
+      ],
+      "correct": 2,
+      "explanation": "45 = 32 + 8 + 4 + 1, así que se activan los bits de peso 32, 8, 4 y 1: `101101`. `110101` vale 53, `101011` vale 43 y `100111` vale 39.",
+      "difficulty": 1,
+      "tags": [
+        "binario",
+        "conversion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-028",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Qué valor decimal tiene el número binario fraccionario `0.101`?",
+      "options": [
+        "0,101",
+        "0,375",
+        "0,5",
+        "0,625"
+      ],
+      "correct": 3,
+      "explanation": "Las cifras tras la coma pesan 2⁻¹, 2⁻², 2⁻³…: 1·0,5 + 0·0,25 + 1·0,125 = 0,625. El valor 0,5 solo cuenta el primer bit, 0,375 corresponde a `0.011` y 0,101 es leer las cifras como decimales.",
+      "difficulty": 2,
+      "tags": [
+        "binario",
+        "fraccionario"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-029",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "En complemento a dos con 8 bits, ¿qué número representa `1111 1110`?",
+      "options": [
+        "−1",
+        "−2",
+        "−126",
+        "254"
+      ],
+      "correct": 1,
+      "explanation": "El bit más significativo es 1, así que es negativo. Para saber su valor se invierte y se suma 1: `0000 0001` + 1 = `0000 0010`, es decir, 2; el número es −2. El valor 254 sería leerlo sin signo, −126 sería interpretarlo en signo-magnitud y −1 corresponde a `1111 1111`.",
+      "difficulty": 1,
+      "tags": [
+        "complemento-a-dos"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-030",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "Si se suman 100 + 50 en complemento a dos con 8 bits, ¿qué resultado se obtiene?",
+      "options": [
+        "−106, porque se produce desbordamiento",
+        "127, porque el resultado se satura al máximo",
+        "150",
+        "Un error que detiene el cálculo"
+      ],
+      "correct": 0,
+      "explanation": "El máximo representable con 8 bits en complemento a dos es 127, así que 150 no cabe. La suma da el patrón `1001 0110`, que en complemento a dos vale 150 − 256 = −106: hay desbordamiento (dos positivos dan un negativo). La aritmética entera no satura al máximo ni detiene el cálculo; el desbordamiento lo indica un bit de estado del procesador.",
+      "difficulty": 2,
+      "tags": [
+        "complemento-a-dos",
+        "desbordamiento"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-031",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Por qué el rango del complemento a dos con 8 bits es asimétrico, de −128 a 127?",
+      "options": [
+        "Porque el bit de signo no forma parte del valor",
+        "Porque el cero tiene dos representaciones, +0 y −0",
+        "Porque el cero tiene una sola representación y queda un patrón más para los negativos",
+        "Porque el patrón `1000 0000` se reserva para indicar errores"
+      ],
+      "correct": 2,
+      "explanation": "Con 8 bits hay 256 patrones. En complemento a dos el cero solo es `0000 0000`, así que quedan 127 positivos y 128 negativos: `1000 0000` vale −128. Tener dos ceros es lo que pasa en signo-magnitud y en complemento a uno, cuyo rango es simétrico (de −127 a 127). El bit de signo sí aporta valor (pesa −128), y ningún patrón se reserva para errores.",
+      "difficulty": 2,
+      "tags": [
+        "complemento-a-dos",
+        "signo-magnitud",
+        "complemento-a-uno"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-032",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Qué rango de enteros puede representarse en **signo-magnitud** con 8 bits?",
+      "options": [
+        "De −127 a 127",
+        "De −128 a 127",
+        "De −128 a 128",
+        "De 0 a 255"
+      ],
+      "correct": 0,
+      "explanation": "Un bit es el signo y quedan 7 bits de magnitud, de 0 a 127, así que el rango es de −127 a 127 (con dos ceros). De −128 a 127 es el rango del complemento a dos, de 0 a 255 el de 8 bits sin signo, y −128 a 128 necesitaría 257 valores, más de los 256 que caben en 8 bits.",
+      "difficulty": 2,
+      "tags": [
+        "signo-magnitud"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-033",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "En el formato de coma flotante IEEE 754 de **simple precisión** (32 bits), ¿cómo se reparten los bits?",
+      "options": [
+        "1 de signo, 11 de exponente y 20 de mantisa",
+        "1 de signo, 8 de exponente y 23 de mantisa",
+        "8 de exponente y 24 de mantisa, sin bit de signo",
+        "1 de signo, 7 de exponente y 24 de mantisa"
+      ],
+      "correct": 1,
+      "explanation": "La simple precisión usa 1 bit de signo, 8 de exponente (con sesgo 127) y 23 de mantisa, con un 1 implícito delante que da 24 bits de precisión. Los 11 bits de exponente son de la doble precisión (64 bits: 1, 11 y 52). El formato siempre tiene bit de signo, y 7 bits de exponente no corresponden a ningún formato estándar de 32 bits.",
+      "difficulty": 2,
+      "tags": [
+        "coma-flotante",
+        "ieee-754"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-034",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "En UTF-8, ¿cuántos bytes ocupa la letra **ñ** (U+00F1)?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 1,
+      "explanation": "UTF-8 usa 1 byte solo para los caracteres ASCII (U+0000 a U+007F); de U+0080 a U+07FF usa 2 bytes, y la ñ (U+00F1) está en ese tramo. Con 3 bytes se codifican, por ejemplo, el símbolo del euro y la mayoría de caracteres asiáticos, y con 4 los emojis y otros caracteres fuera del plano básico.",
+      "difficulty": 2,
+      "tags": [
+        "codificacion",
+        "utf-8"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-035",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cuál es el equivalente **octal** del número hexadecimal `FF`?",
+      "options": [
+        "`177`",
+        "`255`",
+        "`377`",
+        "`777`"
+      ],
+      "correct": 2,
+      "explanation": "`FF` es `1111 1111` en binario. Agrupando de tres en tres desde la derecha: `011 111 111`, es decir, 3, 7 y 7: `377`. El valor 255 es su equivalente decimal, `177` vale 127 y `777` necesitaría 9 bits a uno.",
+      "difficulty": 2,
+      "tags": [
+        "octal",
+        "hexadecimal",
+        "conversion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-036",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "¿Cómo se codifica el número decimal **59** en BCD (decimal codificado en binario)?",
+      "options": [
+        "`0011 1011`",
+        "`0101 0110`",
+        "`0101 1001`",
+        "`1001 0101`"
+      ],
+      "correct": 2,
+      "explanation": "BCD codifica cada cifra decimal por separado con 4 bits: 5 → `0101` y 9 → `1001`, así que 59 es `0101 1001`. `0011 1011` es 59 en binario puro, `1001 0101` invierte el orden de las cifras y `0101 0110` codifica 56.",
+      "difficulty": 2,
+      "tags": [
+        "bcd",
+        "codificacion"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
+    },
+    {
+      "id": "si-037",
+      "moduleId": "si",
+      "topicId": "numeracion",
+      "stem": "El número −3 en complemento a dos con 4 bits es `1101`. ¿Cómo queda al ampliarlo a 8 bits sin cambiar su valor?",
+      "options": [
+        "`0000 1101`",
+        "`1000 0011`",
+        "`1111 0011`",
+        "`1111 1101`"
+      ],
+      "correct": 3,
+      "explanation": "Para ampliar un número en complemento a dos se repite el bit de signo a la izquierda (extensión de signo): `1111 1101` sigue valiendo −3. Rellenar con ceros, `0000 1101`, daría 13; `1000 0011` es −3 en signo-magnitud, y `1111 0011` vale −13.",
+      "difficulty": 3,
+      "tags": [
+        "complemento-a-dos",
+        "extension-de-signo"
+      ],
+      "source": {
+        "type": "ai"
+      },
+      "status": "unverified"
     }
   ]
 }
