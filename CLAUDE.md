@@ -98,8 +98,12 @@ src/features/                      pantallas
 - Una pregunta: añádela al fichero de su módulo con un id `<moduleId>-<nnn>` que no exista.
   `correct` es el índice (desde 0) de la opción correcta. `explanation` debe explicar por qué
   es correcta y por qué fallan las demás, sin referirse a letras (las opciones se barajan).
-- Las preguntas generadas por IA llevan `source: { "type": "ai" }` y `status: "unverified"`.
-  Solo pueden pasar a `verified` con un campo `review` (`by`, `at`) tras revisión humana.
+- Las preguntas del banco no llevan autoría (`source` es opcional). Una pregunta nueva entra con
+  `status: "unverified"` y solo pasa a `verified` con un campo `review` (`by`, `at`): tras una
+  revisión humana o, si coincide con los apuntes del usuario, con `by: "Apuntes"`.
+- El temario es solo el índice de contenidos de la convocatoria (los módulos de DAM y DAW). Los
+  cursos a valorar (méritos) y los cometidos del puesto no se examinan: no añadas preguntas
+  sobre ellos (C++, Qt, PLC, Go, Unity, PRL, Navantia…).
 - Si una pregunta depende de una versión concreta (Java 8+, PHP 8…), indícalo en el enunciado.
 - Evita opciones del tipo «todas las anteriores»: dependen del orden y las opciones se barajan.
 - Un tema nuevo: añádelo en `content/modules.json`. Un perfil nuevo: crea
@@ -108,7 +112,7 @@ src/features/                      pantallas
   SQLite y devolver filas. Si pide «el máximo» con `LIMIT 1`, asegúrate de que no hay empates.
 - Ejecuta `npm run validate:content` antes de hacer commit.
 
-## Punto actual (28/11/2026)
+## Punto actual (01/12/2026)
 
 - Publicada en GitHub Pages: https://aaronprado.github.io/opos-it/ (se despliega con cada push
   a `main`). El entorno `github-pages` permite desplegar desde `main`.
@@ -118,8 +122,10 @@ src/features/                      pantallas
   por el usuario. Sin comprobar todavía la descarga en un segundo dispositivo (basta otro
   navegador o una ventana privada con el mismo correo). Los problemas de la puesta en marcha
   están en el README («Problemas frecuentes»).
-- Pendientes: ampliar y corregir el banco con los apuntes del usuario, revisión humana del banco
-  semilla (223 preguntas sin verificar), enlaces exactos de «Recursos» en el README y actualizar
-  las acciones de GitHub que avisan de Node.js 20.
+- Banco contrastado con los apuntes (repositorio privado `opos-it-apuntes`): 179 de 213
+  verificadas con ellos; ninguna los contradice. Errores detectados en los apuntes: 2FN con clave
+  simple (`comunes/bdd/02`) y Daily Scrum con el formato antiguo (`comunes/code/01`).
+- Pendientes: revisar las 34 preguntas sin verificar, enlaces exactos de «Recursos» en el
+  README y actualizar las acciones de GitHub que avisan de Node.js 20.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
   dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).

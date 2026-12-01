@@ -19,8 +19,7 @@
     { "moduleId": "diw", "priority": "low" },
     { "moduleId": "dwec", "priority": "low" },
     { "moduleId": "dwes", "priority": "low" },
-    { "moduleId": "desp", "priority": "low" },
-    { "moduleId": "extra", "priority": "very-low", "optional": true }
+    { "moduleId": "desp", "priority": "low" }
   ],
   "mockDefaults": {
     "questionCount": 50,

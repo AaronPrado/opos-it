@@ -17,13 +17,14 @@
       "difficulty": 1,
       "tags": [
         "operadores",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-002",
@@ -41,13 +42,14 @@
       "difficulty": 2,
       "tags": [
         "string",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-003",
@@ -65,13 +67,14 @@
       "difficulty": 1,
       "tags": [
         "arrays",
-        "valores-por-defecto",
-        "contrastada-apuntes"
+        "valores-por-defecto"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-004",
@@ -89,13 +92,14 @@
       "difficulty": 2,
       "tags": [
         "switch",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-005",
@@ -114,13 +118,14 @@
       "tags": [
         "string",
         "inmutabilidad",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-006",
@@ -138,13 +143,14 @@
       "difficulty": 2,
       "tags": [
         "desbordamiento",
-        "tipos",
-        "contrastada-apuntes"
+        "tipos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-007",
@@ -162,13 +168,14 @@
       "difficulty": 1,
       "tags": [
         "polimorfismo",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-008",
@@ -186,13 +193,14 @@
       "difficulty": 2,
       "tags": [
         "static",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-009",
@@ -209,13 +217,14 @@
       "explanation": "El constructor de una clase abstracta lo invocan las subclases con `super(...)`. Una clase puede ser abstracta sin tener métodos abstractos, puede tener atributos y métodos concretos, y en Java solo hay herencia simple de clases (la herencia múltiple se consigue con interfaces).",
       "difficulty": 2,
       "tags": [
-        "clases-abstractas",
-        "contrastada-apuntes"
+        "clases-abstractas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-010",
@@ -232,13 +241,14 @@
       "explanation": "Desde Java 8 las interfaces admiten métodos `default` y `static`, y desde Java 9 también métodos `private`. Sus atributos son siempre `public static final` (constantes), no tienen constructores y sus métodos abstractos son implícitamente `public`.",
       "difficulty": 2,
       "tags": [
-        "interfaces",
-        "contrastada-apuntes"
+        "interfaces"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-011",
@@ -256,13 +266,14 @@
       "difficulty": 3,
       "tags": [
         "paso-por-valor",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-012",
@@ -281,13 +292,14 @@
       "tags": [
         "herencia",
         "constructores",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-013",
@@ -304,13 +316,14 @@
       "explanation": "Las excepciones comprobadas heredan de `Exception` pero no de `RuntimeException`, y el compilador obliga a capturarlas o a declararlas con `throws`. `IOException` es una de ellas. Las otras tres heredan de `RuntimeException`, así que no son comprobadas.",
       "difficulty": 1,
       "tags": [
-        "checked",
-        "contrastada-apuntes"
+        "checked"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-014",
@@ -328,13 +341,14 @@
       "difficulty": 1,
       "tags": [
         "finally",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-015",
@@ -353,13 +367,14 @@
       "tags": [
         "finally",
         "return",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-016",
@@ -377,13 +392,14 @@
       "difficulty": 1,
       "tags": [
         "set",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-017",
@@ -400,13 +416,14 @@
       "explanation": "`TreeMap` se implementa con un árbol rojo-negro y mantiene las claves ordenadas, con operaciones en O(log n). `HashMap` y `Hashtable` no garantizan ningún orden, y `LinkedHashMap` conserva el orden de inserción (o de acceso), no el orden de las claves.",
       "difficulty": 1,
       "tags": [
-        "map",
-        "contrastada-apuntes"
+        "map"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-018",
@@ -423,13 +440,14 @@
       "explanation": "Los genéricos de Java solo admiten tipos referencia, no primitivos, así que hay que usar la clase envoltorio `Integer` (el *autoboxing* convierte los valores automáticamente). Las otras declaraciones son válidas, incluida la del comodín acotado `? extends Number`, que acepta una `ArrayList<Integer>`.",
       "difficulty": 2,
       "tags": [
-        "genericos",
-        "contrastada-apuntes"
+        "genericos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-019",
@@ -447,13 +465,14 @@
       "difficulty": 3,
       "tags": [
         "iteradores",
-        "excepciones",
-        "contrastada-apuntes"
+        "excepciones"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-020",
@@ -470,13 +489,14 @@
       "explanation": "Al salir del bloque, el `try`-con-recursos llama automáticamente a `close()` de cada recurso, en orden inverso a su declaración. Para eso basta con que implemente `AutoCloseable`. No hace falta que sea un *stream*, `Serializable` no tiene relación con esto y `finalize()` está obsoleto.",
       "difficulty": 2,
       "tags": [
-        "try-with-resources",
-        "contrastada-apuntes"
+        "try-with-resources"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-021",
@@ -493,13 +513,14 @@
       "explanation": "`readLine()` devuelve `null` cuando no quedan más líneas, de ahí el bucle típico `while ((linea = br.readLine()) != null)`. Una cadena vacía es una línea en blanco. `EOFException` la lanzan otras clases, como `DataInputStream.readInt()`, y −1 lo devuelve `read()`, que lee carácter a carácter.",
       "difficulty": 1,
       "tags": [
-        "bufferedreader",
-        "contrastada-apuntes"
+        "bufferedreader"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-022",
@@ -517,13 +538,14 @@
       "difficulty": 2,
       "tags": [
         "streams",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-023",
@@ -540,13 +562,14 @@
       "explanation": "Las lambdas y las referencias a métodos implementan interfaces funcionales, como `Runnable`, `Comparator`, `Function` o `Predicate`. Pueden tener además métodos `default` y `static`; lo que importa es que haya un único método abstracto. La anotación `@FunctionalInterface` es opcional y sirve para que el compilador lo compruebe.",
       "difficulty": 1,
       "tags": [
-        "interfaz-funcional",
-        "contrastada-apuntes"
+        "interfaz-funcional"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-024",
@@ -564,13 +587,14 @@
       "difficulty": 1,
       "tags": [
         "busqueda-binaria",
-        "complejidad",
-        "contrastada-apuntes"
+        "complejidad"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-025",
@@ -590,9 +614,6 @@
         "ordenacion",
         "complejidad"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -613,9 +634,6 @@
         "burbuja",
         "complejidad"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -636,9 +654,6 @@
         "quicksort",
         "complejidad"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -659,9 +674,6 @@
         "estabilidad",
         "mergesort"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -680,13 +692,14 @@
       "difficulty": 1,
       "tags": [
         "busqueda-binaria",
-        "complejidad",
-        "contrastada-apuntes"
+        "complejidad"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "prog-030",
@@ -706,9 +719,6 @@
         "complejidad",
         "bucles"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -729,9 +739,6 @@
         "complejidad",
         "bucles"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -752,9 +759,6 @@
         "insercion",
         "complejidad"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -776,9 +780,6 @@
         "quicksort",
         "memoria"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -799,9 +800,6 @@
         "collections",
         "estabilidad"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -820,13 +818,14 @@
       "difficulty": 1,
       "tags": [
         "hashmap",
-        "complejidad",
-        "contrastada-apuntes"
+        "complejidad"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

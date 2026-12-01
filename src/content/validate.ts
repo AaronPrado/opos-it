@@ -48,7 +48,7 @@ export function checkQuestion(q: Question, modulesById: Map<string, Module>): st
     if (seen.has(key)) errors.push(`${q.id}: opción repetida "${option}"`);
     seen.add(key);
   }
-  if (q.source.type === 'ai' && q.status === 'verified' && !q.review)
+  if (q.source?.type === 'ai' && q.status === 'verified' && !q.review)
     errors.push(`${q.id}: una pregunta de IA solo puede estar verificada si tiene "review"`);
   if (q.tags.length !== new Set(q.tags).size) errors.push(`${q.id}: etiquetas repetidas`);
   return errors;

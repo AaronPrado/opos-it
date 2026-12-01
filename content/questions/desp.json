@@ -17,13 +17,14 @@
       "difficulty": 1,
       "tags": [
         "apache",
-        "htaccess",
-        "contrastada-apuntes"
+        "htaccess"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-002",
@@ -41,13 +42,14 @@
       "difficulty": 2,
       "tags": [
         "nginx",
-        "proxy-inverso",
-        "contrastada-apuntes"
+        "proxy-inverso"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-003",
@@ -65,13 +67,14 @@
       "difficulty": 1,
       "tags": [
         "https",
-        "puertos",
-        "contrastada-apuntes"
+        "puertos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-004",
@@ -91,9 +94,6 @@
         "certificados",
         "acme"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -112,13 +112,14 @@
       "difficulty": 1,
       "tags": [
         "tomcat",
-        "war",
-        "contrastada-apuntes"
+        "war"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-006",
@@ -135,13 +136,14 @@
       "explanation": "Con un registro como `www.ejemplo.es CNAME ejemplo.es`, la resolución continúa por el nombre canónico. Asociar un nombre a una IPv4 es el registro A (para IPv6, AAAA), el servidor de correo es MX y la delegación de una zona es NS. Un CNAME no puede convivir con otros registros del mismo nombre.",
       "difficulty": 1,
       "tags": [
-        "registros",
-        "contrastada-apuntes"
+        "registros"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-007",
@@ -159,13 +161,14 @@
       "difficulty": 2,
       "tags": [
         "sftp",
-        "ftps",
-        "contrastada-apuntes"
+        "ftps"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-008",
@@ -183,13 +186,14 @@
       "difficulty": 1,
       "tags": [
         "docker",
-        "conceptos",
-        "contrastada-apuntes"
+        "conceptos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-009",
@@ -207,13 +211,14 @@
       "difficulty": 2,
       "tags": [
         "docker",
-        "puertos",
-        "contrastada-apuntes"
+        "puertos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "desp-010",
@@ -230,13 +235,14 @@
       "explanation": "La CI detecta pronto los errores de integración gracias a que un servidor (GitHub Actions, GitLab CI, Jenkins…) ejecuta la compilación, el *lint* y los tests en cada *push* o *pull request*. La entrega y el despliegue continuos (CD) amplían esa automatización hasta producción. Las ramas de larga duración y las pruebas solo manuales son justo lo que la CI intenta evitar.",
       "difficulty": 1,
       "tags": [
-        "integracion-continua",
-        "contrastada-apuntes"
+        "integracion-continua"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

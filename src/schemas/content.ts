@@ -49,7 +49,8 @@ export const QuestionSchema = z
     explanation: nonEmpty,
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     tags: z.array(nonEmpty),
-    source: QuestionSourceSchema,
+    /** Optional: the bank questions carry no authorship. */
+    source: QuestionSourceSchema.optional(),
     status: QuestionStatusSchema,
     review: z.object({ by: nonEmpty, at: nonEmpty, note: z.string().optional() }).optional(),
   })

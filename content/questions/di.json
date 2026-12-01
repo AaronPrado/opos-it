@@ -17,13 +17,14 @@
       "difficulty": 1,
       "tags": [
         "swing",
-        "listeners",
-        "contrastada-apuntes"
+        "listeners"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-002",
@@ -42,9 +43,6 @@
       "tags": [
         "modelo-delegacion"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -65,9 +63,6 @@
         "swing",
         "hilos"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -87,9 +82,6 @@
       "tags": [
         "layouts"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -108,13 +100,14 @@
       "difficulty": 2,
       "tags": [
         "javafx",
-        "fxml",
-        "contrastada-apuntes"
+        "fxml"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-006",
@@ -131,13 +124,14 @@
       "explanation": "La primera heurística de Nielsen dice que el sistema debe mantener informado al usuario de lo que ocurre, con una respuesta adecuada y en un tiempo razonable. La prevención de errores busca evitar que ocurran, la flexibilidad se refiere a atajos para usuarios expertos y el diseño minimalista a eliminar la información irrelevante.",
       "difficulty": 1,
       "tags": [
-        "nielsen",
-        "contrastada-apuntes"
+        "nielsen"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-007",
@@ -155,13 +149,14 @@
       "difficulty": 2,
       "tags": [
         "accesibilidad",
-        "contraste",
-        "contrastada-apuntes"
+        "contraste"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-008",
@@ -180,9 +175,6 @@
       "tags": [
         "fitts"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -200,13 +192,14 @@
       "explanation": "El diseño se escribe en `.jrxml` (con editores como Jaspersoft Studio) y se compila a `.jasper`. Al rellenarlo con datos se obtiene un `JasperPrint`, que se puede guardar como `.jrprint` y exportar a PDF, HTML u otros formatos. El `.jar` es simplemente un archivo de clases Java.",
       "difficulty": 2,
       "tags": [
-        "jasperreports",
-        "contrastada-apuntes"
+        "jasperreports"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-010",
@@ -223,13 +216,14 @@
       "explanation": "La banda *Detail* se imprime por cada fila de datos. *Title* aparece una vez al principio del informe, *Page Header* al inicio de cada página y *Summary* una vez al final, normalmente con los totales.",
       "difficulty": 1,
       "tags": [
-        "bandas",
-        "contrastada-apuntes"
+        "bandas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-011",
@@ -246,13 +240,14 @@
       "explanation": "`@throws` (o su sinónimo `@exception`) describe cada excepción y cuándo se produce. `@return` documenta el valor devuelto, `@see` añade una referencia cruzada y `@catch` no es una etiqueta de Javadoc.",
       "difficulty": 1,
       "tags": [
-        "javadoc",
-        "contrastada-apuntes"
+        "javadoc"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-012",
@@ -269,13 +264,14 @@
       "explanation": "El manual de usuario explica el uso de la aplicación sin entrar en detalles técnicos. La arquitectura interna se documenta en el manual técnico o de diseño, la instalación en el manual de instalación o administración, y los casos de prueba en el plan de pruebas.",
       "difficulty": 1,
       "tags": [
-        "manuales",
-        "contrastada-apuntes"
+        "manuales"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-013",
@@ -295,9 +291,6 @@
         "jar",
         "manifest"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -315,13 +308,14 @@
       "explanation": "`jpackage` (JEP 392) empaqueta la aplicación junto con un *runtime* Java, que se puede reducir con `jlink`, y genera un instalador nativo de la plataforma. `jar` solo crea archivos JAR, `javadoc` genera documentación y `jdeps` analiza las dependencias entre clases y módulos.",
       "difficulty": 2,
       "tags": [
-        "jpackage",
-        "contrastada-apuntes"
+        "jpackage"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "di-015",
@@ -339,13 +333,14 @@
       "difficulty": 1,
       "tags": [
         "automatizacion",
-        "selenium",
-        "contrastada-apuntes"
+        "selenium"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

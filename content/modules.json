@@ -141,14 +141,6 @@
         { "id": "contenedores", "name": "Contenedores (Docker)" },
         { "id": "cicd", "name": "CI/CD y control de versiones en el despliegue" }
       ]
-    },
-    {
-      "id": "extra",
-      "name": "Bloque complementario",
-      "topics": [
-        { "id": "prl", "name": "Prevención de riesgos laborales básica" },
-        { "id": "navantia", "name": "Navantia como empresa" }
-      ]
     }
   ]
 }

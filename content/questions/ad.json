@@ -16,13 +16,14 @@
       "explanation": "`RandomAccessFile` permite un acceso no secuencial: `seek(pos)` coloca el puntero en un byte concreto, y la misma instancia puede leer y escribir (modo \"rw\"). Las otras clases son *streams* secuenciales, y cada una sirve solo para leer o solo para escribir.",
       "difficulty": 1,
       "tags": [
-        "acceso-aleatorio",
-        "contrastada-apuntes"
+        "acceso-aleatorio"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-002",
@@ -39,13 +40,14 @@
       "explanation": "`transient` excluye el atributo de la serialización. Se usa, por ejemplo, para contraseñas o datos que se pueden recalcular. Al deserializar queda a 0, `false` o `null`. `NotSerializableException` aparece cuando un atributo no `transient` es de una clase que no implementa `Serializable`.",
       "difficulty": 2,
       "tags": [
-        "serializacion",
-        "contrastada-apuntes"
+        "serializacion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-003",
@@ -64,13 +66,14 @@
       "tags": [
         "xml",
         "sax",
-        "dom",
-        "contrastada-apuntes"
+        "dom"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-004",
@@ -87,13 +90,14 @@
       "explanation": "En JSON estricto, claves y cadenas van siempre entre comillas dobles. No se admiten comillas simples ni comentarios, aunque algunos formatos derivados, como JSON5, sí los permiten. Los tipos son: cadena, número, booleano, null, objeto y array. Las fechas suelen representarse como cadenas en formato ISO 8601.",
       "difficulty": 2,
       "tags": [
-        "json",
-        "contrastada-apuntes"
+        "json"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-005",
@@ -111,13 +115,14 @@
       "difficulty": 1,
       "tags": [
         "preparedstatement",
-        "seguridad",
-        "contrastada-apuntes"
+        "seguridad"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-006",
@@ -134,13 +139,14 @@
       "explanation": "En JDBC los parámetros se numeran **desde 1**, según el orden de los `?`. `setString(0, ...)` lanza una `SQLException`, el `PreparedStatement` estándar no admite parámetros con nombre y no existe un método `set` genérico (sí existe `setObject`).",
       "difficulty": 1,
       "tags": [
-        "parametros",
-        "contrastada-apuntes"
+        "parametros"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-007",
@@ -157,13 +163,14 @@
       "explanation": "Por defecto, la conexión está en modo *autocommit* y cada sentencia se confirma por separado. Al desactivarlo, los cambios quedan pendientes hasta `commit()`, y `rollback()` los deshace. `executeBatch` agrupa envíos por rendimiento, pero no garantiza por sí mismo que sea una transacción, y `beginTransaction()` no existe en `java.sql.Connection`.",
       "difficulty": 2,
       "tags": [
-        "transacciones",
-        "contrastada-apuntes"
+        "transacciones"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-008",
@@ -180,13 +187,14 @@
       "explanation": "`executeUpdate` se usa para INSERT, UPDATE, DELETE y DDL, y devuelve el número de filas afectadas (0 en las sentencias DDL). `executeQuery` devuelve un `ResultSet`, y `execute` devuelve un `boolean` que indica si el resultado es un `ResultSet`.",
       "difficulty": 1,
       "tags": [
-        "executeupdate",
-        "contrastada-apuntes"
+        "executeupdate"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-009",
@@ -203,13 +211,14 @@
       "explanation": "El cursor empieza antes de la primera fila. Cada `next()` avanza una fila y devuelve `false` cuando no quedan más, de ahí el bucle `while (rs.next())`. Leer una columna sin haber llamado a `next()` lanza una `SQLException`.",
       "difficulty": 1,
       "tags": [
-        "resultset",
-        "contrastada-apuntes"
+        "resultset"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-010",
@@ -227,13 +236,14 @@
       "difficulty": 1,
       "tags": [
         "jpa",
-        "anotaciones",
-        "contrastada-apuntes"
+        "anotaciones"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-011",
@@ -251,13 +261,14 @@
       "difficulty": 2,
       "tags": [
         "fetch",
-        "lazy",
-        "contrastada-apuntes"
+        "lazy"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-012",
@@ -274,13 +285,14 @@
       "explanation": "Por ejemplo, `SELECT c FROM Cliente c WHERE c.ciudad = :ciudad` usa el nombre de la entidad (`Cliente`) y de su atributo, y el proveedor JPA lo traduce al SQL del SGBD. Para escribir SQL directamente se usan las consultas nativas (`createNativeQuery`).",
       "difficulty": 2,
       "tags": [
-        "jpql",
-        "contrastada-apuntes"
+        "jpql"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-013",
@@ -298,13 +310,14 @@
       "difficulty": 3,
       "tags": [
         "relaciones",
-        "mappedby",
-        "contrastada-apuntes"
+        "mappedby"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-014",
@@ -322,13 +335,14 @@
       "difficulty": 2,
       "tags": [
         "mongodb",
-        "consultas",
-        "contrastada-apuntes"
+        "consultas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ad-015",
@@ -345,13 +359,14 @@
       "explanation": "El desajuste de impedancia (*impedance mismatch*) es la diferencia entre el modelo de objetos y el relacional, que obliga a hacer el mapeo a mano o con un ORM. Una BDOO almacena el grafo de objetos tal cual. Estas bases suelen tener sus propios lenguajes de consulta (como OQL o JDOQL), trabajan sobre clases y no rinden siempre mejor.",
       "difficulty": 1,
       "tags": [
-        "bd-orientadas-objetos",
-        "contrastada-apuntes"
+        "bd-orientadas-objetos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

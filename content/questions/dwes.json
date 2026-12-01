@@ -17,13 +17,14 @@
       "difficulty": 1,
       "tags": [
         "cliente-servidor",
-        "php",
-        "contrastada-apuntes"
+        "php"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-002",
@@ -40,13 +41,14 @@
       "explanation": "`session_start()` crea una sesión o reanuda la existente, normalmente a partir de la cookie `PHPSESSID`, y rellena `$_SESSION`. Debe llamarse antes de enviar cualquier salida, porque puede enviar cabeceras. `session_create()` no existe, `setcookie()` envía una cookie cualquiera y una cabecera `Session` no tiene ningún efecto.",
       "difficulty": 1,
       "tags": [
-        "sesiones",
-        "contrastada-apuntes"
+        "sesiones"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-003",
@@ -64,13 +66,14 @@
       "difficulty": 3,
       "tags": [
         "comparacion",
-        "php8",
-        "contrastada-apuntes"
+        "php8"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-004",
@@ -88,13 +91,14 @@
       "difficulty": 2,
       "tags": [
         "cookies",
-        "cabeceras",
-        "contrastada-apuntes"
+        "cabeceras"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-005",
@@ -111,13 +115,14 @@
       "explanation": "Una consulta preparada con parámetros (ya sean con nombre, como `:id`, o posicionales, como `?`) separa los datos del SQL y evita la inyección. Interpolar o concatenar variables es vulnerable, y `addslashes` no es una defensa fiable porque depende del juego de caracteres y del contexto. Además, `exec` devuelve el número de filas afectadas, no un resultado que se pueda recorrer.",
       "difficulty": 2,
       "tags": [
-        "consultas-preparadas",
-        "contrastada-apuntes"
+        "consultas-preparadas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-006",
@@ -134,13 +139,14 @@
       "explanation": "El controlador hace de intermediario. El acceso a los datos y la lógica de negocio corresponden al **modelo**, y la presentación (plantillas o HTML) a la **vista**. Separar las capas facilita las pruebas y el mantenimiento.",
       "difficulty": 1,
       "tags": [
-        "patron",
-        "contrastada-apuntes"
+        "patron"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-007",
@@ -157,13 +163,14 @@
       "explanation": "Un método es idempotente si repetir la misma petición deja el servidor en el mismo estado que hacerla una vez. GET (que además es seguro), PUT (que reemplaza el recurso) y DELETE lo son. POST normalmente crea un recurso nuevo en cada llamada, así que no lo es.",
       "difficulty": 2,
       "tags": [
-        "idempotencia",
-        "contrastada-apuntes"
+        "idempotencia"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-008",
@@ -180,13 +187,14 @@
       "explanation": "201 indica que se ha creado un recurso, y suele acompañarse de la cabecera `Location` con su URL. 200 es un éxito genérico, 204 un éxito sin cuerpo de respuesta (habitual en DELETE) y 302 es una redirección.",
       "difficulty": 1,
       "tags": [
-        "codigos-estado",
-        "contrastada-apuntes"
+        "codigos-estado"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-009",
@@ -203,13 +211,14 @@
       "explanation": "`password_hash()` usa algoritmos lentos como bcrypt (el predeterminado) o Argon2, con una sal aleatoria que se guarda dentro del propio hash. `password_verify()` compara los hashes de forma segura. MD5 y SHA-1 son demasiado rápidos y se pueden atacar por fuerza bruta, y Base64 es solo una codificación reversible, no un cifrado.",
       "difficulty": 2,
       "tags": [
-        "contrasenas",
-        "contrastada-apuntes"
+        "contrasenas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwes-010",
@@ -226,13 +235,14 @@
       "explanation": "El XSS consiste en inyectar HTML o JavaScript que el navegador ejecuta. La defensa principal es escapar la salida según el contexto, que en HTML se hace con `htmlspecialchars`, y se puede reforzar con una CSP. Las consultas preparadas protegen contra la inyección SQL, no contra el XSS. `password_hash` sirve para contraseñas, y limitar la longitud no impide que se inyecte código.",
       "difficulty": 2,
       "tags": [
-        "xss",
-        "contrastada-apuntes"
+        "xss"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

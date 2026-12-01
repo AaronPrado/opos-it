@@ -100,17 +100,16 @@ El contenido está en `content/code/`: `sql/schemas/*.sql`, `sql/exercises.json`
 ## Contenido
 
 - `content/modules.json`: módulos y temas. Los ids de los módulos coinciden con los de los ciclos
-  DAM y DAW (`si`, `bd`, `prog`, `ed`, `ad`, `di`, `psp`, `sge`, `diw`, `dwec`, `dwes`, `desp`)
-  más un bloque `extra` (prevención de riesgos laborales y Navantia).
+  DAM y DAW (`si`, `bd`, `prog`, `ed`, `ad`, `di`, `psp`, `sge`, `diw`, `dwec`, `dwes`, `desp`),
+  los del índice de contenidos de la convocatoria.
 - `content/questions/<moduleId>.json`: preguntas de cada módulo.
 - `content/exams/navantia-4631/exam.json`: prioridades, pesos, fecha del examen, escala (sobre 20,
   mínimo 8) y valores por defecto del simulacro. Como no se conocen el número de preguntas, el
   tiempo ni la penalización, todo eso es configurable.
 
-El banco inicial tiene 195 preguntas generadas por IA (25 por módulo de prioridad alta, 15 por
-módulo de prioridad media, 10 por módulo de prioridad baja y 10 del bloque `extra`), más 28
-que cubren huecos de los apuntes (numeración y complemento a dos, ordenación y complejidad,
-diagramas de actividad y de estados): 223 en total. **Todas están sin verificar**: revísalas antes de fiarte de ellas.
+El banco tiene 213 preguntas sin autoría. 179 están verificadas con los apuntes (`status:
+"verified"` con `review.by: "Apuntes"`); las otras 34 tratan temas del índice que los apuntes no
+cubren (complemento a dos, complejidad de algoritmos y detalles sueltos) y siguen sin verificar.
 
 Antes de hacer commit de contenido:
 
@@ -119,7 +118,8 @@ npm run validate:content
 ```
 
 El validador detecta ids duplicados, respuestas fuera de rango, opciones repetidas, campos
-vacíos, módulos o temas inexistentes y preguntas de IA marcadas como verificadas sin revisión.
+vacíos, módulos o temas inexistentes y preguntas de IA marcadas como verificadas sin revisión
+(`source` es opcional: las preguntas del banco no lo llevan).
 
 ### Formato de una pregunta
 
@@ -139,7 +139,8 @@ vacíos, módulos o temas inexistentes y preguntas de IA marcadas como verificad
 }
 ```
 
-`source.type` puede ser `official` (con organismo, año y número de pregunta), `own` o `ai`.
+`source` es opcional; si se indica, `source.type` puede ser `official` (con organismo, año y
+número de pregunta), `own` o `ai`.
 `status` puede ser `unverified`, `verified` o `discarded`.
 
 ### Añadir preguntas oficiales

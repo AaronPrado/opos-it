@@ -16,13 +16,14 @@
       "explanation": "Es un fallo histórico del lenguaje que se ha mantenido por compatibilidad: `typeof null` devuelve `\"object\"`. Para comprobar si un valor es null se usa `valor === null`. `typeof undefined` devuelve `\"undefined\"`.",
       "difficulty": 1,
       "tags": [
-        "tipos",
-        "contrastada-apuntes"
+        "tipos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-002",
@@ -39,13 +40,14 @@
       "explanation": "`==` aplica coerción: `\"\"` se convierte en 0, y por eso `0 == \"\"` da `true`. `===` compara sin coerción, así que `0 === \"\"` es `false`. `null == undefined` es `true`, pero con `===` da `false`. `NaN` no es igual a nada, ni siquiera a sí mismo; para comprobarlo se usa `Number.isNaN`.",
       "difficulty": 2,
       "tags": [
-        "comparacion",
-        "contrastada-apuntes"
+        "comparacion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-003",
@@ -63,13 +65,14 @@
       "difficulty": 2,
       "tags": [
         "closures",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-004",
@@ -88,13 +91,14 @@
       "tags": [
         "var",
         "let",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-005",
@@ -112,13 +116,14 @@
       "difficulty": 2,
       "tags": [
         "hoisting",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-006",
@@ -136,13 +141,14 @@
       "difficulty": 1,
       "tags": [
         "eventos",
-        "formularios",
-        "contrastada-apuntes"
+        "formularios"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-007",
@@ -159,13 +165,14 @@
       "explanation": "Un evento recorre las fases de captura, objetivo y burbuja. `stopPropagation()` corta ese recorrido, pero la acción por defecto se mantiene: para cancelarla se usa `preventDefault()`. Los *listeners* se eliminan con `removeEventListener`.",
       "difficulty": 2,
       "tags": [
-        "propagacion",
-        "contrastada-apuntes"
+        "propagacion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-008",
@@ -183,13 +190,14 @@
       "difficulty": 3,
       "tags": [
         "event-loop",
-        "que-imprime",
-        "contrastada-apuntes"
+        "que-imprime"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-009",
@@ -206,13 +214,14 @@
       "explanation": "`fetch` solo rechaza la promesa ante fallos de red, CORS o abortos. Cualquier respuesta HTTP, incluidas las 4xx y 5xx, la resuelve. Por eso es habitual escribir `if (!res.ok) throw new Error(res.status)`.",
       "difficulty": 2,
       "tags": [
-        "fetch",
-        "contrastada-apuntes"
+        "fetch"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "dwec-010",
@@ -229,13 +238,14 @@
       "explanation": "Las dos APIs guardan pares clave-valor de tipo cadena por origen. Para guardar objetos hay que convertirlos con `JSON.stringify` y recuperarlos con `JSON.parse`. `sessionStorage` está ligado a la pestaña. Ninguna de las dos se envía al servidor: lo que se envía en cada petición son las cookies.",
       "difficulty": 1,
       "tags": [
-        "web-storage",
-        "contrastada-apuntes"
+        "web-storage"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

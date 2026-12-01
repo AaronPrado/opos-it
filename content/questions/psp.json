@@ -17,13 +17,14 @@
       "difficulty": 1,
       "tags": [
         "hilos",
-        "memoria",
-        "contrastada-apuntes"
+        "memoria"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-002",
@@ -40,13 +41,14 @@
       "explanation": "`ProcessBuilder` configura el comando, el directorio (`directory`), el entorno (`environment`) y las redirecciones (`redirectOutput` y otras), y lo lanza con `start()`, que devuelve un `Process`. `Thread` y `ExecutorService` trabajan con hilos dentro de la JVM. `ProcessHandle`, desde Java 9, sirve para consultar y gestionar procesos ya existentes, pero no para crearlos.",
       "difficulty": 2,
       "tags": [
-        "processbuilder",
-        "contrastada-apuntes"
+        "processbuilder"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-003",
@@ -64,13 +66,14 @@
       "difficulty": 1,
       "tags": [
         "thread",
-        "start-run",
-        "contrastada-apuntes"
+        "start-run"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-004",
@@ -89,9 +92,6 @@
       "tags": [
         "synchronized"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -111,9 +111,6 @@
       "tags": [
         "wait-notify"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -133,9 +130,6 @@
       "tags": [
         "executors"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -154,13 +148,14 @@
       "difficulty": 3,
       "tags": [
         "volatile",
-        "atomicidad",
-        "contrastada-apuntes"
+        "atomicidad"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-008",
@@ -177,13 +172,14 @@
       "explanation": "Es una condición de carrera: los incrementos que se solapan se pierden, y el resultado no es determinista. Puede salir 2000 en una ejecución y menos en otra, así que no se puede garantizar. El mínimo teórico es 2, por un entrelazado muy concreto, pero lo que se suele observar son valores algo menores que 2000.",
       "difficulty": 2,
       "tags": [
-        "condicion-de-carrera",
-        "contrastada-apuntes"
+        "condicion-de-carrera"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-009",
@@ -201,13 +197,14 @@
       "difficulty": 2,
       "tags": [
         "interbloqueo",
-        "prevencion",
-        "contrastada-apuntes"
+        "prevencion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-010",
@@ -225,13 +222,14 @@
       "difficulty": 1,
       "tags": [
         "tcp",
-        "serversocket",
-        "contrastada-apuntes"
+        "serversocket"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-011",
@@ -248,13 +246,14 @@
       "explanation": "UDP envía datagramas independientes sin confirmación. Es más ligero y tiene menos latencia, por eso lo usan DNS, la voz sobre IP o los juegos en red. En Java se programa con `DatagramSocket` y `DatagramPacket`. La entrega fiable, el orden y el *three-way handshake* son propios de TCP, y UDP funciona en cualquier red IP.",
       "difficulty": 1,
       "tags": [
-        "udp",
-        "contrastada-apuntes"
+        "udp"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-012",
@@ -272,13 +271,14 @@
       "difficulty": 1,
       "tags": [
         "puertos",
-        "ssh",
-        "contrastada-apuntes"
+        "ssh"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-013",
@@ -295,13 +295,14 @@
       "explanation": "Una función hash produce un resumen de longitud fija (256 bits en SHA-256) y debe ser resistente a preimágenes y a colisiones. No usa clave ni es reversible, así que no cifra: sirve para verificar la integridad o, con *salt* y algoritmos lentos como bcrypt o Argon2, para almacenar contraseñas. MD5 y SHA-1 ya no se consideran seguros frente a colisiones.",
       "difficulty": 1,
       "tags": [
-        "hash",
-        "contrastada-apuntes"
+        "hash"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-014",
@@ -319,13 +320,14 @@
       "difficulty": 2,
       "tags": [
         "asimetrica",
-        "firma",
-        "contrastada-apuntes"
+        "firma"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "psp-015",
@@ -342,13 +344,14 @@
       "explanation": "AES usa la misma clave para cifrar y descifrar. RSA es asimétrico (sirve para cifrar y para firmar), ECDSA es un algoritmo de firma con curvas elípticas y Diffie-Hellman es un protocolo de intercambio de claves, no un algoritmo de cifrado. En la práctica, TLS usa criptografía asimétrica para acordar una clave y AES para cifrar los datos.",
       "difficulty": 1,
       "tags": [
-        "simetrica",
-        "contrastada-apuntes"
+        "simetrica"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

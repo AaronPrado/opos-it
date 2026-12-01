@@ -16,13 +16,14 @@
       "explanation": "Un ERP (*Enterprise Resource Planning*) se organiza en módulos que comparten datos, de modo que se evitan duplicidades y la información está integrada. La relación con los clientes es el ámbito del CRM, que a menudo es un módulo más del ERP, y el análisis de datos históricos corresponde al BI.",
       "difficulty": 1,
       "tags": [
-        "erp",
-        "contrastada-apuntes"
+        "erp"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-002",
@@ -39,13 +40,14 @@
       "explanation": "CRM significa *Customer Relationship Management*: centraliza la información de clientes y clientes potenciales y el seguimiento comercial. La producción (MRP), la contabilidad y las nóminas son áreas propias de otros módulos de un ERP.",
       "difficulty": 1,
       "tags": [
-        "crm",
-        "contrastada-apuntes"
+        "crm"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-003",
@@ -62,13 +64,14 @@
       "explanation": "SCM es *Supply Chain Management* e incluye aprovisionamiento, logística y relación con los proveedores. CRM es la gestión de clientes, BI la inteligencia de negocio y HRM la gestión de recursos humanos.",
       "difficulty": 1,
       "tags": [
-        "siglas",
-        "contrastada-apuntes"
+        "siglas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-004",
@@ -85,13 +88,14 @@
       "explanation": "Odoo está escrito en Python y su ORM trabaja exclusivamente con PostgreSQL. No admite oficialmente MySQL, Oracle ni SQL Server.",
       "difficulty": 1,
       "tags": [
-        "arquitectura",
-        "contrastada-apuntes"
+        "arquitectura"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-005",
@@ -108,13 +112,14 @@
       "explanation": "`__manifest__.py` contiene un diccionario con `name`, `version`, `depends`, `data` y otras claves; antes de la versión 10 se llamaba `__openerp__.py`. `__init__.py` es el fichero que convierte la carpeta en un paquete Python e importa los submódulos. `setup.py` es para el empaquetado estándar de Python, y `module.xml` no existe en Odoo.",
       "difficulty": 2,
       "tags": [
-        "modulos",
-        "contrastada-apuntes"
+        "modulos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-006",
@@ -132,13 +137,14 @@
       "difficulty": 2,
       "tags": [
         "orm",
-        "modelos",
-        "contrastada-apuntes"
+        "modelos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-007",
@@ -155,13 +161,14 @@
       "explanation": "Las vistas se declaran como registros `ir.ui.view` en ficheros XML, que se cargan desde la clave `data` del *manifest*. Las plantillas web y los informes usan QWeb, que también se basa en XML.",
       "difficulty": 1,
       "tags": [
-        "vistas",
-        "contrastada-apuntes"
+        "vistas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-008",
@@ -179,13 +186,14 @@
       "difficulty": 1,
       "tags": [
         "olap",
-        "oltp",
-        "contrastada-apuntes"
+        "oltp"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-009",
@@ -202,13 +210,14 @@
       "explanation": "El proceso ETL (*Extract, Transform, Load*) extrae los datos de los sistemas de origen, los limpia y homogeneiza, y los carga en el almacén de datos. Una variante moderna es ELT, que carga los datos primero y los transforma después.",
       "difficulty": 1,
       "tags": [
-        "etl",
-        "contrastada-apuntes"
+        "etl"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "sge-010",
@@ -226,13 +235,14 @@
       "difficulty": 2,
       "tags": [
         "data-warehouse",
-        "estrella",
-        "contrastada-apuntes"
+        "estrella"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

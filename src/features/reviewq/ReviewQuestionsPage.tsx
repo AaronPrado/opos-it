@@ -15,7 +15,8 @@ const STATUS_LABEL: Record<QuestionStatus, string> = {
   discarded: 'Descartada',
 };
 
-function sourceLabel(s: QuestionSource): string {
+function sourceLabel(s: QuestionSource | undefined): string {
+  if (!s) return 'Sin autoría';
   if (s.type === 'ai') return 'Generada por IA';
   if (s.type === 'own') return `Propia${s.author ? ` (${s.author})` : ''}`;
   return `Oficial: ${s.body} ${s.year}${s.number ? `, pregunta ${s.number}` : ''}`;
@@ -26,7 +27,7 @@ export function ReviewQuestionsPage() {
   const settings = useSettings();
   const [moduleId, setModuleId] = useState('');
   const [status, setStatus] = useState<QuestionStatus | ''>('unverified');
-  const [source, setSource] = useState<QuestionSource['type'] | ''>('');
+  const [source, setSource] = useState<QuestionSource['type'] | 'none' | ''>('');
   const [index, setIndex] = useState(0);
   const [note, setNote] = useState('');
   const [message, setMessage] = useState('');
@@ -40,7 +41,7 @@ export function ReviewQuestionsPage() {
         (q) =>
           (!moduleId || q.moduleId === moduleId) &&
           (!status || q.status === status) &&
-          (!source || q.source.type === source),
+          (!source || (q.source?.type ?? 'none') === source),
       )
       .map((q) => q.id);
   const [snapshot, setSnapshot] = useState(() => ({ key: filterKey, ids: computeIds() }));
@@ -172,9 +173,10 @@ export function ReviewQuestionsPage() {
             id="r-source"
             className="input"
             value={source}
-            onChange={(e) => setSource(e.target.value as QuestionSource['type'] | '')}
+            onChange={(e) => setSource(e.target.value as QuestionSource['type'] | 'none' | '')}
           >
             <option value="">Todas</option>
+            <option value="none">Sin autoría</option>
             <option value="ai">IA</option>
             <option value="own">Propias</option>
             <option value="official">Oficiales</option>

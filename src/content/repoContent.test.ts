@@ -17,7 +17,6 @@ describe('repository content', () => {
       exams: input.exams.map((f) => f.data),
     });
     expect(catalog.exams.length).toBeGreaterThan(0);
-    for (const q of catalog.questions)
-      if (q.source.type === 'ai' && q.status === 'verified') expect(q.review).toBeDefined();
+    for (const q of catalog.questions) if (q.status === 'verified') expect(q.review).toBeDefined();
   });
 });

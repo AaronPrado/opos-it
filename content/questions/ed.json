@@ -17,13 +17,14 @@
       "difficulty": 1,
       "tags": [
         "scrum",
-        "roles",
-        "contrastada-apuntes"
+        "roles"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-002",
@@ -41,13 +42,14 @@
       "difficulty": 1,
       "tags": [
         "scrum",
-        "sprint",
-        "contrastada-apuntes"
+        "sprint"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-003",
@@ -64,13 +66,14 @@
       "explanation": "En cascada las fases (requisitos, análisis, diseño, implementación, pruebas y mantenimiento) son secuenciales, y no se avanza hasta cerrar la anterior. Un error de requisitos descubierto en las pruebas obliga a rehacer varias fases. Las entregas frecuentes y la participación del cliente son propias de las metodologías ágiles, y la cascada suele generar mucha documentación.",
       "difficulty": 1,
       "tags": [
-        "cascada",
-        "contrastada-apuntes"
+        "cascada"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-004",
@@ -87,13 +90,14 @@
       "explanation": "*Step over* avanza a la línea siguiente del mismo método. Entrar en el método llamado es *step into*, continuar hasta el siguiente *breakpoint* es *resume* o *continue*, y salir del método actual es *step out* (*step return*).",
       "difficulty": 1,
       "tags": [
-        "depuracion",
-        "contrastada-apuntes"
+        "depuracion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-005",
@@ -111,13 +115,14 @@
       "difficulty": 1,
       "tags": [
         "fetch",
-        "pull",
-        "contrastada-apuntes"
+        "pull"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-006",
@@ -136,9 +141,6 @@
       "tags": [
         "rebase"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -156,13 +158,14 @@
       "explanation": "La caja negra trata el sistema como opaco y usa técnicas como las particiones de equivalencia o el análisis de valores límite. Recorrer caminos y medir la cobertura es propio de la caja blanca, y revisar el código sin ejecutarlo es una prueba estática, como una inspección o una revisión de código.",
       "difficulty": 1,
       "tags": [
-        "caja-negra",
-        "contrastada-apuntes"
+        "caja-negra"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-008",
@@ -179,13 +182,14 @@
       "explanation": "Los errores suelen aparecer en los bordes, como un `<` escrito en lugar de un `<=`, así que se prueba cada límite y el valor inmediatamente fuera: 0 y 1 abajo, 100 y 101 arriba. Probar solo 1 y 100 no detecta si se aceptan valores fuera del rango. El 50 es un representante de la partición válida, no un valor límite, y −1 y 102 no están justo en el borde.",
       "difficulty": 2,
       "tags": [
-        "valores-limite",
-        "contrastada-apuntes"
+        "valores-limite"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-009",
@@ -202,13 +206,14 @@
       "explanation": "`@BeforeEach` se ejecuta antes de cada método `@Test`. `@BeforeAll` se ejecuta una sola vez antes de todos y, por defecto, tiene que ser `static`. `@Before` es la anotación equivalente de JUnit 4, y `@Setup` no existe en JUnit.",
       "difficulty": 1,
       "tags": [
-        "junit",
-        "contrastada-apuntes"
+        "junit"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-010",
@@ -225,13 +230,14 @@
       "explanation": "V(G) es el número de decisiones simples más 1: 2 + 1 = 3. Indica el número mínimo de caminos independientes que hay que probar. Los dos `if` dan 4 combinaciones posibles, pero ese no es el número de caminos independientes.",
       "difficulty": 2,
       "tags": [
-        "complejidad-ciclomatica",
-        "contrastada-apuntes"
+        "complejidad-ciclomatica"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-011",
@@ -248,13 +254,14 @@
       "explanation": "Las pruebas de regresión vuelven a ejecutar pruebas ya existentes después de una modificación, y por eso conviene automatizarlas. La carga con muchos usuarios es una prueba de rendimiento o estrés, la validación con el usuario es la prueba de aceptación y probar cada clase por separado son las pruebas unitarias.",
       "difficulty": 1,
       "tags": [
-        "regresion",
-        "contrastada-apuntes"
+        "regresion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-012",
@@ -271,13 +278,14 @@
       "explanation": "Refactorizar es mejorar la legibilidad, eliminar duplicidades o reducir el acoplamiento manteniendo el mismo comportamiento, que se comprueba con las pruebas. Algunos ejemplos son extraer un método, renombrar o mover un método. Añadir funciones o corregir errores sí cambia el comportamiento, así que no es refactorizar.",
       "difficulty": 1,
       "tags": [
-        "concepto",
-        "contrastada-apuntes"
+        "concepto"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-013",
@@ -294,13 +302,14 @@
       "explanation": "El rombo relleno, en el lado del todo, indica composición: es una relación fuerte y el ciclo de vida de las partes depende del todo, como Pedido y sus LíneasPedido. El rombo vacío es la agregación, la herencia se dibuja con una flecha de punta triangular hueca y la dependencia con una flecha discontinua.",
       "difficulty": 2,
       "tags": [
-        "diagrama-clases",
-        "contrastada-apuntes"
+        "diagrama-clases"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-014",
@@ -317,13 +326,14 @@
       "explanation": "Con `<<include>>`, el caso base siempre ejecuta el caso incluido, como «Realizar pago» que incluye «Validar tarjeta». Con `<<extend>>`, el caso extensor solo se añade en determinadas condiciones, en un punto de extensión. La herencia entre actores o casos de uso es la generalización.",
       "difficulty": 2,
       "tags": [
-        "casos-de-uso",
-        "contrastada-apuntes"
+        "casos-de-uso"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-015",
@@ -340,13 +350,14 @@
       "explanation": "El diagrama de secuencia representa las líneas de vida en vertical y los mensajes como flechas ordenadas de arriba abajo; es un diagrama de interacción. Los diagramas de clases, componentes y despliegue son estructurales, así que no muestran el orden temporal.",
       "difficulty": 1,
       "tags": [
-        "diagrama-secuencia",
-        "contrastada-apuntes"
+        "diagrama-secuencia"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-016",
@@ -363,13 +374,14 @@
       "explanation": "El rombo es el nodo de decisión (una entrada y varias salidas con guardas) o de fusión (varias entradas alternativas y una salida). Las acciones se dibujan como rectángulos de esquinas redondeadas, el inicio como un círculo negro relleno, y la división en ramas concurrentes como una barra gruesa (fork).",
       "difficulty": 1,
       "tags": [
-        "diagrama-actividad",
-        "contrastada-apuntes"
+        "diagrama-actividad"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-017",
@@ -387,13 +399,14 @@
       "difficulty": 2,
       "tags": [
         "diagrama-actividad",
-        "concurrencia",
-        "contrastada-apuntes"
+        "concurrencia"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-018",
@@ -413,9 +426,6 @@
         "diagrama-actividad",
         "particiones"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -435,9 +445,6 @@
       "tags": [
         "diagrama-actividad"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -456,13 +463,14 @@
       "difficulty": 2,
       "tags": [
         "diagrama-actividad",
-        "guardas",
-        "contrastada-apuntes"
+        "guardas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "ed-021",
@@ -479,13 +487,14 @@
       "explanation": "El diagrama de estados muestra los estados de un objeto (por ejemplo, un pedido: pendiente, pagado, enviado) y las transiciones, con el evento, la guarda y la acción que las provocan. El diagrama de actividad modela un flujo de trabajo o algoritmo, el de casos de uso lo que el sistema ofrece a cada actor, y el de secuencia los mensajes entre objetos en orden temporal.",
       "difficulty": 1,
       "tags": [
-        "diagrama-estados",
-        "contrastada-apuntes"
+        "diagrama-estados"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }

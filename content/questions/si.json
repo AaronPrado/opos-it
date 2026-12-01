@@ -16,13 +16,14 @@
       "explanation": "`0x2F` = 2·16 + 15 = 32 + 15 = **47**. 45 sale de tomar F como 13; 32 es solo el peso del 2 (2·16) sin sumar F; 63 es `0x3F`.",
       "difficulty": 1,
       "tags": [
-        "hexadecimal",
-        "contrastada-apuntes"
+        "hexadecimal"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-002",
@@ -41,9 +42,6 @@
       "tags": [
         "complemento-a-dos"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -64,9 +62,6 @@
         "complemento-a-dos",
         "rangos"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -85,13 +80,14 @@
       "difficulty": 1,
       "tags": [
         "binario",
-        "hexadecimal",
-        "contrastada-apuntes"
+        "hexadecimal"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-005",
@@ -110,9 +106,6 @@
       "tags": [
         "bits"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -130,13 +123,14 @@
       "explanation": "El registro **MX** (Mail eXchanger) indica qué servidores reciben el correo del dominio y con qué preferencia. CNAME define un alias, PTR se usa en la resolución inversa (de IP a nombre) y AAAA asocia un nombre a una dirección IPv6.",
       "difficulty": 1,
       "tags": [
-        "dns",
-        "contrastada-apuntes"
+        "dns"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-007",
@@ -153,13 +147,14 @@
       "explanation": "La DRAM pierde su contenido al quitar la alimentación (y además necesita refresco periódico), por eso es volátil. ROM, flash NAND y EEPROM son memorias no volátiles: conservan los datos sin alimentación.",
       "difficulty": 1,
       "tags": [
-        "memoria",
-        "contrastada-apuntes"
+        "memoria"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-008",
@@ -177,13 +172,14 @@
       "difficulty": 2,
       "tags": [
         "memoria",
-        "mmu",
-        "contrastada-apuntes"
+        "mmu"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-009",
@@ -200,13 +196,14 @@
       "explanation": "En la jerarquía de memoria, cuanto más cerca de la CPU, más rápida, más cara y más pequeña: registros, cachés L1, L2 (y L3), memoria principal y, por último, almacenamiento secundario como un SSD. El resto de opciones altera ese orden (la última lo da de menor a mayor).",
       "difficulty": 1,
       "tags": [
-        "jerarquia-memoria",
-        "contrastada-apuntes"
+        "jerarquia-memoria"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-010",
@@ -224,13 +221,14 @@
       "difficulty": 2,
       "tags": [
         "raid",
-        "almacenamiento",
-        "contrastada-apuntes"
+        "almacenamiento"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-011",
@@ -247,13 +245,14 @@
       "explanation": "Round Robin es apropiativo: cuando un proceso agota su quantum, se expulsa y vuelve al final de la cola de listos. FCFS atiende por orden de llegada sin expulsión, SJF elige el proceso con la ráfaga más corta y la planificación por prioridades elige según la prioridad, no por turnos.",
       "difficulty": 1,
       "tags": [
-        "planificacion",
-        "contrastada-apuntes"
+        "planificacion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-012",
@@ -271,13 +270,14 @@
       "difficulty": 2,
       "tags": [
         "procesos",
-        "estados",
-        "contrastada-apuntes"
+        "estados"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-013",
@@ -295,13 +295,14 @@
       "difficulty": 2,
       "tags": [
         "memoria",
-        "paginacion",
-        "contrastada-apuntes"
+        "paginacion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-014",
@@ -318,13 +319,14 @@
       "explanation": "Las cuatro condiciones de Coffman son: exclusión mutua, retención y espera, no expropiación y espera circular. La inanición (*starvation*) es otro problema: un proceso que nunca llega a obtener un recurso porque siempre se atiende antes a otros, aunque no haya bloqueo mutuo.",
       "difficulty": 2,
       "tags": [
-        "interbloqueo",
-        "contrastada-apuntes"
+        "interbloqueo"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-015",
@@ -342,13 +344,14 @@
       "difficulty": 3,
       "tags": [
         "ficheros",
-        "inodos",
-        "contrastada-apuntes"
+        "inodos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-016",
@@ -366,13 +369,14 @@
       "difficulty": 1,
       "tags": [
         "permisos",
-        "chmod",
-        "contrastada-apuntes"
+        "chmod"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-017",
@@ -390,13 +394,14 @@
       "difficulty": 2,
       "tags": [
         "permisos",
-        "umask",
-        "contrastada-apuntes"
+        "umask"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-018",
@@ -416,9 +421,6 @@
         "comandos",
         "grep"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -437,13 +439,14 @@
       "difficulty": 1,
       "tags": [
         "usuarios",
-        "seguridad",
-        "contrastada-apuntes"
+        "seguridad"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-020",
@@ -461,13 +464,14 @@
       "difficulty": 1,
       "tags": [
         "windows",
-        "redes",
-        "contrastada-apuntes"
+        "redes"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-021",
@@ -484,13 +488,14 @@
       "explanation": "Con un prefijo /26 quedan 32 − 26 = 6 bits para hosts: 2^6 = 64 direcciones, menos la de red y la de broadcast, lo que deja 62. 64 es el total de direcciones sin descontar esas dos, 30 corresponde a un /27 y 126 a un /25.",
       "difficulty": 1,
       "tags": [
-        "subnetting",
-        "contrastada-apuntes"
+        "subnetting"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-022",
@@ -508,13 +513,14 @@
       "difficulty": 2,
       "tags": [
         "subnetting",
-        "broadcast",
-        "contrastada-apuntes"
+        "broadcast"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-023",
@@ -532,13 +538,14 @@
       "difficulty": 1,
       "tags": [
         "dhcp",
-        "puertos",
-        "contrastada-apuntes"
+        "puertos"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-024",
@@ -555,13 +562,14 @@
       "explanation": "El router encamina paquetes entre redes usando direcciones lógicas (IP), lo que corresponde a la capa de red. Los switches tradicionales trabajan en la capa 2 con direcciones MAC, la capa 4 gestiona la comunicación extremo a extremo (TCP/UDP) y la capa 1 corresponde a las señales físicas (repetidores y hubs).",
       "difficulty": 1,
       "tags": [
-        "osi",
-        "contrastada-apuntes"
+        "osi"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-025",
@@ -579,13 +587,14 @@
       "difficulty": 2,
       "tags": [
         "ipv4",
-        "direcciones-privadas",
-        "contrastada-apuntes"
+        "direcciones-privadas"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-026",
@@ -603,13 +612,14 @@
       "difficulty": 1,
       "tags": [
         "octal",
-        "conversion",
-        "contrastada-apuntes"
+        "conversion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-027",
@@ -627,13 +637,14 @@
       "difficulty": 1,
       "tags": [
         "binario",
-        "conversion",
-        "contrastada-apuntes"
+        "conversion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-028",
@@ -653,9 +664,6 @@
         "binario",
         "fraccionario"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -675,9 +683,6 @@
       "tags": [
         "complemento-a-dos"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -698,9 +703,6 @@
         "complemento-a-dos",
         "desbordamiento"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -722,9 +724,6 @@
         "signo-magnitud",
         "complemento-a-uno"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -744,9 +743,6 @@
       "tags": [
         "signo-magnitud"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -767,9 +763,6 @@
         "coma-flotante",
         "ieee-754"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -788,13 +781,14 @@
       "difficulty": 2,
       "tags": [
         "codificacion",
-        "utf-8",
-        "contrastada-apuntes"
+        "utf-8"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-035",
@@ -813,13 +807,14 @@
       "tags": [
         "octal",
         "hexadecimal",
-        "conversion",
-        "contrastada-apuntes"
+        "conversion"
       ],
-      "source": {
-        "type": "ai"
-      },
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-01",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-036",
@@ -839,9 +834,6 @@
         "bcd",
         "codificacion"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     },
     {
@@ -862,9 +854,6 @@
         "complemento-a-dos",
         "extension-de-signo"
       ],
-      "source": {
-        "type": "ai"
-      },
       "status": "unverified"
     }
   ]
