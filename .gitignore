@@ -6,3 +6,6 @@ coverage
 .DS_Store
 test-results
 playwright-report
+
+# Personal study notes: kept out of this public repository
+apuntes/
