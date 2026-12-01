@@ -16,7 +16,8 @@
       "explanation": "`RandomAccessFile` permite un acceso no secuencial: `seek(pos)` coloca el puntero en un byte concreto, y la misma instancia puede leer y escribir (modo \"rw\"). Las otras clases son *streams* secuenciales, y cada una sirve solo para leer o solo para escribir.",
       "difficulty": 1,
       "tags": [
-        "acceso-aleatorio"
+        "acceso-aleatorio",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -38,7 +39,8 @@
       "explanation": "`transient` excluye el atributo de la serialización. Se usa, por ejemplo, para contraseñas o datos que se pueden recalcular. Al deserializar queda a 0, `false` o `null`. `NotSerializableException` aparece cuando un atributo no `transient` es de una clase que no implementa `Serializable`.",
       "difficulty": 2,
       "tags": [
-        "serializacion"
+        "serializacion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -62,7 +64,8 @@
       "tags": [
         "xml",
         "sax",
-        "dom"
+        "dom",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -84,7 +87,8 @@
       "explanation": "En JSON estricto, claves y cadenas van siempre entre comillas dobles. No se admiten comillas simples ni comentarios, aunque algunos formatos derivados, como JSON5, sí los permiten. Los tipos son: cadena, número, booleano, null, objeto y array. Las fechas suelen representarse como cadenas en formato ISO 8601.",
       "difficulty": 2,
       "tags": [
-        "json"
+        "json",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -107,7 +111,8 @@
       "difficulty": 1,
       "tags": [
         "preparedstatement",
-        "seguridad"
+        "seguridad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -129,7 +134,8 @@
       "explanation": "En JDBC los parámetros se numeran **desde 1**, según el orden de los `?`. `setString(0, ...)` lanza una `SQLException`, el `PreparedStatement` estándar no admite parámetros con nombre y no existe un método `set` genérico (sí existe `setObject`).",
       "difficulty": 1,
       "tags": [
-        "parametros"
+        "parametros",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -151,7 +157,8 @@
       "explanation": "Por defecto, la conexión está en modo *autocommit* y cada sentencia se confirma por separado. Al desactivarlo, los cambios quedan pendientes hasta `commit()`, y `rollback()` los deshace. `executeBatch` agrupa envíos por rendimiento, pero no garantiza por sí mismo que sea una transacción, y `beginTransaction()` no existe en `java.sql.Connection`.",
       "difficulty": 2,
       "tags": [
-        "transacciones"
+        "transacciones",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -173,7 +180,8 @@
       "explanation": "`executeUpdate` se usa para INSERT, UPDATE, DELETE y DDL, y devuelve el número de filas afectadas (0 en las sentencias DDL). `executeQuery` devuelve un `ResultSet`, y `execute` devuelve un `boolean` que indica si el resultado es un `ResultSet`.",
       "difficulty": 1,
       "tags": [
-        "executeupdate"
+        "executeupdate",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -195,7 +203,8 @@
       "explanation": "El cursor empieza antes de la primera fila. Cada `next()` avanza una fila y devuelve `false` cuando no quedan más, de ahí el bucle `while (rs.next())`. Leer una columna sin haber llamado a `next()` lanza una `SQLException`.",
       "difficulty": 1,
       "tags": [
-        "resultset"
+        "resultset",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -218,7 +227,8 @@
       "difficulty": 1,
       "tags": [
         "jpa",
-        "anotaciones"
+        "anotaciones",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -241,7 +251,8 @@
       "difficulty": 2,
       "tags": [
         "fetch",
-        "lazy"
+        "lazy",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -263,7 +274,8 @@
       "explanation": "Por ejemplo, `SELECT c FROM Cliente c WHERE c.ciudad = :ciudad` usa el nombre de la entidad (`Cliente`) y de su atributo, y el proveedor JPA lo traduce al SQL del SGBD. Para escribir SQL directamente se usan las consultas nativas (`createNativeQuery`).",
       "difficulty": 2,
       "tags": [
-        "jpql"
+        "jpql",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -286,7 +298,8 @@
       "difficulty": 3,
       "tags": [
         "relaciones",
-        "mappedby"
+        "mappedby",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -309,7 +322,8 @@
       "difficulty": 2,
       "tags": [
         "mongodb",
-        "consultas"
+        "consultas",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -331,7 +345,8 @@
       "explanation": "El desajuste de impedancia (*impedance mismatch*) es la diferencia entre el modelo de objetos y el relacional, que obliga a hacer el mapeo a mano o con un ORM. Una BDOO almacena el grafo de objetos tal cual. Estas bases suelen tener sus propios lenguajes de consulta (como OQL o JDOQL), trabajan sobre clases y no rinden siempre mejor.",
       "difficulty": 1,
       "tags": [
-        "bd-orientadas-objetos"
+        "bd-orientadas-objetos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"

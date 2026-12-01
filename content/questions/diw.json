@@ -16,7 +16,8 @@
       "explanation": "`<nav>` marca una sección de navegación principal, y los lectores de pantalla la anuncian como tal. `<menu>` representa una lista de comandos o elementos interactivos, `<aside>` contiene información complementaria y `<header>` es la cabecera de una página o sección, que puede contener un `<nav>`.",
       "difficulty": 1,
       "tags": [
-        "semantica"
+        "semantica",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -60,7 +61,8 @@
       "explanation": "La especificidad se compara como (ids, clases/atributos/pseudoclases, elementos). `#menu a` = (1,0,1); `.nav .item a` = (0,2,1); `nav ul li a` = (0,0,4); `a:hover` = (0,1,1). Un solo id supera a cualquier número de clases.",
       "difficulty": 2,
       "tags": [
-        "especificidad"
+        "especificidad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -82,7 +84,8 @@
       "explanation": "Con `border-box`, el tamaño declarado es el de la caja completa sin el margen, y el *padding* y el borde se restan del contenido. Con el valor por defecto, `content-box`, se suman a `width`. No tiene nada que ver con el margen ni con flexbox.",
       "difficulty": 1,
       "tags": [
-        "box-model"
+        "box-model",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -104,7 +107,8 @@
       "explanation": "`justify-content` distribuye los elementos en el eje principal, que con `row` es el horizontal. `align-items` los alinea en el eje transversal, `align-content` reparte las líneas cuando hay varias por `flex-wrap`, y `flex-wrap` permite que los elementos pasen a otra línea.",
       "difficulty": 1,
       "tags": [
-        "flexbox"
+        "flexbox",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -126,7 +130,8 @@
       "explanation": "`fr` es una fracción del espacio libre, y `repeat(3, 1fr)` equivale a `1fr 1fr 1fr`. Las filas se definen con `grid-template-rows`.",
       "difficulty": 2,
       "tags": [
-        "grid"
+        "grid",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -149,7 +154,8 @@
       "difficulty": 1,
       "tags": [
         "media-queries",
-        "mobile-first"
+        "mobile-first",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -171,7 +177,8 @@
       "explanation": "Sin esta etiqueta, los navegadores móviles renderizan con un ancho virtual de unos 980 px y reducen la página, y las *media queries* no funcionan como se espera. Bloquear el zoom (`user-scalable=no`) se desaconseja por accesibilidad.",
       "difficulty": 1,
       "tags": [
-        "viewport"
+        "viewport",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -193,7 +200,8 @@
       "explanation": "Las WCAG se organizan en cuatro principios, que forman el acrónimo POUR en inglés (*Perceivable, Operable, Understandable, Robust*), y cada uno contiene pautas y criterios de conformidad de niveles A, AA y AAA. Las otras opciones mezclan conceptos que no forman parte de la estructura de las WCAG.",
       "difficulty": 1,
       "tags": [
-        "wcag"
+        "wcag",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -215,7 +223,8 @@
       "explanation": "`controls` muestra el botón de reproducir y pausar, el volumen y la barra de progreso. `autoplay` inicia la reproducción automáticamente (muchos navegadores solo lo permiten con `muted`), `loop` la repite y `poster` define la imagen que se ve antes de reproducir.",
       "difficulty": 1,
       "tags": [
-        "video"
+        "video",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"

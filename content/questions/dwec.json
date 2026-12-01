@@ -16,7 +16,8 @@
       "explanation": "Es un fallo histórico del lenguaje que se ha mantenido por compatibilidad: `typeof null` devuelve `\"object\"`. Para comprobar si un valor es null se usa `valor === null`. `typeof undefined` devuelve `\"undefined\"`.",
       "difficulty": 1,
       "tags": [
-        "tipos"
+        "tipos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -38,7 +39,8 @@
       "explanation": "`==` aplica coerción: `\"\"` se convierte en 0, y por eso `0 == \"\"` da `true`. `===` compara sin coerción, así que `0 === \"\"` es `false`. `null == undefined` es `true`, pero con `===` da `false`. `NaN` no es igual a nada, ni siquiera a sí mismo; para comprobarlo se usa `Number.isNaN`.",
       "difficulty": 2,
       "tags": [
-        "comparacion"
+        "comparacion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -61,7 +63,8 @@
       "difficulty": 2,
       "tags": [
         "closures",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -85,7 +88,8 @@
       "tags": [
         "var",
         "let",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -108,7 +112,8 @@
       "difficulty": 2,
       "tags": [
         "hoisting",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -131,7 +136,8 @@
       "difficulty": 1,
       "tags": [
         "eventos",
-        "formularios"
+        "formularios",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -153,7 +159,8 @@
       "explanation": "Un evento recorre las fases de captura, objetivo y burbuja. `stopPropagation()` corta ese recorrido, pero la acción por defecto se mantiene: para cancelarla se usa `preventDefault()`. Los *listeners* se eliminan con `removeEventListener`.",
       "difficulty": 2,
       "tags": [
-        "propagacion"
+        "propagacion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -176,7 +183,8 @@
       "difficulty": 3,
       "tags": [
         "event-loop",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -198,7 +206,8 @@
       "explanation": "`fetch` solo rechaza la promesa ante fallos de red, CORS o abortos. Cualquier respuesta HTTP, incluidas las 4xx y 5xx, la resuelve. Por eso es habitual escribir `if (!res.ok) throw new Error(res.status)`.",
       "difficulty": 2,
       "tags": [
-        "fetch"
+        "fetch",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -220,7 +229,8 @@
       "explanation": "Las dos APIs guardan pares clave-valor de tipo cadena por origen. Para guardar objetos hay que convertirlos con `JSON.stringify` y recuperarlos con `JSON.parse`. `sessionStorage` está ligado a la pestaña. Ninguna de las dos se envía al servidor: lo que se envía en cada petición son las cookies.",
       "difficulty": 1,
       "tags": [
-        "web-storage"
+        "web-storage",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"

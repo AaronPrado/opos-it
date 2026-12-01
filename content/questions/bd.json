@@ -17,7 +17,8 @@
       "difficulty": 1,
       "tags": [
         "er",
-        "cardinalidad"
+        "cardinalidad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -39,7 +40,8 @@
       "explanation": "Una entidad débil necesita la clave de la entidad fuerte de la que depende para identificarse (dependencia en identificación), como LÍNEA_PEDIDO respecto a PEDIDO. También puede tener una dependencia solo en existencia. No tiene que ver con el número de atributos ni de relaciones en que participa, ni con su opcionalidad.",
       "difficulty": 2,
       "tags": [
-        "entidad-debil"
+        "entidad-debil",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -62,7 +64,8 @@
       "difficulty": 2,
       "tags": [
         "er",
-        "atributo-multivaluado"
+        "atributo-multivaluado",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -84,7 +87,8 @@
       "explanation": "La clave foránea establece la integridad referencial: sus valores tienen que existir en la clave referenciada o ser nulos. Lo que identifica de forma única cada fila es la clave primaria o candidata. Un índice es una estructura física de acceso (muchos SGBD crean uno automáticamente, pero no es lo que define una FK), y una clave autogenerada es un mecanismo (AUTO_INCREMENT, IDENTITY o secuencias) que no implica ninguna referencia.",
       "difficulty": 1,
       "tags": [
-        "claves"
+        "claves",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -106,7 +110,8 @@
       "explanation": "`CASCADE` propaga el borrado a las filas dependientes. Ponerlas a NULL es `ON DELETE SET NULL`, y rechazar el borrado es el comportamiento de `RESTRICT` o `NO ACTION`, que suele ser el predeterminado. Dejar referencias inválidas violaría la integridad referencial, y el SGBD no lo permite.",
       "difficulty": 2,
       "tags": [
-        "integridad-referencial"
+        "integridad-referencial",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -128,7 +133,8 @@
       "explanation": "En una relación 1:N la clave de la parte «1» se propaga a la parte «N»: cada empleado guarda el id de su departamento. Al revés, un departamento tendría que guardar varios empleados en una sola columna. La tabla intermedia es obligatoria en N:M y solo opcional en 1:N, y las referencias cruzadas en las dos tablas generan redundancia.",
       "difficulty": 1,
       "tags": [
-        "cardinalidad"
+        "cardinalidad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -150,7 +156,8 @@
       "explanation": "La 1FN exige atomicidad: cada celda contiene un único valor y no hay grupos repetidos. Eliminar las dependencias parciales corresponde a la 2FN, las transitivas a la 3FN, y que todo determinante sea clave candidata es la FNBC.",
       "difficulty": 1,
       "tags": [
-        "1fn"
+        "1fn",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -172,7 +179,8 @@
       "explanation": "*nombre_producto* depende solo de una parte de la clave, *producto_id*: es una dependencia parcial, que la 2FN prohíbe. Una clave compuesta no incumple la 1FN. No es una dependencia transitiva (eso sería que un atributo no clave dependa de otro atributo no clave). Y como no cumple la 2FN, tampoco cumple la 3FN ni la FNBC.",
       "difficulty": 2,
       "tags": [
-        "2fn"
+        "2fn",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -194,7 +202,8 @@
       "explanation": "La 3FN prohíbe dependencias del tipo clave → A → B, donde A y B no son primos: B tiene que depender directamente de la clave. La atomicidad es la 1FN, las dependencias multivaluadas se tratan en la 4FN, y la 3FN no exige que la clave sea simple.",
       "difficulty": 2,
       "tags": [
-        "3fn"
+        "3fn",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -216,7 +225,8 @@
       "explanation": "La FNBC exige que todo determinante sea superclave (o, lo que es lo mismo, que contenga una clave candidata). Es más estricta que la 3FN, que permite X → Y con X no superclave si Y es un atributo primo. Estar en 2FN sin dependencias transitivas equivale a la 3FN, no a la FNBC. Los nulos no tienen nada que ver con la normalización.",
       "difficulty": 3,
       "tags": [
-        "fnbc"
+        "fnbc",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -238,7 +248,8 @@
       "explanation": "La clave es simple (A), así que no puede haber dependencias parciales y R está en 2FN. En cambio, A → B → C es una dependencia transitiva: C, que no es primo, depende de B, que no es superclave, y eso incumple la 3FN. Para llegar a 3FN se descompone en R1(A, B) y R2(B, C).",
       "difficulty": 3,
       "tags": [
-        "dependencias-funcionales"
+        "dependencias-funcionales",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -260,7 +271,8 @@
       "explanation": "GRANT y REVOKE gestionan permisos, así que son DCL. El DDL define estructuras (CREATE, ALTER, DROP), el DML manipula datos (SELECT, INSERT, UPDATE, DELETE) y el TCL controla transacciones (COMMIT, ROLLBACK, SAVEPOINT).",
       "difficulty": 1,
       "tags": [
-        "dcl"
+        "dcl",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -283,7 +295,8 @@
       "difficulty": 2,
       "tags": [
         "delete",
-        "truncate"
+        "truncate",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -305,7 +318,8 @@
       "explanation": "El `LEFT JOIN` conserva todas las filas de la tabla izquierda (empleados) y rellena con NULL cuando no hay coincidencia. Quedarse solo con las filas que coinciden es el `INNER JOIN`, conservar todos los departamentos sería un `RIGHT JOIN` (o cambiar el orden de las tablas) y el producto cartesiano es un `CROSS JOIN`.",
       "difficulty": 1,
       "tags": [
-        "join"
+        "join",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -328,7 +342,8 @@
       "difficulty": 2,
       "tags": [
         "agregacion",
-        "null"
+        "null",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -351,7 +366,8 @@
       "difficulty": 2,
       "tags": [
         "where",
-        "having"
+        "having",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -374,7 +390,8 @@
       "difficulty": 2,
       "tags": [
         "group-by",
-        "resultado"
+        "resultado",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -397,7 +414,8 @@
       "difficulty": 3,
       "tags": [
         "subconsultas",
-        "null"
+        "null",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -419,7 +437,8 @@
       "explanation": "El aislamiento controla cómo interfieren entre sí las transacciones concurrentes. «Todo o nada» es la atomicidad, sobrevivir a un fallo tras el COMMIT es la durabilidad, y pasar de un estado válido a otro es la consistencia.",
       "difficulty": 1,
       "tags": [
-        "acid"
+        "acid",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -441,7 +460,8 @@
       "explanation": "READ UNCOMMITTED es el único nivel que permite lecturas sucias. READ COMMITTED las evita, pero permite lecturas no repetibles; REPEATABLE READ evita también estas, aunque el estándar todavía permite lecturas fantasma; y SERIALIZABLE evita las tres anomalías.",
       "difficulty": 2,
       "tags": [
-        "aislamiento"
+        "aislamiento",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -463,7 +483,8 @@
       "explanation": "Un índice (normalmente un árbol B+) permite localizar filas sin recorrer toda la tabla, pero hay que mantenerlo en cada INSERT, UPDATE o DELETE que afecte a la columna, y ocupa espacio adicional. Solo garantiza unicidad si se crea como `UNIQUE`.",
       "difficulty": 2,
       "tags": [
-        "indices"
+        "indices",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -485,7 +506,8 @@
       "explanation": "La vista se define con `CREATE VIEW nombre AS SELECT ...`, y su contenido se calcula al consultarla. Sirve para simplificar consultas y restringir el acceso a columnas o filas. Las vistas materializadas sí guardan el resultado físicamente, pero eso las distingue precisamente de las vistas normales.",
       "difficulty": 1,
       "tags": [
-        "vistas"
+        "vistas",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -507,7 +529,8 @@
       "explanation": "`OLD` contiene los valores anteriores y `NEW` los nuevos; en Oracle se escriben `:OLD` y `:NEW`. `PREVIOUS` no existe con ese significado, y `BEFORE` indica el momento en que se ejecuta el trigger, no los valores de la fila.",
       "difficulty": 2,
       "tags": [
-        "triggers"
+        "triggers",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -530,7 +553,8 @@
       "difficulty": 2,
       "tags": [
         "funciones",
-        "procedimientos"
+        "procedimientos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -553,7 +577,8 @@
       "difficulty": 1,
       "tags": [
         "mongodb",
-        "documentos"
+        "documentos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"

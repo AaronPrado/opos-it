@@ -16,7 +16,8 @@
       "explanation": "`0x2F` = 2·16 + 15 = 32 + 15 = **47**. 45 sale de tomar F como 13; 32 es solo el peso del 2 (2·16) sin sumar F; 63 es `0x3F`.",
       "difficulty": 1,
       "tags": [
-        "hexadecimal"
+        "hexadecimal",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -84,7 +85,8 @@
       "difficulty": 1,
       "tags": [
         "binario",
-        "hexadecimal"
+        "hexadecimal",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -128,7 +130,8 @@
       "explanation": "El registro **MX** (Mail eXchanger) indica qué servidores reciben el correo del dominio y con qué preferencia. CNAME define un alias, PTR se usa en la resolución inversa (de IP a nombre) y AAAA asocia un nombre a una dirección IPv6.",
       "difficulty": 1,
       "tags": [
-        "dns"
+        "dns",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -150,7 +153,8 @@
       "explanation": "La DRAM pierde su contenido al quitar la alimentación (y además necesita refresco periódico), por eso es volátil. ROM, flash NAND y EEPROM son memorias no volátiles: conservan los datos sin alimentación.",
       "difficulty": 1,
       "tags": [
-        "memoria"
+        "memoria",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -173,7 +177,8 @@
       "difficulty": 2,
       "tags": [
         "memoria",
-        "mmu"
+        "mmu",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -195,7 +200,8 @@
       "explanation": "En la jerarquía de memoria, cuanto más cerca de la CPU, más rápida, más cara y más pequeña: registros, cachés L1, L2 (y L3), memoria principal y, por último, almacenamiento secundario como un SSD. El resto de opciones altera ese orden (la última lo da de menor a mayor).",
       "difficulty": 1,
       "tags": [
-        "jerarquia-memoria"
+        "jerarquia-memoria",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -218,7 +224,8 @@
       "difficulty": 2,
       "tags": [
         "raid",
-        "almacenamiento"
+        "almacenamiento",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -240,7 +247,8 @@
       "explanation": "Round Robin es apropiativo: cuando un proceso agota su quantum, se expulsa y vuelve al final de la cola de listos. FCFS atiende por orden de llegada sin expulsión, SJF elige el proceso con la ráfaga más corta y la planificación por prioridades elige según la prioridad, no por turnos.",
       "difficulty": 1,
       "tags": [
-        "planificacion"
+        "planificacion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -263,7 +271,8 @@
       "difficulty": 2,
       "tags": [
         "procesos",
-        "estados"
+        "estados",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -286,7 +295,8 @@
       "difficulty": 2,
       "tags": [
         "memoria",
-        "paginacion"
+        "paginacion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -308,7 +318,8 @@
       "explanation": "Las cuatro condiciones de Coffman son: exclusión mutua, retención y espera, no expropiación y espera circular. La inanición (*starvation*) es otro problema: un proceso que nunca llega a obtener un recurso porque siempre se atiende antes a otros, aunque no haya bloqueo mutuo.",
       "difficulty": 2,
       "tags": [
-        "interbloqueo"
+        "interbloqueo",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -331,7 +342,8 @@
       "difficulty": 3,
       "tags": [
         "ficheros",
-        "inodos"
+        "inodos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -354,7 +366,8 @@
       "difficulty": 1,
       "tags": [
         "permisos",
-        "chmod"
+        "chmod",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -373,11 +386,12 @@
         "600 (`rw-------`)"
       ],
       "correct": 0,
-      "explanation": "La máscara quita los bits que tiene activos: 666 sin los bits 022 da 644. 755 es lo que se obtiene para directorios, que parten de 777. 622 no tiene sentido, porque la umask no añade permisos de escritura, y 600 correspondería a una umask 077.",
+      "explanation": "La máscara quita los bits que tiene activos: 666 sin los bits 022 da 644. 755 es lo que se obtiene para directorios, que parten de 777. 622 sería el resultado de una umask 044, que quita la lectura y no la escritura, y 600 correspondería a una umask 077.",
       "difficulty": 2,
       "tags": [
         "permisos",
-        "umask"
+        "umask",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -423,7 +437,8 @@
       "difficulty": 1,
       "tags": [
         "usuarios",
-        "seguridad"
+        "seguridad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -446,7 +461,8 @@
       "difficulty": 1,
       "tags": [
         "windows",
-        "redes"
+        "redes",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -468,7 +484,8 @@
       "explanation": "Con un prefijo /26 quedan 32 − 26 = 6 bits para hosts: 2^6 = 64 direcciones, menos la de red y la de broadcast, lo que deja 62. 64 es el total de direcciones sin descontar esas dos, 30 corresponde a un /27 y 126 a un /25.",
       "difficulty": 1,
       "tags": [
-        "subnetting"
+        "subnetting",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -491,7 +508,8 @@
       "difficulty": 2,
       "tags": [
         "subnetting",
-        "broadcast"
+        "broadcast",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -514,7 +532,8 @@
       "difficulty": 1,
       "tags": [
         "dhcp",
-        "puertos"
+        "puertos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -536,7 +555,8 @@
       "explanation": "El router encamina paquetes entre redes usando direcciones lógicas (IP), lo que corresponde a la capa de red. Los switches tradicionales trabajan en la capa 2 con direcciones MAC, la capa 4 gestiona la comunicación extremo a extremo (TCP/UDP) y la capa 1 corresponde a las señales físicas (repetidores y hubs).",
       "difficulty": 1,
       "tags": [
-        "osi"
+        "osi",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -559,7 +579,8 @@
       "difficulty": 2,
       "tags": [
         "ipv4",
-        "direcciones-privadas"
+        "direcciones-privadas",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -582,7 +603,8 @@
       "difficulty": 1,
       "tags": [
         "octal",
-        "conversion"
+        "conversion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -605,7 +627,8 @@
       "difficulty": 1,
       "tags": [
         "binario",
-        "conversion"
+        "conversion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -765,7 +788,8 @@
       "difficulty": 2,
       "tags": [
         "codificacion",
-        "utf-8"
+        "utf-8",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -789,7 +813,8 @@
       "tags": [
         "octal",
         "hexadecimal",
-        "conversion"
+        "conversion",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"

@@ -17,7 +17,8 @@
       "difficulty": 1,
       "tags": [
         "operadores",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -40,7 +41,8 @@
       "difficulty": 2,
       "tags": [
         "string",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -63,7 +65,8 @@
       "difficulty": 1,
       "tags": [
         "arrays",
-        "valores-por-defecto"
+        "valores-por-defecto",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -86,7 +89,8 @@
       "difficulty": 2,
       "tags": [
         "switch",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -110,7 +114,8 @@
       "tags": [
         "string",
         "inmutabilidad",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -133,7 +138,8 @@
       "difficulty": 2,
       "tags": [
         "desbordamiento",
-        "tipos"
+        "tipos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -156,7 +162,8 @@
       "difficulty": 1,
       "tags": [
         "polimorfismo",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -179,7 +186,8 @@
       "difficulty": 2,
       "tags": [
         "static",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -201,7 +209,8 @@
       "explanation": "El constructor de una clase abstracta lo invocan las subclases con `super(...)`. Una clase puede ser abstracta sin tener métodos abstractos, puede tener atributos y métodos concretos, y en Java solo hay herencia simple de clases (la herencia múltiple se consigue con interfaces).",
       "difficulty": 2,
       "tags": [
-        "clases-abstractas"
+        "clases-abstractas",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -223,7 +232,8 @@
       "explanation": "Desde Java 8 las interfaces admiten métodos `default` y `static`, y desde Java 9 también métodos `private`. Sus atributos son siempre `public static final` (constantes), no tienen constructores y sus métodos abstractos son implícitamente `public`.",
       "difficulty": 2,
       "tags": [
-        "interfaces"
+        "interfaces",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -246,7 +256,8 @@
       "difficulty": 3,
       "tags": [
         "paso-por-valor",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -270,7 +281,8 @@
       "tags": [
         "herencia",
         "constructores",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -292,7 +304,8 @@
       "explanation": "Las excepciones comprobadas heredan de `Exception` pero no de `RuntimeException`, y el compilador obliga a capturarlas o a declararlas con `throws`. `IOException` es una de ellas. Las otras tres heredan de `RuntimeException`, así que no son comprobadas.",
       "difficulty": 1,
       "tags": [
-        "checked"
+        "checked",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -315,7 +328,8 @@
       "difficulty": 1,
       "tags": [
         "finally",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -339,7 +353,8 @@
       "tags": [
         "finally",
         "return",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -362,7 +377,8 @@
       "difficulty": 1,
       "tags": [
         "set",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -384,7 +400,8 @@
       "explanation": "`TreeMap` se implementa con un árbol rojo-negro y mantiene las claves ordenadas, con operaciones en O(log n). `HashMap` y `Hashtable` no garantizan ningún orden, y `LinkedHashMap` conserva el orden de inserción (o de acceso), no el orden de las claves.",
       "difficulty": 1,
       "tags": [
-        "map"
+        "map",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -406,7 +423,8 @@
       "explanation": "Los genéricos de Java solo admiten tipos referencia, no primitivos, así que hay que usar la clase envoltorio `Integer` (el *autoboxing* convierte los valores automáticamente). Las otras declaraciones son válidas, incluida la del comodín acotado `? extends Number`, que acepta una `ArrayList<Integer>`.",
       "difficulty": 2,
       "tags": [
-        "genericos"
+        "genericos",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -429,7 +447,8 @@
       "difficulty": 3,
       "tags": [
         "iteradores",
-        "excepciones"
+        "excepciones",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -451,7 +470,8 @@
       "explanation": "Al salir del bloque, el `try`-con-recursos llama automáticamente a `close()` de cada recurso, en orden inverso a su declaración. Para eso basta con que implemente `AutoCloseable`. No hace falta que sea un *stream*, `Serializable` no tiene relación con esto y `finalize()` está obsoleto.",
       "difficulty": 2,
       "tags": [
-        "try-with-resources"
+        "try-with-resources",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -473,7 +493,8 @@
       "explanation": "`readLine()` devuelve `null` cuando no quedan más líneas, de ahí el bucle típico `while ((linea = br.readLine()) != null)`. Una cadena vacía es una línea en blanco. `EOFException` la lanzan otras clases, como `DataInputStream.readInt()`, y −1 lo devuelve `read()`, que lee carácter a carácter.",
       "difficulty": 1,
       "tags": [
-        "bufferedreader"
+        "bufferedreader",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -496,7 +517,8 @@
       "difficulty": 2,
       "tags": [
         "streams",
-        "que-imprime"
+        "que-imprime",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -518,7 +540,8 @@
       "explanation": "Las lambdas y las referencias a métodos implementan interfaces funcionales, como `Runnable`, `Comparator`, `Function` o `Predicate`. Pueden tener además métodos `default` y `static`; lo que importa es que haya un único método abstracto. La anotación `@FunctionalInterface` es opcional y sirve para que el compilador lo compruebe.",
       "difficulty": 1,
       "tags": [
-        "interfaz-funcional"
+        "interfaz-funcional",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -541,7 +564,8 @@
       "difficulty": 1,
       "tags": [
         "busqueda-binaria",
-        "complejidad"
+        "complejidad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -656,7 +680,8 @@
       "difficulty": 1,
       "tags": [
         "busqueda-binaria",
-        "complejidad"
+        "complejidad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
@@ -795,7 +820,8 @@
       "difficulty": 1,
       "tags": [
         "hashmap",
-        "complejidad"
+        "complejidad",
+        "contrastada-apuntes"
       ],
       "source": {
         "type": "ai"
