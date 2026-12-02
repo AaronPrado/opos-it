@@ -20,6 +20,7 @@ const NAV_GROUPS: { label: string; items: NavEntry[] }[] = [
       { to: '/simulacro', label: 'Simulacro' },
       { to: '/falladas', label: 'Falladas', also: ['/examen-errores'] },
       { to: '/repaso', label: 'Repaso' },
+      { to: '/apuntes', label: 'Apuntes' },
     ],
   },
   {

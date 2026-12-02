@@ -135,3 +135,44 @@ export async function syncNow(db: OposDb, repositoryIds: ReadonlySet<string>): P
     invalidQuestions: invalid,
   };
 }
+
+/** Private storage bucket with the study notes (PDF). Only allowed users can read it. */
+const NOTES_BUCKET = 'apuntes';
+/** Signed links last a few hours: enough for a study session without leaving the page. */
+const NOTES_LINK_SECONDS = 4 * 60 * 60;
+
+export interface RemoteNote {
+  path: string;
+  url: string;
+}
+
+/** Lists every PDF in the notes bucket (folders included) with a temporary signed link. */
+export async function listNotes(): Promise<RemoteNote[]> {
+  const c = await client();
+  if (!c) throw new Error('Los apuntes necesitan Supabase configurado.');
+  const { data: session } = await c.auth.getSession();
+  if (!session.session) throw new Error('Inicia sesión para ver los apuntes.');
+  const bucket = c.storage.from(NOTES_BUCKET);
+
+  const paths: string[] = [];
+  const walk = async (prefix: string, depth: number): Promise<void> => {
+    const { data, error } = await bucket.list(prefix, {
+      limit: 1000,
+      sortBy: { column: 'name', order: 'asc' },
+    });
+    if (error) throw new Error(error.message);
+    for (const item of data) {
+      const path = prefix ? `${prefix}/${item.name}` : item.name;
+      // Folders come back without an id.
+      if (item.id === null) {
+        if (depth < 4) await walk(path, depth + 1);
+      } else if (/\.pdf$/i.test(item.name)) paths.push(path);
+    }
+  };
+  await walk('', 0);
+  if (!paths.length) return [];
+
+  const { data, error } = await bucket.createSignedUrls(paths, NOTES_LINK_SECONDS);
+  if (error) throw new Error(error.message);
+  return data.flatMap((d) => (d.path && d.signedUrl ? [{ path: d.path, url: d.signedUrl }] : []));
+}

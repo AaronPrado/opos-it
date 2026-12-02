@@ -255,6 +255,23 @@ gratuito de [Supabase](https://supabase.com) (PostgreSQL gestionado). El progres
    navegador** y pulsa «Sincronizar ahora». Las revisiones se envían también automáticamente al
    hacerlas.
 
+#### Apuntes privados
+
+La página **Apuntes** muestra los PDF de los apuntes, ordenados como el temario. Están en un
+almacén privado de Supabase (_Storage_) que solo pueden leer los correos de `allowed_users`
+después de iniciar sesión; la web pública no los contiene.
+
+1. En _SQL Editor_, ejecuta `supabase/migrations/0002_notes_storage.sql`. Crea el almacén
+   privado `apuntes` y la política de lectura.
+2. En _Storage → apuntes_, sube las carpetas de los apuntes tal cual (`comunes`, `dam`, `daw` e
+   `ia`), arrastrándolas al panel. Solo se muestran los PDF; los nombres de las carpetas indican
+   a qué módulo pertenece cada uno (`comunes/bdd` es Bases de datos, `dam/acda` Acceso a
+   datos…, y `ia` va al final con la insignia «IA»).
+3. Para añadir o cambiar un apunte, súbelo o sustitúyelo en el mismo panel. La app lo verá la
+   próxima vez que se abra la página.
+
+Los enlaces de cada PDF son temporales (4 horas) y personales: no sirven para compartirlos.
+
 #### Problemas frecuentes
 
 | Mensaje o síntoma                            | Causa y solución                                                                                                                                                                                                                                     |
@@ -264,6 +281,7 @@ gratuito de [Supabase](https://supabase.com) (PostgreSQL gestionado). El progres
 | Al otro no le llega ningún correo            | El correo gratuito solo envía a miembros del equipo del proyecto: invítalo a la organización de Supabase o configura un SMTP propio.                                                                                                                 |
 | «permission denied for table …»              | La migración se ejecutó sin el bloque final de permisos (`grant …`). Ejecuta ese bloque.                                                                                                                                                             |
 | «new row violates row-level security policy» | El correo con el que has entrado no está en `allowed_users` o está escrito distinto. Compara `select email from public.allowed_users;` con `select email from auth.users;`.                                                                          |
+| La página Apuntes sale vacía                 | No se han subido los PDF al almacén `apuntes`, o el correo no está en `allowed_users`. Comprueba las dos cosas en el panel.                                                                                                                          |
 
 La clave _anon_ es pública por diseño: lo que protege los datos son las políticas RLS de la
 migración, que solo dejan leer y escribir a los correos de `allowed_users`. El plan gratuito
@@ -310,10 +328,8 @@ origen. Si usáis la sincronización, añade los _secrets_ `VITE_SUPABASE_URL` y
 | tsx                                               | Ejecutar los scripts en TypeScript                      |
 | eslint, prettier                                  | Calidad de código                                       |
 
-## Recursos
+## Apuntes
 
-Enlaces externos para estudiar. No se copia su contenido.
-
-- [apuntesdam.com](https://apuntesdam.com)
-- [Ciclo de Desarrollo de Aplicaciones Multiplataforma en edu.xunta.gal (FP Galicia)](https://www.edu.xunta.gal/fp/)
-- [INAP: ejercicios de convocatorias anteriores del Cuerpo de Técnicos Auxiliares de Informática](https://sede.inap.gob.es/)
+Los apuntes de estudio están en la página **Apuntes** de la aplicación, en privado (ver
+«Apuntes privados» en la sección de Supabase). Los de la carpeta `ia` están escritos por IA y
+llevan esa insignia.

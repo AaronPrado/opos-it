@@ -5,6 +5,7 @@ const PAGES = [
   ['Simulacro', 'Simulacro'],
   ['Falladas', 'Preguntas falladas'],
   ['Repaso', 'Repaso espaciado'],
+  ['Apuntes', 'Apuntes'],
   ['Ejercicios', 'Ejercicios'],
   ['Código', 'Práctica de código'],
   ['Psicotécnico', 'Psicotécnico'],
@@ -53,4 +54,10 @@ test('funciona sin conexión después de la primera visita', async ({ page, cont
     .fill('SELECT nombre, precio FROM productos WHERE stock = 0 OR precio > 250');
   await page.getByRole('button', { name: 'Comprobar' }).click();
   await expect(page.getByText('Correcto: el resultado coincide con el esperado.')).toBeVisible();
+});
+
+test('sin Supabase, la página de apuntes explica que hace falta configurarlo', async ({ page }) => {
+  await page.goto('#/apuntes');
+  await expect(page.getByRole('heading', { level: 1, name: 'Apuntes' })).toBeVisible();
+  await expect(page.getByText(/Los apuntes se guardan en Supabase/)).toBeVisible();
 });

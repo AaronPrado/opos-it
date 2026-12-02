@@ -23,8 +23,9 @@ El primer perfil de examen es Navantia 4631 (Informática Junior, Ferrol).
 - Los componentes obtienen las preguntas con `useCatalog()`: incluye las preguntas importadas y
   aplica las revisiones. El `catalog` estático de `appCatalog.ts` solo sirve para módulos y
   perfiles, o para saber qué hay en el repositorio.
-- El backend (Supabase) es opcional y solo guarda contenido compartido (revisiones y preguntas
-  importadas). El progreso personal nunca sale del navegador. Sin `VITE_SUPABASE_*` la app debe
+- El backend (Supabase) es opcional y solo guarda contenido compartido (revisiones, preguntas
+  importadas y los PDF de los apuntes en el almacén privado `apuntes`, que nunca van en la web
+  pública). El progreso personal nunca sale del navegador. Sin `VITE_SUPABASE_*` la app debe
   funcionar igual.
 - Toda respuesta a una pregunta de test, en cualquier modo, se guarda con `recordAnswer`
   (`src/data/progress.ts`). Es el punto único donde se engancharán la lista de falladas y el
@@ -127,7 +128,10 @@ src/features/                      pantallas
   clave simple (`comunes/bdd/02`) y de la Daily Scrum (`comunes/code/01`). Los huecos del índice
   están en `ia/` del repositorio de apuntes (Markdown y PDF con sello «IA»); no sirven para
   verificar preguntas, porque no son una fuente independiente.
-- Pendientes: revisar las 34 preguntas sin verificar, enlaces exactos de «Recursos» en el
-  README y actualizar las acciones de GitHub que avisan de Node.js 20.
+- Página «Apuntes» (`/apuntes`): lista los PDF del almacén privado `apuntes` de Supabase con
+  enlaces firmados de 4 horas. Falta que el usuario ejecute `0002_notes_storage.sql` y suba
+  las carpetas (`comunes`, `dam`, `daw`, `ia`) desde el panel.
+- Pendientes: revisar las 34 preguntas sin verificar (se hará con el uso normal) y actualizar
+  las acciones de GitHub que avisan de Node.js 20.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
   dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).

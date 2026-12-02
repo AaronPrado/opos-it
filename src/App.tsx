@@ -48,6 +48,9 @@ const ReviewQuestionsPage = lazy(() =>
 const DataPage = lazy(() =>
   import('./features/data/DataPage').then((m) => ({ default: m.DataPage })),
 );
+const NotesPage = lazy(() =>
+  import('./features/notes/NotesPage').then((m) => ({ default: m.NotesPage })),
+);
 const PsychoPage = lazy(() =>
   import('./features/psycho/PsychoPage').then((m) => ({ default: m.PsychoPage })),
 );
@@ -79,6 +82,7 @@ export function App() {
           <Route path="/falladas" element={<FailedPage />} />
           <Route path="/examen-errores" element={<ErrorsExamPage />} />
           <Route path="/repaso" element={<ReviewPage />} />
+          <Route path="/apuntes" element={<NotesPage />} />
           <Route path="/ejercicios" element={<GeneratorsPage />} />
           <Route path="/ejercicios/:id" element={<KeyedByParam Page={ExercisePage} />} />
           <Route path="/codigo" element={<CodePage />} />
