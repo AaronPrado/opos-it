@@ -112,7 +112,7 @@ src/features/                      pantallas
   SQLite y devolver filas. Si pide «el máximo» con `LIMIT 1`, asegúrate de que no hay empates.
 - Ejecuta `npm run validate:content` antes de hacer commit.
 
-## Punto actual (01/12/2026)
+## Punto actual (02/12/2026)
 
 - Publicada en GitHub Pages: https://aaronprado.github.io/opos-it/ (se despliega con cada push
   a `main`). El entorno `github-pages` permite desplegar desde `main`.
@@ -123,8 +123,10 @@ src/features/                      pantallas
   navegador o una ventana privada con el mismo correo). Los problemas de la puesta en marcha
   están en el README («Problemas frecuentes»).
 - Banco contrastado con los apuntes (repositorio privado `opos-it-apuntes`): 179 de 213
-  verificadas con ellos; ninguna los contradice. Errores detectados en los apuntes: 2FN con clave
-  simple (`comunes/bdd/02`) y Daily Scrum con el formato antiguo (`comunes/code/01`).
+  verificadas con ellos; ninguna los contradice. Corregidos en los PDF los errores de la 2FN con
+  clave simple (`comunes/bdd/02`) y de la Daily Scrum (`comunes/code/01`). Los huecos del índice
+  están en `ia/` del repositorio de apuntes (Markdown y PDF con sello «IA»); no sirven para
+  verificar preguntas, porque no son una fuente independiente.
 - Pendientes: revisar las 34 preguntas sin verificar, enlaces exactos de «Recursos» en el
   README y actualizar las acciones de GitHub que avisan de Node.js 20.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
