@@ -137,5 +137,10 @@ src/features/                      pantallas
 - Acciones de GitHub actualizadas a las versiones con Node.js 24 (checkout, setup-node y
   upload-artifact v7, upload-pages-artifact y deploy-pages v5).
 - Pendiente: revisar las 34 preguntas sin verificar (se hará con el uso normal).
+- Mejora pedida, sin empezar: en los tests de práctica, un botón en cada pregunta que abra una
+  tarjeta con el fragmento de los apuntes que explica el tema, con enlace al PDF en su página.
+  Los fragmentos no pueden ir en la web pública: irían en una tabla privada de Supabase
+  (`question_id`, texto, PDF, página) con RLS `is_allowed()`, cargada solo con sesión. Sin
+  sesión el botón no aparece o lo explica. Las 34 sin verificar usarían los apuntes de `ia/`.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
   dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).
