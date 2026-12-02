@@ -263,25 +263,37 @@ después de iniciar sesión; la web pública no los contiene.
 
 1. En _SQL Editor_, ejecuta `supabase/migrations/0002_notes_storage.sql`. Crea el almacén
    privado `apuntes` y la política de lectura.
-2. En _Storage → apuntes_, sube las carpetas de los apuntes tal cual (`comunes`, `dam`, `daw` e
-   `ia`), arrastrándolas al panel. Solo se muestran los PDF; los nombres de las carpetas indican
-   a qué módulo pertenece cada uno (`comunes/bdd` es Bases de datos, `dam/acda` Acceso a
-   datos…, y `ia` va al final con la insignia «IA»).
-3. Para añadir o cambiar un apunte, súbelo o sustitúyelo en el mismo panel. La app lo verá la
-   próxima vez que se abra la página.
+2. Sube los apuntes con el script, desde tu ordenador. Usa la clave **secreta** del proyecto
+   (_Project Settings → API Keys_, la que empieza por `sb_secret_`), solo en la terminal y nunca
+   en la app ni en el repositorio:
+
+   ```bash
+   SUPABASE_URL=https://<id-del-proyecto>.supabase.co SUPABASE_SECRET_KEY=sb_secret_… npm run upload:notes -- ruta/a/apuntes
+   ```
+
+   Sube todos los PDF de la carpeta conservando su estructura (`comunes/bdd/…`, `dam/…`,
+   `daw/…`, `ia/…`) y sustituye los que ya existan. Supabase no admite tildes en los nombres,
+   así que el script las quita de los nombres y guarda los títulos originales en `index.json`,
+   que la app usa para mostrarlos. Los nombres de las carpetas indican el módulo
+   (`comunes/bdd` es Bases de datos, `dam/acda` Acceso a datos…; `ia` va al final con la
+   insignia «IA»).
+
+3. Para añadir o cambiar un apunte, ponlo en la carpeta y vuelve a ejecutar el script: el
+   índice se regenera con todos los ficheros de la carpeta.
 
 Los enlaces de cada PDF son temporales (4 horas) y personales: no sirven para compartirlos.
 
 #### Problemas frecuentes
 
-| Mensaje o síntoma                            | Causa y solución                                                                                                                                                                                                                                     |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| «email rate limit exceeded»                  | El correo gratuito de Supabase envía muy pocos emails por hora (las invitaciones también cuentan). Espera una hora o configura un SMTP propio en _Authentication → Emails_. Una vez dentro, la sesión se mantiene y no hace falta pedir más enlaces. |
-| El enlace del correo lleva a `localhost`     | La _Site URL_ o las _Redirect URLs_ del paso 4 no están bien. Corrígelas; para no pedir otro correo, cambia en la barra de direcciones `http://localhost:3000/` por la dirección de la app, conservando el `?code=…`.                                |
-| Al otro no le llega ningún correo            | El correo gratuito solo envía a miembros del equipo del proyecto: invítalo a la organización de Supabase o configura un SMTP propio.                                                                                                                 |
-| «permission denied for table …»              | La migración se ejecutó sin el bloque final de permisos (`grant …`). Ejecuta ese bloque.                                                                                                                                                             |
-| «new row violates row-level security policy» | El correo con el que has entrado no está en `allowed_users` o está escrito distinto. Compara `select email from public.allowed_users;` con `select email from auth.users;`.                                                                          |
-| La página Apuntes sale vacía                 | No se han subido los PDF al almacén `apuntes`, o el correo no está en `allowed_users`. Comprueba las dos cosas en el panel.                                                                                                                          |
+| Mensaje o síntoma                               | Causa y solución                                                                                                                                                                                                                                     |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| «email rate limit exceeded»                     | El correo gratuito de Supabase envía muy pocos emails por hora (las invitaciones también cuentan). Espera una hora o configura un SMTP propio en _Authentication → Emails_. Una vez dentro, la sesión se mantiene y no hace falta pedir más enlaces. |
+| El enlace del correo lleva a `localhost`        | La _Site URL_ o las _Redirect URLs_ del paso 4 no están bien. Corrígelas; para no pedir otro correo, cambia en la barra de direcciones `http://localhost:3000/` por la dirección de la app, conservando el `?code=…`.                                |
+| Al otro no le llega ningún correo               | El correo gratuito solo envía a miembros del equipo del proyecto: invítalo a la organización de Supabase o configura un SMTP propio.                                                                                                                 |
+| «permission denied for table …»                 | La migración se ejecutó sin el bloque final de permisos (`grant …`). Ejecuta ese bloque.                                                                                                                                                             |
+| «new row violates row-level security policy»    | El correo con el que has entrado no está en `allowed_users` o está escrito distinto. Compara `select email from public.allowed_users;` con `select email from auth.users;`.                                                                          |
+| La página Apuntes sale vacía                    | No se han subido los PDF al almacén `apuntes`, o el correo no está en `allowed_users`. Comprueba las dos cosas en el panel.                                                                                                                          |
+| «Invalid key» al subir un apunte desde el panel | El nombre tiene tildes o eñes, que Supabase no admite. Súbelo con `npm run upload:notes`, que las quita.                                                                                                                                             |
 
 La clave _anon_ es pública por diseño: lo que protege los datos son las políticas RLS de la
 migración, que solo dejan leer y escribir a los correos de `allowed_users`. El plan gratuito

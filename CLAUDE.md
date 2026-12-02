@@ -129,8 +129,11 @@ src/features/                      pantallas
   están en `ia/` del repositorio de apuntes (Markdown y PDF con sello «IA»); no sirven para
   verificar preguntas, porque no son una fuente independiente.
 - Página «Apuntes» (`/apuntes`): lista los PDF del almacén privado `apuntes` de Supabase con
-  enlaces firmados de 4 horas. Falta que el usuario ejecute `0002_notes_storage.sql` y suba
-  las carpetas (`comunes`, `dam`, `daw`, `ia`) desde el panel.
+  enlaces firmados de 4 horas. Migración `0002` aplicada y los 100 PDF subidos con
+  `npm run upload:notes` (claves sin tildes; títulos en `index.json` del almacén). Permisos
+  comprobados por SQL: solo los correos de `allowed_users` ven los ficheros. El proyecto de
+  Supabase es `qwxyzcdeemjsdydmkdxt`; esta sesión tuvo el conector de Supabase y la clave
+  secreta guardada en el entorno solo para la subida.
 - Pendientes: revisar las 34 preguntas sin verificar (se hará con el uso normal) y actualizar
   las acciones de GitHub que avisan de Node.js 20.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins

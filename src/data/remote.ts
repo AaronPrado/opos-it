@@ -7,6 +7,7 @@ import {
   type RemoteQuestion,
   type RemoteReview,
 } from './syncLogic';
+import { NOTES_INDEX, parseNotesIndex } from '../domain/notes';
 
 const URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -146,8 +147,14 @@ export interface RemoteNote {
   url: string;
 }
 
+export interface RemoteNotes {
+  notes: RemoteNote[];
+  /** Readable titles from the index file (keys are ASCII, titles keep their accents). */
+  titles: Map<string, string>;
+}
+
 /** Lists every PDF in the notes bucket (folders included) with a temporary signed link. */
-export async function listNotes(): Promise<RemoteNote[]> {
+export async function listNotes(): Promise<RemoteNotes> {
   const c = await client();
   if (!c) throw new Error('Los apuntes necesitan Supabase configurado.');
   const { data: session } = await c.auth.getSession();
@@ -170,9 +177,24 @@ export async function listNotes(): Promise<RemoteNote[]> {
     }
   };
   await walk('', 0);
-  if (!paths.length) return [];
+  if (!paths.length) return { notes: [], titles: new Map() };
 
-  const { data, error } = await bucket.createSignedUrls(paths, NOTES_LINK_SECONDS);
-  if (error) throw new Error(error.message);
-  return data.flatMap((d) => (d.path && d.signedUrl ? [{ path: d.path, url: d.signedUrl }] : []));
+  const [signed, index] = await Promise.all([
+    bucket.createSignedUrls(paths, NOTES_LINK_SECONDS),
+    bucket.download(NOTES_INDEX),
+  ]);
+  if (signed.error) throw new Error(signed.error.message);
+  let titles = new Map<string, string>();
+  // The index is optional: without it the titles come from the file names.
+  if (index.data) {
+    try {
+      titles = parseNotesIndex(JSON.parse(await index.data.text()));
+    } catch {
+      titles = new Map();
+    }
+  }
+  const notes = signed.data.flatMap((d) =>
+    d.path && d.signedUrl ? [{ path: d.path, url: d.signedUrl }] : [],
+  );
+  return { notes, titles };
 }

@@ -38,6 +38,25 @@ export const NOTE_FOLDER_MODULES: Readonly<Record<string, string>> = {
 
 const AI_FOLDER = 'ia';
 
+/** File in the bucket root with the readable title of each PDF (storage keys are ASCII only). */
+export const NOTES_INDEX = 'index.json';
+
+/** Storage keys only allow ASCII: accents are dropped ("relación" becomes "relacion"). */
+export function storageKey(path: string): string {
+  return path.normalize('NFD').replace(/\p{Mn}/gu, '');
+}
+
+/** Reads the titles index, ignoring anything that does not look like one. */
+export function parseNotesIndex(json: unknown): Map<string, string> {
+  const titles = (json as { titles?: unknown } | null)?.titles;
+  if (!titles || typeof titles !== 'object') return new Map();
+  return new Map(
+    Object.entries(titles as Record<string, unknown>).filter(
+      (e): e is [string, string] => typeof e[1] === 'string' && e[1].trim() !== '',
+    ),
+  );
+}
+
 function folderOf(path: string): string {
   const i = path.lastIndexOf('/');
   return i < 0 ? '' : path.slice(0, i);
@@ -68,13 +87,18 @@ function isAi(path: string): boolean {
 export function groupNotes(
   files: readonly NoteFile[],
   moduleOrder: readonly { id: string; name: string }[],
+  titles: ReadonlyMap<string, string> = new Map(),
 ): NoteGroup[] {
   const byFolder = new Map<string, NoteEntry[]>();
   for (const f of files) {
     if (!/\.pdf$/i.test(f.path)) continue;
     const folder = folderOf(f.path);
     const list = byFolder.get(folder) ?? [];
-    list.push({ path: f.path, title: noteTitle(f.path), ai: isAi(f.path) });
+    list.push({
+      path: f.path,
+      title: titles.get(f.path) ?? noteTitle(f.path),
+      ai: isAi(f.path),
+    });
     byFolder.set(folder, list);
   }
   const position = new Map(moduleOrder.map((m, i) => [m.id, i]));

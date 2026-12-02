@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../../hooks/useCatalog';
 import { useRemoteUser } from '../../hooks/useRemote';
-import { listNotes, type RemoteNote } from '../../data/remote';
+import { listNotes, type RemoteNotes } from '../../data/remote';
 import { groupNotes } from '../../domain/notes';
 
 /** Result of listing the notes for one signed-in user (a new user means a new request). */
 type Load = { email: string } & (
-  { state: 'ready'; notes: RemoteNote[] } | { state: 'error'; message: string }
+  ({ state: 'ready' } & RemoteNotes) | { state: 'error'; message: string }
 );
 
 export function NotesPage() {
@@ -21,7 +21,7 @@ export function NotesPage() {
     if (!email) return;
     let alive = true;
     listNotes().then(
-      (notes) => alive && setResult({ email, state: 'ready', notes }),
+      (list) => alive && setResult({ email, state: 'ready', ...list }),
       (e: unknown) =>
         alive &&
         setResult({ email, state: 'error', message: e instanceof Error ? e.message : String(e) }),
@@ -34,10 +34,11 @@ export function NotesPage() {
   // A result for another account (after signing out and in again) counts as still loading.
   const load = result && result.email === remote.email ? result : null;
   const notes = load?.state === 'ready' ? load.notes : null;
+  const titles = load?.state === 'ready' ? load.titles : null;
   const urls = useMemo(() => new Map((notes ?? []).map((n) => [n.path, n.url])), [notes]);
   const groups = useMemo(() => {
     const q = query.trim().toLocaleLowerCase('es');
-    return groupNotes(notes ?? [], catalog.modules)
+    return groupNotes(notes ?? [], catalog.modules, titles ?? undefined)
       .map((g) => ({
         ...g,
         entries: q
@@ -45,7 +46,7 @@ export function NotesPage() {
           : g.entries,
       }))
       .filter((g) => g.entries.length > 0);
-  }, [notes, catalog.modules, query]);
+  }, [notes, titles, catalog.modules, query]);
 
   return (
     <div className="space-y-4">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupNotes, noteTitle } from './notes';
+import { groupNotes, noteTitle, parseNotesIndex, storageKey } from './notes';
 
 const MODULES = [
   { id: 'si', name: 'Sistemas informáticos' },
@@ -52,5 +52,32 @@ describe('groupNotes', () => {
   it('marks the AI notes', () => {
     expect(groups[3]!.entries[0]!.ai).toBe(true);
     expect(groups[0]!.entries[0]!.ai).toBe(false);
+  });
+});
+
+describe('titles index', () => {
+  it('turns a path into a storage key without accents', () => {
+    expect(storageKey('comunes/bdd/02-Modelo entidad-relación, ñandú.pdf')).toBe(
+      'comunes/bdd/02-Modelo entidad-relacion, nandu.pdf',
+    );
+  });
+
+  it('reads the titles and ignores malformed entries', () => {
+    const titles = parseNotesIndex({ titles: { 'a/01-x.pdf': 'Relación', 'a/02-y.pdf': 3 } });
+    expect([...titles]).toEqual([['a/01-x.pdf', 'Relación']]);
+    expect(parseNotesIndex(null).size).toBe(0);
+    expect(parseNotesIndex({ titles: 'no' }).size).toBe(0);
+  });
+
+  it('uses the title from the index when there is one', () => {
+    const titles = new Map([
+      ['comunes/bdd/02-Modelo entidad-relacion.pdf', 'Modelo entidad-relación'],
+    ]);
+    const groups = groupNotes(
+      [{ path: 'comunes/bdd/02-Modelo entidad-relacion.pdf' }, { path: 'comunes/bdd/03-Otro.pdf' }],
+      MODULES,
+      titles,
+    );
+    expect(groups[0]!.entries.map((e) => e.title)).toEqual(['Modelo entidad-relación', 'Otro']);
   });
 });

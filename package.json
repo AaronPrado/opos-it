@@ -16,6 +16,7 @@
     "coverage": "vitest run --coverage",
     "validate:content": "tsx scripts/validate-content.ts",
     "import:questions": "tsx scripts/import-questions.ts",
+    "upload:notes": "tsx scripts/upload-notes.ts",
     "apply:review": "tsx scripts/apply-review.ts",
     "e2e": "playwright test"
   },
