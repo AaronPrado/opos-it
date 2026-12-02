@@ -53,6 +53,7 @@ export async function signIn(email: string): Promise<string | null> {
 export async function signOut(): Promise<void> {
   const c = await client();
   await c?.auth.signOut();
+  notesCache = null;
 }
 
 export interface SyncReport {
@@ -154,38 +155,27 @@ export interface RemoteNotes {
 }
 
 /** Lists every PDF in the notes bucket (folders included) with a temporary signed link. */
+/** Last listing, reused while its links are still valid (the page opens instantly again). */
+let notesCache: { email: string; until: number; result: RemoteNotes } | null = null;
+/** Reuse the links only while they have at least half an hour left. */
+const NOTES_CACHE_MS = (NOTES_LINK_SECONDS - 30 * 60) * 1000;
+
+/**
+ * Lists every PDF in the notes bucket with a temporary signed link. The file list comes from
+ * the titles index (one request); only without an index are the folders walked.
+ */
 export async function listNotes(): Promise<RemoteNotes> {
   const c = await client();
   if (!c) throw new Error('Los apuntes necesitan Supabase configurado.');
   const { data: session } = await c.auth.getSession();
-  if (!session.session) throw new Error('Inicia sesión para ver los apuntes.');
+  const email = session.session?.user.email;
+  if (!email) throw new Error('Inicia sesión para ver los apuntes.');
+  if (notesCache && notesCache.email === email && notesCache.until > Date.now())
+    return notesCache.result;
   const bucket = c.storage.from(NOTES_BUCKET);
 
-  const paths: string[] = [];
-  const walk = async (prefix: string, depth: number): Promise<void> => {
-    const { data, error } = await bucket.list(prefix, {
-      limit: 1000,
-      sortBy: { column: 'name', order: 'asc' },
-    });
-    if (error) throw new Error(error.message);
-    for (const item of data) {
-      const path = prefix ? `${prefix}/${item.name}` : item.name;
-      // Folders come back without an id.
-      if (item.id === null) {
-        if (depth < 4) await walk(path, depth + 1);
-      } else if (/\.pdf$/i.test(item.name)) paths.push(path);
-    }
-  };
-  await walk('', 0);
-  if (!paths.length) return { notes: [], titles: new Map() };
-
-  const [signed, index] = await Promise.all([
-    bucket.createSignedUrls(paths, NOTES_LINK_SECONDS),
-    bucket.download(NOTES_INDEX),
-  ]);
-  if (signed.error) throw new Error(signed.error.message);
   let titles = new Map<string, string>();
-  // The index is optional: without it the titles come from the file names.
+  const index = await bucket.download(NOTES_INDEX);
   if (index.data) {
     try {
       titles = parseNotesIndex(JSON.parse(await index.data.text()));
@@ -193,8 +183,36 @@ export async function listNotes(): Promise<RemoteNotes> {
       titles = new Map();
     }
   }
+  const paths = titles.size ? [...titles.keys()] : await walkNotes(bucket);
+  if (!paths.length) return { notes: [], titles };
+
+  const signed = await bucket.createSignedUrls(paths, NOTES_LINK_SECONDS);
+  if (signed.error) throw new Error(signed.error.message);
+  // A file listed in the index but deleted from the bucket gets no link and is left out.
   const notes = signed.data.flatMap((d) =>
     d.path && d.signedUrl ? [{ path: d.path, url: d.signedUrl }] : [],
   );
-  return { notes, titles };
+  const result = { notes, titles };
+  notesCache = { email, until: Date.now() + NOTES_CACHE_MS, result };
+  return result;
+}
+
+type NotesBucket = ReturnType<SupabaseClient['storage']['from']>;
+
+/** Fallback without an index: lists the folders, each level in parallel. */
+async function walkNotes(bucket: NotesBucket): Promise<string[]> {
+  const walk = async (prefix: string, depth: number): Promise<string[]> => {
+    const { data, error } = await bucket.list(prefix, { limit: 1000 });
+    if (error) throw new Error(error.message);
+    const nested = await Promise.all(
+      data.map((item) => {
+        const path = prefix ? `${prefix}/${item.name}` : item.name;
+        // Folders come back without an id.
+        if (item.id === null) return depth < 4 ? walk(path, depth + 1) : Promise.resolve([]);
+        return Promise.resolve(/\.pdf$/i.test(item.name) ? [path] : []);
+      }),
+    );
+    return nested.flat();
+  };
+  return walk('', 0);
 }

@@ -279,7 +279,9 @@ después de iniciar sesión; la web pública no los contiene.
    insignia «IA»).
 
 3. Para añadir o cambiar un apunte, ponlo en la carpeta y vuelve a ejecutar el script: el
-   índice se regenera con todos los ficheros de la carpeta.
+   índice se regenera con todos los ficheros de la carpeta. La app toma la lista de apuntes
+   del índice (así carga en dos peticiones), de modo que un PDF subido a mano desde el panel
+   no aparece hasta que se vuelve a ejecutar el script.
 
 Los enlaces de cada PDF son temporales (4 horas) y personales: no sirven para compartirlos.
 
