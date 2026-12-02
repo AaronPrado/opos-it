@@ -134,7 +134,8 @@ src/features/                      pantallas
   comprobados por SQL: solo los correos de `allowed_users` ven los ficheros. El proyecto de
   Supabase es `qwxyzcdeemjsdydmkdxt`; esta sesión tuvo el conector de Supabase y la clave
   secreta guardada en el entorno solo para la subida.
-- Pendientes: revisar las 34 preguntas sin verificar (se hará con el uso normal) y actualizar
-  las acciones de GitHub que avisan de Node.js 20.
+- Acciones de GitHub actualizadas a las versiones con Node.js 24 (checkout, setup-node y
+  upload-artifact v7, upload-pages-artifact y deploy-pages v5).
+- Pendiente: revisar las 34 preguntas sin verificar (se hará con el uso normal).
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
   dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).
