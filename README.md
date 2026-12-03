@@ -286,6 +286,51 @@ después de iniciar sesión; la web pública no los contiene.
 
 Los enlaces de cada PDF son temporales (4 horas) y personales: no sirven para compartirlos.
 
+##### Ver en los apuntes
+
+En las preguntas de test, después de corregir (o en la revisión al terminar un test), el
+botón «Ver en los apuntes» despliega el fragmento de los apuntes que explica la respuesta, con
+el título del PDF y el enlace «Abrir el PDF (página N)». Solo aparece con la sesión iniciada y si
+la pregunta tiene fragmento; la página va también en el texto porque algunos visores del móvil
+ignoran el `#page=` del enlace.
+
+Los fragmentos están en `fragmentos.json`, en la raíz de la carpeta de apuntes (el repositorio
+privado de apuntes), nunca en este repositorio:
+
+```json
+{
+  "version": 1,
+  "fragments": {
+    "bd-001": [{ "path": "comunes/bdd/03-Modelo relacional….pdf", "page": 4, "excerpt": "…" }]
+  }
+}
+```
+
+- `path`: ruta del PDF relativa a la carpeta, con sus tildes (el script la convierte en la clave
+  del almacén).
+- `page`: página del PDF, desde 1.
+- `excerpt`: texto literal de esa página, sin parafrasear, de 300 a 900 caracteres, con los
+  guiones y saltos de línea unidos: el pasaje que justifica la respuesta correcta.
+- Como mucho 2 fragmentos por pregunta. Los de `ia/` llevan la insignia «IA» y no sirven para
+  verificar preguntas.
+
+Para regenerarlo, extrae el texto de cada página (`pdftotext -layout -f N -l N fichero.pdf -`),
+busca el pasaje de cada pregunta y copia el texto tal cual. Después compruébalo y súbelo; con
+`--only-fragments` no se vuelven a subir los PDF:
+
+```bash
+npm run upload:notes -- ruta/a/apuntes --check
+```
+
+```bash
+SUPABASE_URL=https://<id-del-proyecto>.supabase.co SUPABASE_SECRET_KEY=sb_secret_… npm run upload:notes -- ruta/a/apuntes --only-fragments
+```
+
+El script valida que cada pregunta exista en `content/questions`, que cada PDF esté en la
+carpeta, que la página sea válida y que el fragmento no esté vacío ni pase de 900 caracteres.
+Con errores no sube nada y termina con código 1. Sin `--only-fragments`, sube los PDF, el
+índice y los fragmentos.
+
 #### Problemas frecuentes
 
 | Mensaje o síntoma                               | Causa y solución                                                                                                                                                                                                                                     |

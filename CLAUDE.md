@@ -113,7 +113,7 @@ src/features/                      pantallas
   SQLite y devolver filas. Si pide «el máximo» con `LIMIT 1`, asegúrate de que no hay empates.
 - Ejecuta `npm run validate:content` antes de hacer commit.
 
-## Punto actual (02/12/2026)
+## Punto actual (03/12/2026)
 
 - Publicada en GitHub Pages: https://aaronprado.github.io/opos-it/ (se despliega con cada push
   a `main`). El entorno `github-pages` permite desplegar desde `main`.
@@ -134,6 +134,14 @@ src/features/                      pantallas
   comprobados por SQL: solo los correos de `allowed_users` ven los ficheros. El proyecto de
   Supabase es `qwxyzcdeemjsdydmkdxt`; esta sesión tuvo el conector de Supabase y la clave
   secreta guardada en el entorno solo para la subida.
+- «Ver en los apuntes» (`NotesExcerpt` en `src/components/quiz/`, tras corregir y en
+  `QuizReview`): `fragmentos.json` en la raíz del almacén `apuntes` (fuente en el repositorio de
+  apuntes, nunca en este) con el fragmento literal y la página de cada pregunta. Cobertura: 211
+  de 213 (170 de apuntes propios, 41 solo de `ia/`); sin fragmento `si-014` (los apuntes no
+  enumeran las condiciones de Coffman) y `psp-008`, que contradice `dam/psp/01`, página 13
+  (dice «entre 101 y 200» para 100 incrementos; el mínimo real es 2: el error está en el PDF).
+  Se valida y sube con `npm run upload:notes -- <carpeta> --only-fragments` (`--check` solo
+  valida). Desde una sesión en la nube, Node necesita `NODE_USE_ENV_PROXY=1` para usar el proxy.
 - Acciones de GitHub actualizadas a las versiones con Node.js 24 (checkout, setup-node y
   upload-artifact v7, upload-pages-artifact y deploy-pages v5).
 - Pendiente: revisar las 34 preguntas sin verificar (se hará con el uso normal).
