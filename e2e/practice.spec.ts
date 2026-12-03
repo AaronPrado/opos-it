@@ -57,6 +57,25 @@ test.describe('Práctica con corrección inmediata', () => {
     await expect(page.getByText(/de 3$/)).toBeVisible();
   });
 
+  test('sin sesión no aparece «Ver en los apuntes» ni tras corregir ni en la revisión', async ({
+    page,
+  }) => {
+    // The E2E build has no Supabase: the private notes are never offered.
+    await startPractice(page, 'modulo=bd', 1);
+    await page.keyboard.press(String((await optionIndex(page, 'correct')) + 1));
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('Correcto.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Ver en los apuntes' })).toHaveCount(0);
+    await page
+      .getByRole('button', { name: /^Terminar/ })
+      .first()
+      .click();
+    await expect(page.getByRole('heading', { name: 'Resultado de la práctica' })).toBeVisible();
+    await page.locator('details summary').first().click();
+    await expect(page.locator('details[open]')).toHaveCount(1);
+    await expect(page.getByRole('button', { name: 'Ver en los apuntes' })).toHaveCount(0);
+  });
+
   test('sin dificultad o estado marcados no hay preguntas y se explica', async ({ page }) => {
     await page.goto('#/practica');
     for (const d of ['Básica', 'Media', 'Alta']) await page.getByLabel(d).uncheck();

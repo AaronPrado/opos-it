@@ -7,7 +7,14 @@ import {
   type RemoteQuestion,
   type RemoteReview,
 } from './syncLogic';
-import { NOTES_INDEX, parseNotesIndex } from '../domain/notes';
+import {
+  NOTES_INDEX,
+  QUESTION_NOTES,
+  parseNotesIndex,
+  parseQuestionNotes,
+  type QuestionNote,
+} from '../domain/notes';
+import { browserStorage } from './browserStorage';
 
 const URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -54,6 +61,21 @@ export async function signOut(): Promise<void> {
   const c = await client();
   await c?.auth.signOut();
   notesCache = null;
+  questionNotesCache = null;
+}
+
+/**
+ * Whether this browser keeps a Supabase session, read from the key supabase-js stores it under
+ * (sb-<project>-auth-token), without loading supabase-js. Used to skip optional downloads.
+ */
+export function hasStoredSession(): boolean {
+  if (!remoteConfigured) return false;
+  try {
+    const project = new globalThis.URL(URL!).hostname.split('.')[0];
+    return browserStorage.hasForeign(`sb-${project}-auth-token`);
+  } catch {
+    return false;
+  }
 }
 
 export interface SyncReport {
@@ -215,4 +237,41 @@ async function walkNotes(bucket: NotesBucket): Promise<string[]> {
     return nested.flat();
   };
   return walk('', 0);
+}
+
+/** Excerpts of the notes for each question, downloaded once per user and shared by callers. */
+let questionNotesCache: { email: string; promise: Promise<Map<string, QuestionNote[]>> } | null =
+  null;
+
+/**
+ * Downloads fragmentos.json from the notes bucket (the excerpts of the notes that explain each
+ * question). Without the file the result is empty; a failed download is retried next time.
+ */
+export async function loadQuestionNotes(): Promise<Map<string, QuestionNote[]>> {
+  const c = await client();
+  if (!c) throw new Error('Los apuntes necesitan Supabase configurado.');
+  const { data: session } = await c.auth.getSession();
+  const email = session.session?.user.email;
+  if (!email) throw new Error('Inicia sesión para ver los apuntes.');
+  if (questionNotesCache?.email === email) return questionNotesCache.promise;
+  const promise = (async () => {
+    const { data, error } = await c.storage.from(NOTES_BUCKET).download(QUESTION_NOTES);
+    if (!data) {
+      // A missing file just means there are no excerpts yet.
+      if (error && !/not.?found|404|400/i.test(`${error.name} ${error.message}`))
+        throw new Error(error.message);
+      return new Map<string, QuestionNote[]>();
+    }
+    try {
+      return parseQuestionNotes(JSON.parse(await data.text()));
+    } catch {
+      return new Map<string, QuestionNote[]>();
+    }
+  })();
+  const entry = { email, promise };
+  questionNotesCache = entry;
+  promise.catch(() => {
+    if (questionNotesCache === entry) questionNotesCache = null;
+  });
+  return promise;
 }

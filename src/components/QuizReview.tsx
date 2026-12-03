@@ -1,6 +1,7 @@
 import { InlineMarkdown, Markdown } from './Markdown';
 import { OPTION_LETTERS } from '../domain/presentation';
 import type { QuizState } from '../domain/quizSession';
+import { NotesExcerpt } from './quiz/NotesExcerpt';
 
 const CONFIDENCE_LABEL = { sure: 'Seguro', doubt: 'Dudo', guess: 'A ciegas' } as const;
 
@@ -57,6 +58,7 @@ export function QuizReview({ state }: { state: QuizState }) {
                 <Markdown className="border-t border-slate-200 pt-2 dark:border-slate-800">
                   {q.explanation}
                 </Markdown>
+                <NotesExcerpt questionId={q.id} />
               </div>
             </details>
           </li>

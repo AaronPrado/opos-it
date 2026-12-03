@@ -1,6 +1,7 @@
 import type { PresentedQuestion } from '../../domain/presentation';
 import { OPTION_LETTERS } from '../../domain/presentation';
 import { Markdown } from '../Markdown';
+import { NotesExcerpt } from './NotesExcerpt';
 
 const STYLE = {
   correct: {
@@ -36,6 +37,7 @@ export function AnswerFeedback({
         </span>
       </p>
       <Markdown className="text-slate-700 dark:text-slate-300">{q.explanation}</Markdown>
+      <NotesExcerpt questionId={q.id} />
     </section>
   );
 }

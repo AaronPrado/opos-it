@@ -21,6 +21,14 @@ export const browserStorage = {
       /* unavailable or full: the convenience is simply lost */
     }
   },
+  /** Whether a key written by a library (without the app prefix) exists. */
+  hasForeign(key: string): boolean {
+    try {
+      return localStorage.getItem(key) !== null;
+    } catch {
+      return false;
+    }
+  },
   remove(key: string): void {
     try {
       localStorage.removeItem(PREFIX + key);
