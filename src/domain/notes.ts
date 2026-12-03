@@ -76,7 +76,8 @@ export function noteTitle(path: string): string {
     .trim();
 }
 
-function isAi(path: string): boolean {
+/** Whether a PDF was written by AI (folder ia/ or "(IA)" in the name). */
+export function isAiNote(path: string): boolean {
   return folderOf(path).split('/')[0] === AI_FOLDER || /\(IA\)\.pdf$/i.test(path);
 }
 
@@ -97,7 +98,7 @@ export function groupNotes(
     list.push({
       path: f.path,
       title: titles.get(f.path) ?? noteTitle(f.path),
-      ai: isAi(f.path),
+      ai: isAiNote(f.path),
     });
     byFolder.set(folder, list);
   }
@@ -121,4 +122,105 @@ export function groupNotes(
       return { folder, moduleId, label, entries };
     })
     .sort((a, b) => rank(a) - rank(b) || collator.compare(a.folder, b.folder));
+}
+
+/** File in the bucket root with the excerpts of the notes that explain each question. */
+export const QUESTION_NOTES = 'fragmentos.json';
+/** An excerpt longer than this is no longer a fragment: the whole page is a click away. */
+export const EXCERPT_MAX_LENGTH = 900;
+/** At most this many excerpts per question. */
+export const EXCERPTS_PER_QUESTION = 2;
+
+/** Literal passage of a PDF page that explains the answer to a question. */
+export interface QuestionNote {
+  /** Storage key of the PDF in the bucket (ASCII), or the readable path in the source file. */
+  path: string;
+  /** 1-based page of the PDF. */
+  page: number;
+  excerpt: string;
+}
+
+function isQuestionNote(e: unknown): e is QuestionNote {
+  const n = e as Partial<QuestionNote> | null;
+  return (
+    !!n &&
+    typeof n.path === 'string' &&
+    n.path.trim() !== '' &&
+    Number.isInteger(n.page) &&
+    n.page! >= 1 &&
+    typeof n.excerpt === 'string' &&
+    n.excerpt.trim() !== '' &&
+    n.excerpt.length <= EXCERPT_MAX_LENGTH
+  );
+}
+
+/**
+ * Reads the excerpts file ({ version, fragments: { questionId: QuestionNote[] } }), keeping
+ * only the well-formed entries: a broken entry never hides the others.
+ */
+export function parseQuestionNotes(json: unknown): Map<string, QuestionNote[]> {
+  const fragments = (json as { fragments?: unknown } | null)?.fragments;
+  const result = new Map<string, QuestionNote[]>();
+  if (!fragments || typeof fragments !== 'object' || Array.isArray(fragments)) return result;
+  for (const [id, list] of Object.entries(fragments as Record<string, unknown>)) {
+    if (!Array.isArray(list)) continue;
+    const valid = list
+      .filter(isQuestionNote)
+      .slice(0, EXCERPTS_PER_QUESTION)
+      .map(({ path, page, excerpt }) => ({ path, page, excerpt: excerpt.trim() }));
+    if (valid.length) result.set(id, valid);
+  }
+  return result;
+}
+
+/**
+ * Checks the excerpts before uploading them: every question and PDF must exist, every page
+ * must be a positive integer (and within the PDF when its page count is known) and every
+ * excerpt must have text without being too long. Returns one message per problem.
+ */
+export function checkQuestionNotes(
+  fragments: unknown,
+  questionIds: ReadonlySet<string>,
+  pdfPaths: ReadonlySet<string> | ReadonlyMap<string, number>,
+): string[] {
+  if (!fragments || typeof fragments !== 'object' || Array.isArray(fragments))
+    return ['«fragments» debe ser un objeto con una lista por pregunta'];
+  const errors: string[] = [];
+  for (const [id, list] of Object.entries(fragments as Record<string, unknown>)) {
+    if (!questionIds.has(id)) errors.push(`${id}: la pregunta no existe`);
+    if (!Array.isArray(list) || list.length === 0) {
+      errors.push(`${id}: debe tener una lista con al menos un fragmento`);
+      continue;
+    }
+    if (list.length > EXCERPTS_PER_QUESTION)
+      errors.push(`${id}: tiene ${list.length} fragmentos (máximo ${EXCERPTS_PER_QUESTION})`);
+    list.forEach((raw: unknown, i) => {
+      const e = (raw ?? {}) as Partial<Record<keyof QuestionNote, unknown>>;
+      const where = `${id} [${i + 1}]`;
+      const path = typeof e.path === 'string' ? e.path : '';
+      if (!pdfPaths.has(path)) errors.push(`${where}: no existe el PDF «${path}»`);
+      const pages =
+        pdfPaths instanceof Map ? (pdfPaths.get(path) as number | undefined) : undefined;
+      if (
+        typeof e.page !== 'number' ||
+        !Number.isInteger(e.page) ||
+        e.page < 1 ||
+        (pages !== undefined && e.page > pages)
+      )
+        errors.push(`${where}: página no válida (${String(e.page)})`);
+      const excerpt = typeof e.excerpt === 'string' ? e.excerpt.trim() : '';
+      if (!excerpt) errors.push(`${where}: el fragmento está vacío`);
+      else if (excerpt.length > EXCERPT_MAX_LENGTH)
+        errors.push(
+          `${where}: el fragmento tiene ${excerpt.length} caracteres (máximo ${EXCERPT_MAX_LENGTH})`,
+        );
+    });
+  }
+  return errors;
+}
+
+/** Link to a page of a PDF: browsers' viewers read "#page=N" (some phone viewers ignore it). */
+export function pdfPageLink(url: string, page: number): string {
+  const base = url.replace(/#.*$/, '');
+  return `${base}#page=${Math.max(1, Math.trunc(page))}`;
 }
