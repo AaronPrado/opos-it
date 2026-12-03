@@ -117,8 +117,8 @@ src/features/                      pantallas
 
 - Publicada en GitHub Pages: https://aaronprado.github.io/opos-it/ (se despliega con cada push
   a `main`). El entorno `github-pages` permite desplegar desde `main`.
-- El trabajo se hace en `claude/hopeful-volta-t1ghtk`; para publicarlo, el usuario lo pasa a
-  `main` (`git checkout main && git pull origin claude/hopeful-volta-t1ghtk && git push`).
+- El trabajo se hace en la rama que asigna cada sesión; para publicarlo, el usuario la pasa a
+  `main` (`git checkout main && git pull origin <rama> && git push`).
 - Supabase configurado y funcionando: inicio de sesión, permisos y envío de revisiones probados
   por el usuario. Sin comprobar todavía la descarga en un segundo dispositivo (basta otro
   navegador o una ventana privada con el mismo correo). Los problemas de la puesta en marcha

@@ -9,14 +9,14 @@ preguntas importadas con Supabase (ver «Sincronización compartida»).
 
 ## Estado
 
-| Fase | Contenido                                                                      | Estado    |
-| ---- | ------------------------------------------------------------------------------ | --------- |
-| 1    | Base: modelo de datos, validación, temario, práctica por tema, persistencia    | Hecha     |
-| 2    | Lista de falladas y examen de errores, simulacro, repaso espaciado             | Pendiente |
-| 3    | Generadores de ejercicios                                                      | Pendiente |
-| 4    | Práctica de código (SQL, Java y C++ en modo papel)                             | Pendiente |
-| 5    | Estadísticas, plan, revisión de preguntas, importación y exportación, Supabase | Pendiente |
-| 6    | PWA, despliegue en GitHub Pages, psicotécnico                                  | Pendiente |
+| Fase | Contenido                                                                      | Estado |
+| ---- | ------------------------------------------------------------------------------ | ------ |
+| 1    | Base: modelo de datos, validación, temario, práctica por tema, persistencia    | Hecha  |
+| 2    | Lista de falladas y examen de errores, simulacro, repaso espaciado             | Hecha  |
+| 3    | Generadores de ejercicios                                                      | Hecha  |
+| 4    | Práctica de código (SQL, Java y C++ en modo papel)                             | Hecha  |
+| 5    | Estadísticas, plan, revisión de preguntas, importación y exportación, Supabase | Hecha  |
+| 6    | PWA, despliegue en GitHub Pages, psicotécnico                                  | Hecha  |
 
 ## Uso
 
@@ -201,7 +201,8 @@ serie y la explicación de los fallos. También están en **Ejercicios** para pr
 
 La aplicación es una PWA: desde el navegador del móvil, «Añadir a pantalla de inicio» (o
 «Instalar aplicación»). Después de la primera visita funciona sin conexión, incluida la práctica
-de SQL. Cuando se publica una versión nueva, se actualiza sola al volver a abrirla.
+de SQL. Cuando se publica una versión nueva, la aplicación no se recarga sola (podría cortar un
+simulacro): muestra un aviso y se actualiza al pulsar «Actualizar».
 
 ## Plan y estadísticas
 
