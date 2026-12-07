@@ -243,6 +243,162 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "sge-011",
+      "moduleId": "sge",
+      "topicId": "erp-crm",
+      "stem": "¿Qué ventaja tiene un ERP en modalidad SaaS (en la nube) frente a uno instalado en servidores propios (*on-premise*)?",
+      "options": [
+        "Control total sobre el código fuente y los servidores",
+        "No necesita conexión a Internet",
+        "Menor inversión inicial en infraestructura, porque el proveedor gestiona servidores, copias y actualizaciones",
+        "Los datos nunca salen de la empresa"
+      ],
+      "correct": 2,
+      "explanation": "En SaaS se paga una suscripción y el proveedor se encarga de la infraestructura y el mantenimiento. El control total, el funcionamiento sin Internet y la permanencia de los datos en la empresa son precisamente ventajas del modelo *on-premise*.",
+      "difficulty": 1,
+      "tags": [
+        "erp",
+        "implantacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "sge-012",
+      "moduleId": "sge",
+      "topicId": "erp-crm",
+      "stem": "En un ERP, ¿qué módulo gestiona las existencias y los movimientos de almacén?",
+      "options": [
+        "Contabilidad",
+        "Inventario o almacén",
+        "Recursos humanos",
+        "CRM"
+      ],
+      "correct": 1,
+      "explanation": "El módulo de inventario registra entradas, salidas, ubicaciones y valoración del *stock*. Contabilidad gestiona asientos y balances, recursos humanos se ocupa de empleados y nóminas, y el CRM de la relación con los clientes; todos comparten datos con el inventario dentro del ERP.",
+      "difficulty": 2,
+      "tags": [
+        "erp",
+        "modulos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "sge-013",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "¿Qué diferencia hay entre las ediciones Community y Enterprise de Odoo?",
+      "options": [
+        "Community es de código abierto (LGPL) y gratuita; Enterprise es de pago y añade módulos y servicios propietarios",
+        "Community solo funciona en Windows",
+        "Enterprise no permite personalizar módulos",
+        "Son iguales y solo cambia el logotipo"
+      ],
+      "correct": 0,
+      "explanation": "Odoo Community se publica con licencia LGPLv3; Enterprise se construye sobre ella con módulos adicionales (como algunas aplicaciones de contabilidad o de estudio), soporte y alojamiento. Ambas son multiplataforma y personalizables con módulos propios.",
+      "difficulty": 2,
+      "tags": [
+        "licencias"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "sge-014",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "En un modelo de Odoo, ¿qué tipo de campo relaciona muchos registros del modelo actual con un registro de otro modelo, como el cliente de un pedido?",
+      "options": [
+        "`fields.Many2one`",
+        "`fields.One2many`",
+        "`fields.Many2many`",
+        "`fields.Char`"
+      ],
+      "correct": 0,
+      "explanation": "`Many2one` se guarda como una clave foránea en la tabla del modelo. `One2many` es el lado inverso, que no tiene columna propia; `Many2many` usa una tabla intermedia y `Char` es un campo de texto.",
+      "difficulty": 2,
+      "tags": [
+        "orm",
+        "campos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "sge-015",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "En Odoo, ¿cómo se define un campo cuyo valor se calcula a partir de otros campos?",
+      "options": [
+        "Con un trigger en PostgreSQL",
+        "Escribiendo el cálculo en la vista XML",
+        "Con el parámetro `required=True`",
+        "Con el parámetro `compute` apuntando a un método decorado con `@api.depends` que indica los campos de los que depende"
+      ],
+      "correct": 3,
+      "explanation": "Un campo calculado declara `compute=\"_metodo\"` y `@api.depends(...)` indica cuándo recalcularlo; por defecto no se almacena, salvo que se añada `store=True`. No hace falta programar *triggers*, las vistas solo muestran campos y `required` solo obliga a rellenar el campo.",
+      "difficulty": 2,
+      "tags": [
+        "orm",
+        "computed"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "sge-016",
+      "moduleId": "sge",
+      "topicId": "odoo",
+      "stem": "En un módulo de Odoo, ¿qué fichero suele definir los permisos de lectura, escritura, creación y borrado de cada modelo por grupo?",
+      "options": [
+        "`__init__.py`",
+        "`views/menu.xml`",
+        "`security/ir.model.access.csv`",
+        "`static/description/index.html`"
+      ],
+      "correct": 2,
+      "explanation": "El fichero `ir.model.access.csv` contiene las listas de control de acceso (ACL) por modelo y grupo; las reglas de registro (`ir.rule`), que filtran filas, se definen en XML. `__init__.py` importa el código Python, los menús se declaran en XML de vistas y `static/description` es la presentación del módulo.",
+      "difficulty": 2,
+      "tags": [
+        "seguridad"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "sge-017",
+      "moduleId": "sge",
+      "topicId": "bi",
+      "stem": "¿Qué es un KPI en Business Intelligence?",
+      "options": [
+        "Un tipo de base de datos analítica",
+        "Un indicador clave de rendimiento que mide el grado de cumplimiento de un objetivo",
+        "Un proceso de carga de datos",
+        "Un lenguaje de consultas multidimensionales"
+      ],
+      "correct": 1,
+      "explanation": "Un KPI (*Key Performance Indicator*) es una métrica, como la tasa de conversión o el margen bruto, comparada con un objetivo, y suele mostrarse en cuadros de mando. No es una base de datos, la carga es el proceso ETL y el lenguaje multidimensional más conocido es MDX.",
+      "difficulty": 1,
+      "tags": [
+        "kpi"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "sge-018",
+      "moduleId": "sge",
+      "topicId": "bi",
+      "stem": "En un cubo OLAP, ¿qué operación pasa de datos resumidos a otros más detallados, por ejemplo de ventas por año a ventas por mes?",
+      "options": [
+        "*Roll-up*",
+        "*Drill-down*",
+        "*Slice*",
+        "*Pivot*"
+      ],
+      "correct": 1,
+      "explanation": "*Drill-down* baja en la jerarquía de una dimensión hacia más detalle; *roll-up* sube y agrega. *Slice* fija un valor de una dimensión para obtener un corte del cubo y *pivot* rota los ejes de presentación.",
+      "difficulty": 2,
+      "tags": [
+        "olap"
+      ],
+      "status": "unverified"
     }
   ]
 }

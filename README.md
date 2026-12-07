@@ -107,9 +107,10 @@ El contenido está en `content/code/`: `sql/schemas/*.sql`, `sql/exercises.json`
   mínimo 8) y valores por defecto del simulacro. Como no se conocen el número de preguntas, el
   tiempo ni la penalización, todo eso es configurable.
 
-El banco tiene 213 preguntas sin autoría. 179 están verificadas con los apuntes (`status:
-"verified"` con `review.by: "Apuntes"`); las otras 34 tratan temas del índice que los apuntes no
-cubren (complemento a dos, complejidad de algoritmos y detalles sueltos) y siguen sin verificar.
+El banco tiene 443 preguntas sin autoría. 179 están verificadas con los apuntes (`status:
+"verified"` con `review.by: "Apuntes"`). Sin verificar quedan 34 de la primera tanda, sobre temas
+del índice que los apuntes no cubren (complemento a dos, complejidad de algoritmos y detalles
+sueltos), y las 230 añadidas el 07/12/2026 en todos los módulos, que aún no se han contrastado.
 
 Antes de hacer commit de contenido:
 

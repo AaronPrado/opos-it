@@ -243,6 +243,254 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "desp-011",
+      "moduleId": "desp",
+      "topicId": "servidores-web",
+      "stem": "En Apache HTTP Server, ¿qué permiten los *virtual hosts*?",
+      "options": [
+        "Ejecutar Apache dentro de una máquina virtual",
+        "Servir varios sitios web distintos desde un mismo servidor, distinguidos por nombre de dominio, IP o puerto",
+        "Crear usuarios virtuales del sistema operativo",
+        "Balancear la carga entre varios servidores físicos"
+      ],
+      "correct": 1,
+      "explanation": "Con `<VirtualHost>` cada sitio tiene su `ServerName` y su `DocumentRoot`; los virtual hosts basados en nombre usan la cabecera `Host` de la petición. No tienen relación con la virtualización de máquinas ni con usuarios del sistema, y el balanceo de carga se hace con módulos como `mod_proxy_balancer`.",
+      "difficulty": 1,
+      "tags": [
+        "apache"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-012",
+      "moduleId": "desp",
+      "topicId": "servidores-web",
+      "stem": "¿Qué es un **proxy inverso** como Nginx delante de una aplicación?",
+      "options": [
+        "Un servidor que recibe las peticiones de los clientes y las reenvía a uno o varios servidores internos, y puede terminar TLS, servir estáticos o repartir la carga",
+        "Un servidor que usan los empleados para salir a Internet",
+        "Un cortafuegos que bloquea los puertos",
+        "Un servidor DNS secundario"
+      ],
+      "correct": 0,
+      "explanation": "El proxy inverso actúa en nombre de los servidores: los clientes solo ven al proxy. El que usan los clientes para salir a Internet es un proxy directo (*forward proxy*); un cortafuegos filtra tráfico y el DNS secundario replica zonas.",
+      "difficulty": 2,
+      "tags": [
+        "nginx",
+        "proxy"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-013",
+      "moduleId": "desp",
+      "topicId": "http",
+      "stem": "¿Qué indica un código de estado HTTP **301**?",
+      "options": [
+        "Que el recurso se ha movido de forma permanente a otra URL, indicada en la cabecera `Location`",
+        "Que el recurso no existe",
+        "Que la petición se ha procesado correctamente",
+        "Que el servidor ha tenido un error interno"
+      ],
+      "correct": 0,
+      "explanation": "301 es una redirección permanente (302 o 307 son temporales), y los buscadores actualizan la URL indexada. «No existe» es 404, la petición correcta es 200 y el error interno, 500.",
+      "difficulty": 1,
+      "tags": [
+        "codigos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-014",
+      "moduleId": "desp",
+      "topicId": "http",
+      "stem": "¿Qué garantiza a un navegador un certificado TLS emitido por una autoridad de certificación de confianza?",
+      "options": [
+        "Que la web no contiene malware",
+        "Que el servidor está en el país indicado",
+        "Que la conexión no usa cifrado",
+        "Que la clave pública del servidor pertenece realmente al dominio al que se conecta"
+      ],
+      "correct": 3,
+      "explanation": "La autoridad de certificación firma un certificado que vincula el dominio con su clave pública, y el navegador verifica la cadena hasta una raíz de confianza. No dice nada sobre el contenido de la web ni sobre su ubicación, y su objetivo es precisamente permitir la conexión cifrada.",
+      "difficulty": 2,
+      "tags": [
+        "certificados"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-015",
+      "moduleId": "desp",
+      "topicId": "http",
+      "stem": "¿Qué consigue la cabecera HTTP `Strict-Transport-Security` (HSTS)?",
+      "options": [
+        "Que la web no se pueda mostrar dentro de un iframe",
+        "Que el navegador no guarde la página en caché",
+        "Que el navegador use siempre HTTPS con ese dominio durante el tiempo indicado, aunque se escriba `http://`",
+        "Que solo se carguen scripts del mismo origen"
+      ],
+      "correct": 2,
+      "explanation": "HSTS impide que un atacante fuerce una conexión HTTP sin cifrar. Impedir los iframes es tarea de `X-Frame-Options` o `frame-ancestors`, la caché se controla con `Cache-Control` y el origen de los scripts con la política de seguridad de contenido (`Content-Security-Policy`).",
+      "difficulty": 2,
+      "tags": [
+        "hsts"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-016",
+      "moduleId": "desp",
+      "topicId": "servidores-app",
+      "stem": "¿Qué es Apache Tomcat?",
+      "options": [
+        "Un servidor de bases de datos",
+        "Un contenedor de servlets y JSP (implementación de Jakarta Servlet) para aplicaciones web Java",
+        "Un servidor web exclusivo para PHP",
+        "Un sistema de control de versiones"
+      ],
+      "correct": 1,
+      "explanation": "Tomcat ejecuta servlets y páginas JSP, y despliega aplicaciones empaquetadas como WAR; escucha por defecto en el puerto 8080. No es un SGBD ni un servidor para PHP (aunque puede servir ficheros estáticos), ni un sistema de control de versiones.",
+      "difficulty": 2,
+      "tags": [
+        "tomcat"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-017",
+      "moduleId": "desp",
+      "topicId": "dns",
+      "stem": "¿Qué tipo de registro DNS asocia un nombre de dominio con una dirección **IPv6**?",
+      "options": [
+        "A",
+        "AAAA",
+        "MX",
+        "PTR"
+      ],
+      "correct": 1,
+      "explanation": "El registro AAAA contiene una dirección IPv6 y el registro A una IPv4. MX indica los servidores de correo y PTR se usa en la resolución inversa, de dirección a nombre.",
+      "difficulty": 1,
+      "tags": [
+        "registros"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-018",
+      "moduleId": "desp",
+      "topicId": "dns",
+      "stem": "¿Qué hace un servidor DNS **recursivo** (por ejemplo, el de un proveedor de Internet) cuando recibe una consulta que no tiene en caché?",
+      "options": [
+        "Consulta en orden a los servidores raíz, a los del dominio de primer nivel y a los autoritativos hasta obtener la respuesta, y la guarda en caché",
+        "Responde siempre que el dominio no existe",
+        "Reenvía la consulta al cliente para que la resuelva él",
+        "Consulta solo el fichero hosts local"
+      ],
+      "correct": 0,
+      "explanation": "El resolutor recursivo hace el trabajo completo de resolución y guarda la respuesta durante su TTL. No responde que el dominio no existe sin comprobarlo, no devuelve el trabajo al cliente y el fichero `hosts` lo consulta el sistema operativo del cliente antes de preguntar al DNS.",
+      "difficulty": 2,
+      "tags": [
+        "resolucion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-019",
+      "moduleId": "desp",
+      "topicId": "ftp",
+      "stem": "En FTP, ¿qué diferencia hay entre el modo **activo** y el **pasivo**?",
+      "options": [
+        "En pasivo no se pueden subir ficheros",
+        "El modo activo cifra los datos y el pasivo no",
+        "En activo solo se usa una conexión",
+        "En activo el servidor abre la conexión de datos hacia el cliente; en pasivo la abre el cliente hacia un puerto que le indica el servidor, lo que funciona mejor con NAT y cortafuegos"
+      ],
+      "correct": 3,
+      "explanation": "FTP usa una conexión de control (puerto 21) y otra de datos. En modo activo el servidor se conecta desde su puerto 20 al cliente, algo que suelen bloquear los cortafuegos del cliente; en pasivo es el cliente quien inicia ambas conexiones. Ninguno de los dos cifra, ambos permiten subir y bajar y ambos usan dos conexiones.",
+      "difficulty": 2,
+      "tags": [
+        "modos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-020",
+      "moduleId": "desp",
+      "topicId": "contenedores",
+      "stem": "¿Para qué se usan los **volúmenes** en Docker?",
+      "options": [
+        "Para limitar la memoria del contenedor",
+        "Para exponer puertos al anfitrión",
+        "Para guardar datos de forma persistente fuera del ciclo de vida del contenedor, de modo que sobrevivan al borrarlo o recrearlo",
+        "Para construir imágenes más rápido"
+      ],
+      "correct": 2,
+      "explanation": "La capa de escritura de un contenedor se pierde al eliminarlo; los volúmenes (`-v datos:/var/lib/mysql`) mantienen los datos, por ejemplo los de una base de datos. La memoria se limita con `--memory`, los puertos se publican con `-p` y la velocidad de construcción depende de la caché de capas.",
+      "difficulty": 2,
+      "tags": [
+        "volumenes"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-021",
+      "moduleId": "desp",
+      "topicId": "contenedores",
+      "stem": "¿Para qué sirve Docker Compose?",
+      "options": [
+        "Para construir una única imagen a partir de un Dockerfile",
+        "Para orquestar contenedores en un clúster de cientos de nodos",
+        "Para definir y arrancar en un fichero YAML una aplicación formada por varios contenedores, con sus redes y volúmenes",
+        "Para convertir una máquina virtual en contenedor"
+      ],
+      "correct": 2,
+      "explanation": "Con `compose.yaml` (o `docker-compose.yml`) se describen servicios como la web y la base de datos y se levantan con `docker compose up`. Construir una imagen es `docker build`, los clústeres grandes se orquestan con Kubernetes y no existe una conversión directa de máquina virtual a contenedor.",
+      "difficulty": 2,
+      "tags": [
+        "compose"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-022",
+      "moduleId": "desp",
+      "topicId": "cicd",
+      "stem": "¿Qué diferencia hay entre **entrega continua** y **despliegue continuo**?",
+      "options": [
+        "Son sinónimos",
+        "En la entrega continua cada cambio queda listo para producción, pero el paso final es manual; en el despliegue continuo se publica en producción automáticamente si supera las pruebas",
+        "La entrega continua no ejecuta pruebas",
+        "El despliegue continuo solo se aplica a aplicaciones móviles"
+      ],
+      "correct": 1,
+      "explanation": "Ambas prácticas parten de la integración continua y automatizan la construcción y las pruebas; la diferencia es si la puesta en producción necesita una aprobación manual. Las dos ejecutan pruebas y se aplican a cualquier tipo de aplicación.",
+      "difficulty": 2,
+      "tags": [
+        "despliegue-continuo"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "desp-023",
+      "moduleId": "desp",
+      "topicId": "cicd",
+      "stem": "En GitHub Actions, ¿dónde se definen los flujos de trabajo (*workflows*)?",
+      "options": [
+        "En ficheros YAML dentro de `.github/workflows/` del repositorio",
+        "En el fichero `README.md`",
+        "En la configuración del servidor web",
+        "En un fichero `Makefile` en la raíz"
+      ],
+      "correct": 0,
+      "explanation": "Cada fichero YAML de `.github/workflows/` define disparadores (`on: push`…), trabajos y pasos. El README es documentación y la configuración del servidor web o un Makefile no los ejecuta GitHub Actions por sí mismos (aunque un paso puede llamar a `make`).",
+      "difficulty": 1,
+      "tags": [
+        "github-actions"
+      ],
+      "status": "unverified"
     }
   ]
 }

@@ -609,6 +609,596 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "bd-026",
+      "moduleId": "bd",
+      "topicId": "er",
+      "stem": "En un modelo E/R, un CLIENTE puede hacer muchos PEDIDOS y cada PEDIDO pertenece a un solo CLIENTE. ¿Qué tipo de relación es?",
+      "options": [
+        "1:N",
+        "1:1",
+        "N:M",
+        "Reflexiva"
+      ],
+      "correct": 0,
+      "explanation": "Cada cliente se asocia con varios pedidos y cada pedido con un único cliente: es una relación uno a muchos (1:N). Sería 1:1 si cada cliente tuviera un solo pedido, N:M si un pedido pudiera ser de varios clientes, y reflexiva si relacionara una entidad consigo misma.",
+      "difficulty": 1,
+      "tags": [
+        "cardinalidad"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-027",
+      "moduleId": "bd",
+      "topicId": "er",
+      "stem": "¿Qué es un **atributo derivado** en el modelo E/R?",
+      "options": [
+        "Un atributo cuyo valor se calcula a partir de otros, como la edad a partir de la fecha de nacimiento",
+        "Un atributo que puede tomar varios valores para la misma ocurrencia",
+        "Un atributo formado por varios subatributos, como la dirección",
+        "El atributo que identifica de forma única cada ocurrencia"
+      ],
+      "correct": 0,
+      "explanation": "Un atributo derivado no se almacena necesariamente, porque se obtiene de otros datos. El que toma varios valores es multivaluado, el formado por subatributos es compuesto y el que identifica cada ocurrencia es el identificador o clave.",
+      "difficulty": 1,
+      "tags": [
+        "atributos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-028",
+      "moduleId": "bd",
+      "topicId": "er",
+      "stem": "¿Cómo se modela en E/R que un EMPLEADO puede ser jefe de otros empleados?",
+      "options": [
+        "Con una entidad débil JEFE",
+        "Con un atributo multivaluado «subordinados»",
+        "Con una relación N:M entre EMPLEADO y DEPARTAMENTO",
+        "Con una relación reflexiva 1:N de EMPLEADO consigo misma, con los roles «jefe» y «subordinado»"
+      ],
+      "correct": 3,
+      "explanation": "Cuando ambas partes de la relación son la misma entidad se usa una relación reflexiva (o recursiva), y los roles distinguen el papel de cada extremo. Al pasar a tablas se convierte en una clave foránea `jefe_id` que referencia a la propia tabla. Una entidad débil, un atributo multivaluado o una relación con DEPARTAMENTO no expresan esa jerarquía.",
+      "difficulty": 2,
+      "tags": [
+        "reflexiva"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-029",
+      "moduleId": "bd",
+      "topicId": "er",
+      "stem": "En una jerarquía de generalización del modelo E/R extendido, ¿qué significa que sea **total y exclusiva** (disjunta)?",
+      "options": [
+        "Una ocurrencia puede pertenecer a varios subtipos a la vez",
+        "Puede haber ocurrencias del supertipo que no pertenezcan a ningún subtipo",
+        "Toda ocurrencia del supertipo pertenece a algún subtipo, y a uno solo",
+        "Los subtipos no heredan los atributos del supertipo"
+      ],
+      "correct": 2,
+      "explanation": "«Total» indica que no hay ocurrencias del supertipo fuera de los subtipos, y «exclusiva» que cada ocurrencia está en un único subtipo. Pertenecer a varios subtipos sería solapada, que haya ocurrencias sin subtipo sería parcial, y la herencia de atributos se da siempre.",
+      "difficulty": 2,
+      "tags": [
+        "generalizacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-030",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "¿Qué es una **clave candidata**?",
+      "options": [
+        "Cualquier atributo que admite valores nulos",
+        "Un conjunto mínimo de atributos que identifica de forma única cada tupla; la clave primaria se elige entre ellas",
+        "Un atributo que referencia la clave primaria de otra tabla",
+        "Un conjunto de atributos que identifica cada tupla aunque contenga atributos innecesarios"
+      ],
+      "correct": 1,
+      "explanation": "Las claves candidatas son superclaves mínimas: identifican cada tupla y no sobra ningún atributo. Una de ellas se elige como primaria y las demás quedan como alternativas. Referenciar otra tabla es propio de la clave foránea, y un conjunto con atributos innecesarios es una superclave no mínima.",
+      "difficulty": 1,
+      "tags": [
+        "claves"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-031",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "¿Qué establece la regla de **integridad de entidad** del modelo relacional?",
+      "options": [
+        "Toda clave foránea debe coincidir con una clave primaria existente o ser nula",
+        "Ningún atributo de la clave primaria puede tomar valor nulo",
+        "Todas las columnas deben tener un valor por defecto",
+        "No puede haber dos tablas con el mismo nombre"
+      ],
+      "correct": 1,
+      "explanation": "La integridad de entidad exige que la clave primaria sea única y no nula, porque identifica cada fila. La condición sobre las claves foráneas es la integridad referencial; los valores por defecto y los nombres de las tablas no forman parte de estas reglas.",
+      "difficulty": 2,
+      "tags": [
+        "integridad"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-032",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "Al pasar a tablas una relación **1:1** entre EMPLEADO y PUESTO_TRABAJO en la que ambos lados son obligatorios, ¿qué es lo más habitual?",
+      "options": [
+        "Propagar la clave de una entidad como clave foránea, única, en la tabla de la otra (o fusionar ambas tablas)",
+        "Crear siempre una tabla intermedia con las dos claves",
+        "Duplicar todos los atributos en ambas tablas",
+        "No se puede representar en el modelo relacional"
+      ],
+      "correct": 0,
+      "explanation": "En una 1:1 basta con una clave foránea con restricción `UNIQUE` en una de las tablas, y si la participación es total en ambos lados también pueden fusionarse en una sola tabla. La tabla intermedia es la solución típica de las N:M; duplicar atributos introduce redundancia.",
+      "difficulty": 2,
+      "tags": [
+        "paso-a-tablas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-033",
+      "moduleId": "bd",
+      "topicId": "relacional",
+      "stem": "En álgebra relacional, ¿qué hace la operación **proyección** (π)?",
+      "options": [
+        "Selecciona las filas que cumplen una condición",
+        "Combina las tuplas de dos relaciones que cumplen una condición",
+        "Devuelve las tuplas que están en una relación pero no en otra",
+        "Selecciona determinadas columnas de una relación y elimina las tuplas repetidas"
+      ],
+      "correct": 3,
+      "explanation": "La proyección equivale a elegir columnas (`SELECT DISTINCT col1, col2`). Filtrar filas es la selección (σ), combinar relaciones es el producto o la reunión (*join*) y quedarse con las tuplas de una que no están en otra es la diferencia.",
+      "difficulty": 2,
+      "tags": [
+        "algebra"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-034",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "¿Qué es una **dependencia funcional transitiva**?",
+      "options": [
+        "Cuando un atributo depende solo de una parte de la clave compuesta",
+        "Cuando un atributo determina varios valores de otro",
+        "Si A → B y B → C, sin que B → A, entonces C depende transitivamente de A",
+        "Cuando dos atributos se determinan mutuamente"
+      ],
+      "correct": 2,
+      "explanation": "La dependencia transitiva se produce a través de un atributo intermedio que no es clave; es la que elimina la 3FN. La dependencia de una parte de la clave es la parcial (2FN), la que asocia varios valores es una dependencia multivaluada (4FN) y la determinación mutua no tiene por qué ser transitiva.",
+      "difficulty": 2,
+      "tags": [
+        "dependencias"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-035",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "La tabla EMPLEADO(**dni**, nombre, cod_dpto, nombre_dpto) tiene la dependencia cod_dpto → nombre_dpto. ¿Cómo se lleva a 3FN?",
+      "options": [
+        "Añadiendo nombre_dpto a la clave primaria",
+        "Eliminando la columna cod_dpto",
+        "Separando DEPARTAMENTO(cod_dpto, nombre_dpto) y dejando EMPLEADO(dni, nombre, cod_dpto) con cod_dpto como clave foránea",
+        "Ya está en 3FN porque la clave es simple"
+      ],
+      "correct": 2,
+      "explanation": "nombre_dpto depende transitivamente de dni a través de cod_dpto, lo que viola la 3FN. Se descompone llevando la dependencia a su propia tabla y manteniendo cod_dpto como clave foránea. Ampliar la clave no elimina la redundancia, eliminar cod_dpto pierde información, y una clave simple garantiza la 2FN, pero no la 3FN.",
+      "difficulty": 2,
+      "tags": [
+        "3fn"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-036",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "¿Qué problema intenta evitar principalmente la normalización?",
+      "options": [
+        "La lentitud de todas las consultas",
+        "La redundancia y las anomalías de inserción, actualización y borrado",
+        "El uso de claves foráneas",
+        "La necesidad de índices"
+      ],
+      "correct": 1,
+      "explanation": "Una tabla mal normalizada repite datos, y eso provoca anomalías: no poder insertar un dato sin otro, tener que actualizar muchas filas o perder información al borrar. La normalización suele aumentar el número de JOIN, así que no acelera todas las consultas; y genera claves foráneas, no las evita.",
+      "difficulty": 1,
+      "tags": [
+        "anomalias"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-037",
+      "moduleId": "bd",
+      "topicId": "normalizacion",
+      "stem": "La relación R(Alumno, Asignatura, Profesor) tiene la clave {Alumno, Asignatura} y la dependencia Profesor → Asignatura (cada profesor imparte una sola asignatura). ¿En qué forma normal está?",
+      "options": [
+        "En 3FN, pero no en FNBC",
+        "En FNBC",
+        "Solo en 1FN",
+        "Solo en 2FN"
+      ],
+      "correct": 0,
+      "explanation": "Asignatura es un atributo primo (forma parte de una clave candidata), así que la dependencia Profesor → Asignatura no viola la 3FN. Pero Profesor no es superclave, así que no cumple la FNBC, que exige que todo determinante sea superclave. No hay dependencias parciales de atributos no primos, por lo que cumple la 2FN.",
+      "difficulty": 3,
+      "tags": [
+        "fnbc"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-038",
+      "moduleId": "bd",
+      "topicId": "sql-lenguajes",
+      "stem": "¿Qué sentencia SQL añade una columna a una tabla existente?",
+      "options": [
+        "`UPDATE TABLE clientes ADD telefono VARCHAR(15);`",
+        "`INSERT INTO clientes COLUMN telefono VARCHAR(15);`",
+        "`MODIFY clientes ADD telefono VARCHAR(15);`",
+        "`ALTER TABLE clientes ADD telefono VARCHAR(15);`"
+      ],
+      "correct": 3,
+      "explanation": "Los cambios en la estructura de una tabla se hacen con `ALTER TABLE`, que es DDL. `UPDATE` modifica datos de filas existentes, `INSERT` añade filas y `MODIFY` no es una sentencia independiente (en algunos SGBD es una cláusula de `ALTER TABLE` para cambiar una columna).",
+      "difficulty": 1,
+      "tags": [
+        "ddl"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-039",
+      "moduleId": "bd",
+      "topicId": "sql-lenguajes",
+      "stem": "¿Qué restricción SQL impide que una columna contenga valores repetidos, aunque admita NULL?",
+      "options": [
+        "`NOT NULL`",
+        "`CHECK`",
+        "`DEFAULT`",
+        "`UNIQUE`"
+      ],
+      "correct": 3,
+      "explanation": "`UNIQUE` garantiza que no haya dos filas con el mismo valor; la mayoría de los SGBD permite varios NULL porque NULL no es igual a NULL. `NOT NULL` prohíbe los nulos pero permite repetidos, `CHECK` valida una condición y `DEFAULT` asigna un valor cuando no se indica ninguno.",
+      "difficulty": 1,
+      "tags": [
+        "restricciones"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-040",
+      "moduleId": "bd",
+      "topicId": "sql-lenguajes",
+      "stem": "¿Qué sentencia retira a un usuario el permiso de borrar filas de la tabla *pedidos*?",
+      "options": [
+        "`DENY DELETE pedidos usuario;`",
+        "`DROP DELETE ON pedidos FOR usuario;`",
+        "`REVOKE DELETE ON pedidos FROM usuario;`",
+        "`GRANT NO DELETE ON pedidos TO usuario;`"
+      ],
+      "correct": 2,
+      "explanation": "El estándar SQL usa `GRANT` para conceder y `REVOKE … FROM` para retirar privilegios (DCL). `DENY` existe en SQL Server con otra sintaxis (`DENY DELETE ON pedidos TO usuario`), y las otras dos formas no son SQL válido.",
+      "difficulty": 2,
+      "tags": [
+        "dcl"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-041",
+      "moduleId": "bd",
+      "topicId": "sql-lenguajes",
+      "stem": "¿Qué ocurre al ejecutar `UPDATE empleados SET salario = salario * 1.1;` sin cláusula `WHERE`?",
+      "options": [
+        "Da error porque `WHERE` es obligatoria en un `UPDATE`",
+        "Se incrementa un 10 % el salario de todas las filas de la tabla",
+        "Solo se actualiza la primera fila",
+        "No se actualiza ninguna fila"
+      ],
+      "correct": 1,
+      "explanation": "Sin `WHERE`, `UPDATE` afecta a todas las filas, y lo mismo ocurre con `DELETE`. `WHERE` es opcional, por eso es fácil cometer este error; algunas herramientas tienen un modo seguro que lo impide, pero no es el comportamiento de SQL.",
+      "difficulty": 2,
+      "tags": [
+        "dml"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-042",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Qué filas devuelve un `INNER JOIN` entre dos tablas?",
+      "options": [
+        "Solo las combinaciones de filas que cumplen la condición de reunión en ambas tablas",
+        "Todas las filas de la tabla izquierda, con NULL si no hay coincidencia",
+        "Todas las filas de ambas tablas, coincidan o no",
+        "El producto cartesiano completo"
+      ],
+      "correct": 0,
+      "explanation": "`INNER JOIN` descarta las filas sin pareja. Mantener todas las de la izquierda es `LEFT JOIN`, mantener las de ambas es `FULL OUTER JOIN` y el producto cartesiano es `CROSS JOIN` (o un JOIN sin condición).",
+      "difficulty": 1,
+      "tags": [
+        "join"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-043",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Qué diferencia hay entre `UNION` y `UNION ALL`?",
+      "options": [
+        "`UNION` elimina las filas duplicadas del resultado; `UNION ALL` las conserva",
+        "`UNION ALL` elimina duplicados y `UNION` no",
+        "`UNION` exige el mismo número de columnas y `UNION ALL` no",
+        "`UNION ALL` combina columnas y `UNION` combina filas"
+      ],
+      "correct": 0,
+      "explanation": "`UNION` aplica un `DISTINCT` al resultado, lo que tiene un coste; `UNION ALL` simplemente concatena. Ambas exigen que las consultas tengan el mismo número de columnas con tipos compatibles, y ambas combinan filas, no columnas.",
+      "difficulty": 2,
+      "tags": [
+        "union"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-044",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Qué empleados devuelve esta consulta?\n\n```sql\nSELECT nombre FROM empleados\nWHERE salario > (SELECT AVG(salario) FROM empleados);\n```",
+      "options": [
+        "El empleado con el salario más alto",
+        "Los que cobran más que la media de su departamento",
+        "Da error porque una subconsulta no puede usar funciones de agregado",
+        "Los que cobran más que el salario medio de todos los empleados"
+      ],
+      "correct": 3,
+      "explanation": "La subconsulta escalar calcula una única media y se compara cada salario con ella. Para el máximo habría que comparar con `MAX`, y para la media del departamento haría falta una subconsulta correlacionada (`WHERE e2.dept = e.dept`). Las funciones de agregado se pueden usar sin problema dentro de subconsultas.",
+      "difficulty": 2,
+      "tags": [
+        "subconsultas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-045",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Cómo se seleccionan correctamente las filas cuyo *telefono* es nulo?",
+      "options": [
+        "`WHERE telefono = NULL`",
+        "`WHERE telefono == NULL`",
+        "`WHERE telefono IS NULL`",
+        "`WHERE telefono = ''`"
+      ],
+      "correct": 2,
+      "explanation": "Cualquier comparación con NULL mediante `=` da UNKNOWN, no verdadero, así que `= NULL` no devuelve ninguna fila; hay que usar `IS NULL`. `==` no es un operador de SQL estándar y la cadena vacía es un valor distinto de NULL (salvo en Oracle, que las trata igual).",
+      "difficulty": 2,
+      "tags": [
+        "null"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-046",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Qué devuelve esta consulta?\n\n```sql\nSELECT dept, COUNT(*) FROM empleados\nGROUP BY dept\nHAVING COUNT(*) > 5\nORDER BY 2 DESC;\n```",
+      "options": [
+        "Los 5 departamentos con más empleados",
+        "Los departamentos con más de 5 empleados y su número de empleados, de mayor a menor",
+        "Los empleados de los departamentos con más de 5 personas",
+        "Da error porque `ORDER BY` no admite un número"
+      ],
+      "correct": 1,
+      "explanation": "`GROUP BY` agrupa por departamento, `HAVING` filtra los grupos con más de 5 filas y `ORDER BY 2 DESC` ordena por la segunda columna del `SELECT`, el recuento. No limita a 5 resultados (eso sería `LIMIT` o `FETCH FIRST`), devuelve una fila por departamento y no por empleado, y ordenar por posición es válido.",
+      "difficulty": 2,
+      "tags": [
+        "group-by"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-047",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Qué clientes devuelve esta consulta?\n\n```sql\nSELECT c.nombre FROM clientes c\nWHERE NOT EXISTS (\n  SELECT 1 FROM pedidos p WHERE p.cliente_id = c.id\n);\n```",
+      "options": [
+        "Los clientes que tienen al menos un pedido",
+        "Los clientes que no tienen ningún pedido",
+        "Ninguno, porque `SELECT 1` no devuelve columnas de pedidos",
+        "Todos los clientes"
+      ],
+      "correct": 1,
+      "explanation": "La subconsulta correlacionada busca pedidos de cada cliente; `NOT EXISTS` es verdadero cuando no encuentra ninguno. Con `EXISTS` serían los que tienen pedidos. Lo que se seleccione en la subconsulta da igual: `EXISTS` solo comprueba si devuelve alguna fila.",
+      "difficulty": 3,
+      "tags": [
+        "subconsultas",
+        "exists"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-048",
+      "moduleId": "bd",
+      "topicId": "consultas",
+      "stem": "¿Qué nombres selecciona `WHERE nombre LIKE '_a%'`?",
+      "options": [
+        "Los que tienen una «a» como segundo carácter",
+        "Los que empiezan por «a»",
+        "Los que contienen una «a» en cualquier posición",
+        "Los que terminan en «a»"
+      ],
+      "correct": 0,
+      "explanation": "En `LIKE`, `_` representa exactamente un carácter y `%` cualquier secuencia, incluida la vacía. `'_a%'` exige un carácter cualquiera seguido de «a». Empezar por «a» sería `'a%'`, contenerla `'%a%'` y terminar en ella `'%a'`.",
+      "difficulty": 2,
+      "tags": [
+        "like"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-049",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "En las propiedades ACID, ¿qué garantiza la **atomicidad**?",
+      "options": [
+        "Que los cambios confirmados sobreviven a un fallo del sistema",
+        "Que las transacciones concurrentes no interfieren entre sí",
+        "Que la base de datos pasa de un estado válido a otro válido",
+        "Que la transacción se ejecuta completa o no se ejecuta en absoluto"
+      ],
+      "correct": 3,
+      "explanation": "Atomicidad significa «todo o nada»: si algo falla, se deshacen todos los cambios. La persistencia de los cambios confirmados es la durabilidad, la no interferencia es el aislamiento y el paso entre estados válidos es la consistencia.",
+      "difficulty": 1,
+      "tags": [
+        "acid"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-050",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "¿Para qué sirve `SAVEPOINT` dentro de una transacción?",
+      "options": [
+        "Para confirmar parcialmente los cambios hechos hasta ese punto",
+        "Para hacer una copia de seguridad de la base de datos",
+        "Para marcar un punto al que se puede volver con `ROLLBACK TO` sin deshacer toda la transacción",
+        "Para bloquear la tabla hasta el final de la transacción"
+      ],
+      "correct": 2,
+      "explanation": "Un punto de guardado permite deshacer solo los cambios posteriores a él; la transacción sigue abierta. No confirma nada (eso solo lo hace `COMMIT`), no es una copia de seguridad y no bloquea tablas.",
+      "difficulty": 2,
+      "tags": [
+        "savepoint"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-051",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "¿Qué anomalía de concurrencia evita el nivel `REPEATABLE READ` y no evita `READ COMMITTED`?",
+      "options": [
+        "La lectura sucia",
+        "La pérdida de cambios confirmados tras un fallo",
+        "La lectura no repetible: leer dos veces la misma fila y obtener valores distintos",
+        "El interbloqueo"
+      ],
+      "correct": 2,
+      "explanation": "Con `READ COMMITTED` otra transacción puede modificar y confirmar una fila entre dos lecturas; `REPEATABLE READ` lo impide. La lectura sucia ya la evita `READ COMMITTED`, la pérdida tras un fallo depende de la durabilidad y los interbloqueos pueden darse en cualquier nivel con bloqueos.",
+      "difficulty": 2,
+      "tags": [
+        "aislamiento"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-052",
+      "moduleId": "bd",
+      "topicId": "transacciones",
+      "stem": "¿En qué caso es **menos** útil crear un índice?",
+      "options": [
+        "En una columna usada con frecuencia en condiciones `WHERE` de una tabla grande",
+        "En una columna con muy pocos valores distintos, como un campo booleano, en una tabla que se modifica mucho",
+        "En una clave foránea usada en JOIN",
+        "En una columna por la que se ordenan a menudo los resultados"
+      ],
+      "correct": 1,
+      "explanation": "Un índice sobre una columna poco selectiva apenas reduce las filas que hay que leer, y además ralentiza cada inserción y actualización. Los índices sobre columnas de filtro, claves foráneas y columnas de ordenación son los casos típicos en los que sí compensan.",
+      "difficulty": 2,
+      "tags": [
+        "indices"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-053",
+      "moduleId": "bd",
+      "topicId": "programacion-bd",
+      "stem": "¿Qué diferencia hay entre un trigger `BEFORE` y uno `AFTER`?",
+      "options": [
+        "`BEFORE` se ejecuta antes de aplicar el cambio y puede modificar o validar los valores nuevos; `AFTER` se ejecuta cuando el cambio ya se ha hecho",
+        "`BEFORE` solo sirve para `INSERT` y `AFTER` solo para `DELETE`",
+        "`AFTER` se ejecuta tras el `COMMIT` de la transacción",
+        "No hay diferencia, es solo una convención de nombres"
+      ],
+      "correct": 0,
+      "explanation": "Un trigger `BEFORE` es el lugar para validar o ajustar `NEW` antes de escribir; uno `AFTER` es adecuado para auditoría o para actualizar otras tablas. Ambos pueden definirse para `INSERT`, `UPDATE` y `DELETE`, y los dos se ejecutan dentro de la transacción, no después del `COMMIT`.",
+      "difficulty": 2,
+      "tags": [
+        "triggers"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-054",
+      "moduleId": "bd",
+      "topicId": "programacion-bd",
+      "stem": "En programación de bases de datos (PL/SQL, PL/pgSQL, procedimientos de MySQL), ¿para qué sirve un **cursor**?",
+      "options": [
+        "Para crear un índice temporal",
+        "Para bloquear una tabla durante la transacción",
+        "Para definir el tipo de dato de una variable",
+        "Para recorrer fila a fila el resultado de una consulta"
+      ],
+      "correct": 3,
+      "explanation": "Un cursor se declara sobre una consulta, se abre y se va leyendo (`FETCH`) fila a fila hasta que no quedan más. No crea índices, no es un mecanismo de bloqueo y no define tipos (aunque en PL/SQL `%ROWTYPE` puede basarse en un cursor).",
+      "difficulty": 2,
+      "tags": [
+        "cursores"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-055",
+      "moduleId": "bd",
+      "topicId": "nosql",
+      "stem": "¿Qué tipo de base de datos NoSQL es Redis?",
+      "options": [
+        "Orientada a grafos",
+        "Documental",
+        "Columnar",
+        "Clave-valor"
+      ],
+      "correct": 3,
+      "explanation": "Redis guarda pares clave-valor en memoria, con valores que pueden ser cadenas, listas, conjuntos o hashes. Neo4j es un ejemplo de base de datos de grafos, MongoDB de documental y Cassandra de columnar.",
+      "difficulty": 1,
+      "tags": [
+        "tipos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "bd-056",
+      "moduleId": "bd",
+      "topicId": "nosql",
+      "stem": "Según el teorema CAP, ante una partición de red, ¿qué debe elegir un sistema distribuido?",
+      "options": [
+        "Entre rendimiento y seguridad",
+        "Entre escalado vertical y horizontal",
+        "Entre consistencia y disponibilidad",
+        "Entre SQL y NoSQL"
+      ],
+      "correct": 2,
+      "explanation": "CAP establece que un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones; como las particiones son inevitables, hay que priorizar consistencia o disponibilidad. Las demás parejas no forman parte del teorema.",
+      "difficulty": 2,
+      "tags": [
+        "cap"
+      ],
+      "status": "unverified"
     }
   ]
 }

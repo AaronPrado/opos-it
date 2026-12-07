@@ -243,6 +243,273 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "dwes-011",
+      "moduleId": "dwes",
+      "topicId": "arquitectura",
+      "stem": "En la arquitectura cliente-servidor web, ¿qué significa que HTTP sea un protocolo **sin estado**?",
+      "options": [
+        "Que el servidor no guarda nunca datos en la base de datos",
+        "Cada petición es independiente y el servidor no recuerda las anteriores por sí mismo; para mantener el estado se usan cookies o sesiones",
+        "Que las respuestas no llevan código de estado",
+        "Que la conexión TCP se mantiene siempre abierta"
+      ],
+      "correct": 1,
+      "explanation": "HTTP no relaciona una petición con otra; las aplicaciones identifican al usuario con cookies, sesiones o *tokens*. El servidor sí puede guardar datos, todas las respuestas llevan un código de estado, y mantener la conexión abierta (*keep-alive*) no hace que el protocolo tenga estado.",
+      "difficulty": 1,
+      "tags": [
+        "http"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-012",
+      "moduleId": "dwes",
+      "topicId": "arquitectura",
+      "stem": "¿Por qué no se deben enviar contraseñas en un formulario con `method=\"get\"`?",
+      "options": [
+        "Porque GET no permite enviar datos",
+        "Porque los datos viajan en la URL y quedan en el historial, los registros del servidor y la cabecera Referer",
+        "Porque GET cifra los datos de forma débil",
+        "Porque GET solo admite números"
+      ],
+      "correct": 1,
+      "explanation": "Con GET los parámetros forman parte de la URL (`?clave=...`), que se guarda y se muestra en muchos sitios. POST los envía en el cuerpo de la petición; en ambos casos hace falta HTTPS para que viajen cifrados. GET sí envía datos, no cifra nada y admite texto.",
+      "difficulty": 2,
+      "tags": [
+        "get",
+        "post"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-013",
+      "moduleId": "dwes",
+      "topicId": "php",
+      "stem": "En PHP, ¿cómo se lee el campo `email` de un formulario enviado con `method=\"post\"`?",
+      "options": [
+        "`$_POST['email']`",
+        "`$_GET['email']`",
+        "`$_SESSION['email']`",
+        "`$email` directamente"
+      ],
+      "correct": 0,
+      "explanation": "Los datos del cuerpo de una petición POST están en la superglobal `$_POST`. `$_GET` contiene los parámetros de la URL, `$_SESSION` los datos de sesión guardados en el servidor, y la creación automática de variables (`register_globals`) se eliminó en PHP 5.4 por insegura.",
+      "difficulty": 1,
+      "tags": [
+        "superglobales"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-014",
+      "moduleId": "dwes",
+      "topicId": "php",
+      "stem": "En PHP, ¿qué diferencia hay entre `==` y `===`?",
+      "options": [
+        "`==` compara también el tipo",
+        "`===` solo sirve para cadenas",
+        "No hay diferencia",
+        "`===` compara valor y tipo sin conversiones; `==` convierte los tipos antes de comparar"
+      ],
+      "correct": 3,
+      "explanation": "`1 == \"1\"` es verdadero porque se convierten los tipos, pero `1 === \"1\"` es falso porque uno es entero y otro cadena. Por eso se recomienda `===` para evitar sorpresas, por ejemplo al comprobar el resultado de `strpos`, que puede devolver 0 o `false`.",
+      "difficulty": 2,
+      "tags": [
+        "comparacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-015",
+      "moduleId": "dwes",
+      "topicId": "php",
+      "stem": "¿Qué diferencia hay entre `include` y `require` en PHP?",
+      "options": [
+        "`include` solo carga clases",
+        "`require` carga el fichero una sola vez",
+        "Si el fichero no existe, `require` provoca un error fatal y detiene el script; `include` emite un aviso y continúa",
+        "No hay diferencia"
+      ],
+      "correct": 2,
+      "explanation": "Ambas insertan y ejecutan el fichero; cambian en cómo reaccionan si falta: `require` es para ficheros imprescindibles. Cargar el fichero una sola vez es lo que hacen `require_once` e `include_once`, y ninguna está limitada a clases.",
+      "difficulty": 2,
+      "tags": [
+        "include"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-016",
+      "moduleId": "dwes",
+      "topicId": "php",
+      "stem": "¿Qué muestra este código PHP?\n\n```php\n$a = [\"x\" => 1, \"y\" => 2];\n$a[\"z\"] = 3;\necho count($a) . \" \" . $a[\"y\"];\n```",
+      "options": [
+        "`2 2`",
+        "`3 1`",
+        "`3 2`",
+        "Un error, porque las claves deben ser numéricas"
+      ],
+      "correct": 2,
+      "explanation": "Los arrays de PHP son asociativos: admiten claves de texto, y asignar a una clave nueva añade un elemento. Tras añadir «z» hay 3 elementos y la clave «y» sigue valiendo 2.",
+      "difficulty": 2,
+      "tags": [
+        "arrays"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-017",
+      "moduleId": "dwes",
+      "topicId": "pdo",
+      "stem": "Con PDO, ¿cómo se ejecutan dos sentencias dentro de una transacción?",
+      "options": [
+        "Basta con ejecutarlas seguidas",
+        "`$pdo->beginTransaction()`, ejecutar las sentencias y `$pdo->commit()`, o `$pdo->rollBack()` si se produce una excepción",
+        "Con `$pdo->setAutoCommit(true)`",
+        "Con `$pdo->transaction()` y un array de sentencias"
+      ],
+      "correct": 1,
+      "explanation": "`beginTransaction` desactiva la confirmación automática hasta `commit` o `rollBack`; lo habitual es envolverlo en un `try-catch`. Ejecutarlas seguidas confirma cada una por separado, y los otros dos métodos no existen en PDO.",
+      "difficulty": 2,
+      "tags": [
+        "transacciones"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-018",
+      "moduleId": "dwes",
+      "topicId": "pdo",
+      "stem": "¿Qué consigue `$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)`?",
+      "options": [
+        "Que los errores de base de datos lancen excepciones `PDOException`, que se pueden capturar con `try-catch`",
+        "Que se oculten todos los errores",
+        "Que los errores se escriban en un fichero de registro automáticamente",
+        "Que se cierre la conexión al producirse un error"
+      ],
+      "correct": 0,
+      "explanation": "Con el modo de excepciones los errores no pasan inadvertidos; desde PHP 8 es el valor por defecto. `ERRMODE_SILENT` solo los deja disponibles en `errorInfo()`. El modo de errores no escribe registros ni cierra la conexión.",
+      "difficulty": 2,
+      "tags": [
+        "errores"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-019",
+      "moduleId": "dwes",
+      "topicId": "mvc",
+      "stem": "En el patrón MVC, ¿qué responsabilidad tiene el **modelo**?",
+      "options": [
+        "Mostrar la interfaz al usuario",
+        "Recibir las peticiones y decidir qué vista mostrar",
+        "Definir los estilos CSS",
+        "Gestionar los datos y la lógica de negocio, incluido el acceso a la base de datos"
+      ],
+      "correct": 3,
+      "explanation": "El modelo encapsula los datos y las reglas de negocio, independientemente de cómo se muestren. La presentación es responsabilidad de la vista, la recepción de peticiones y la coordinación son del controlador, y los estilos forman parte de la vista.",
+      "difficulty": 1,
+      "tags": [
+        "modelo"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-020",
+      "moduleId": "dwes",
+      "topicId": "rest",
+      "stem": "En una API REST, ¿qué método HTTP se usa normalmente para modificar **parcialmente** un recurso?",
+      "options": [
+        "`PUT`",
+        "`POST`",
+        "`GET`",
+        "`PATCH`"
+      ],
+      "correct": 3,
+      "explanation": "`PATCH` aplica cambios parciales; `PUT` sustituye el recurso completo con la representación enviada. `POST` suele crear recursos y `GET` los consulta sin modificarlos.",
+      "difficulty": 2,
+      "tags": [
+        "verbos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-021",
+      "moduleId": "dwes",
+      "topicId": "rest",
+      "stem": "¿Qué diferencia hay entre los códigos de estado HTTP **401** y **403**?",
+      "options": [
+        "401 es «no encontrado» y 403 «error del servidor»",
+        "403 significa que hay que iniciar sesión y 401 que el recurso no existe",
+        "401 indica que falta autenticación o no es válida; 403 que el usuario está identificado pero no tiene permiso",
+        "Son equivalentes"
+      ],
+      "correct": 2,
+      "explanation": "401 (*Unauthorized*, en realidad «no autenticado») pide credenciales válidas; 403 (*Forbidden*) se devuelve cuando, aun sabiendo quién es el usuario, no tiene acceso. «No encontrado» es 404 y los errores del servidor son 5xx.",
+      "difficulty": 2,
+      "tags": [
+        "codigos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-022",
+      "moduleId": "dwes",
+      "topicId": "rest",
+      "stem": "¿Qué es un JWT (JSON Web Token) usado en la autenticación de una API?",
+      "options": [
+        "Un fichero de configuración de la API",
+        "Un *token* firmado que contiene datos (*claims*) del usuario y que el servidor puede verificar sin consultar una sesión",
+        "Un formato de cifrado de contraseñas",
+        "Una cookie que solo contiene el identificador de sesión"
+      ],
+      "correct": 1,
+      "explanation": "Un JWT tiene cabecera, carga útil y firma, codificadas en Base64URL; la firma garantiza que no se ha alterado, pero la carga no está cifrada, así que no debe contener secretos. No es configuración, no sirve para guardar contraseñas y, a diferencia de una sesión, lleva la información en el propio *token*.",
+      "difficulty": 2,
+      "tags": [
+        "jwt"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-023",
+      "moduleId": "dwes",
+      "topicId": "seguridad",
+      "stem": "¿Qué ataque se mitiga con un *token* anti-CSRF incluido en los formularios?",
+      "options": [
+        "Que una web maliciosa haga que el navegador del usuario envíe peticiones a otra en la que tiene sesión iniciada, sin que lo sepa",
+        "La inyección SQL",
+        "El robo de contraseñas por fuerza bruta",
+        "La denegación de servicio"
+      ],
+      "correct": 0,
+      "explanation": "En CSRF el navegador adjunta automáticamente las cookies de sesión; el *token* aleatorio, que la web atacante no puede conocer, demuestra que el formulario procede del sitio legítimo. También ayuda el atributo `SameSite` de las cookies. La inyección SQL se evita con consultas preparadas y la fuerza bruta con límites de intentos.",
+      "difficulty": 2,
+      "tags": [
+        "csrf"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwes-024",
+      "moduleId": "dwes",
+      "topicId": "seguridad",
+      "stem": "¿Qué efecto tiene marcar una cookie de sesión como `HttpOnly`?",
+      "options": [
+        "Que JavaScript no puede leerla con `document.cookie`, lo que dificulta su robo mediante XSS",
+        "Que solo se envía por HTTPS",
+        "Que caduca al cerrar el navegador",
+        "Que solo se envía a peticiones del mismo sitio"
+      ],
+      "correct": 0,
+      "explanation": "`HttpOnly` oculta la cookie al código de la página. Enviarla solo por HTTPS es el atributo `Secure`, la caducidad depende de `Expires` o `Max-Age`, y limitarla al mismo sitio es `SameSite`.",
+      "difficulty": 2,
+      "tags": [
+        "cookies"
+      ],
+      "status": "unverified"
     }
   ]
 }

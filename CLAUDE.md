@@ -144,6 +144,10 @@ src/features/                      pantallas
   valida). Desde una sesión en la nube, Node necesita `NODE_USE_ENV_PROXY=1` para usar el proxy.
 - Acciones de GitHub actualizadas a las versiones con Node.js 24 (checkout, setup-node y
   upload-artifact v7, upload-pages-artifact y deploy-pages v5).
-- Pendiente: revisar las 34 preguntas sin verificar (se hará con el uso normal).
+- Banco ampliado a 443 preguntas (07/12/2026): 230 nuevas, repartidas por todos los módulos con
+  más peso en SI, BD y Programación, todas `unverified` y sin fragmento en `fragmentos.json`. Los
+  fragmentos de código Java y JavaScript se comprobaron ejecutándolos.
+- Pendiente: revisar las 264 preguntas sin verificar (contrastar las nuevas con los apuntes y
+  añadir sus fragmentos; el resto, con el uso normal).
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
   dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).

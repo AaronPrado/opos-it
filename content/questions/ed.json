@@ -495,6 +495,428 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "ed-022",
+      "moduleId": "ed",
+      "topicId": "metodologias",
+      "stem": "En Scrum, ¿qué evento sirve para inspeccionar el incremento con las partes interesadas al final del Sprint?",
+      "options": [
+        "La *Sprint Retrospective*",
+        "La *Daily Scrum*",
+        "La *Sprint Planning*",
+        "La *Sprint Review*"
+      ],
+      "correct": 3,
+      "explanation": "En la *Sprint Review* el equipo muestra lo conseguido a los interesados y se adapta el *Product Backlog*. La retrospectiva analiza cómo ha trabajado el equipo, la *Daily Scrum* sincroniza el trabajo del día y la *Sprint Planning* define el objetivo y el trabajo del Sprint.",
+      "difficulty": 1,
+      "tags": [
+        "scrum"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-023",
+      "moduleId": "ed",
+      "topicId": "metodologias",
+      "stem": "¿Cuál de estas prácticas es característica de la Programación Extrema (XP)?",
+      "options": [
+        "Las fases secuenciales con documentación exhaustiva",
+        "El análisis de riesgos en cada vuelta de una espiral",
+        "La programación en parejas",
+        "Los diagramas de Gantt como herramienta principal de seguimiento"
+      ],
+      "correct": 2,
+      "explanation": "XP propone programación en parejas, desarrollo guiado por pruebas, integración continua, entregas pequeñas y refactorización. Las fases secuenciales documentadas son propias de la cascada, el análisis de riesgos por vueltas es el modelo en espiral de Boehm y los diagramas de Gantt pertenecen a la gestión de proyectos tradicional.",
+      "difficulty": 2,
+      "tags": [
+        "xp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-024",
+      "moduleId": "ed",
+      "topicId": "metodologias",
+      "stem": "¿Qué rasgo distingue al modelo de ciclo de vida **en espiral**?",
+      "options": [
+        "Que no admite volver a fases anteriores",
+        "El análisis de riesgos explícito en cada iteración",
+        "Que prescinde de la planificación",
+        "Que solo sirve para proyectos muy pequeños"
+      ],
+      "correct": 1,
+      "explanation": "El modelo en espiral de Boehm repite ciclos de planificación, análisis de riesgos, ingeniería y evaluación, y el análisis de riesgos es su aportación característica. No volver atrás es la rigidez de la cascada, sí planifica en cada vuelta y está pensado para proyectos grandes y con riesgo.",
+      "difficulty": 2,
+      "tags": [
+        "espiral"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-025",
+      "moduleId": "ed",
+      "topicId": "metodologias",
+      "stem": "¿Qué caracteriza a **Kanban** como método de trabajo?",
+      "options": [
+        "Trabajar en iteraciones de duración fija con roles definidos",
+        "Visualizar el flujo en un tablero y limitar el trabajo en curso (WIP) de cada columna",
+        "Programar siempre en parejas",
+        "Documentar todos los requisitos antes de empezar"
+      ],
+      "correct": 1,
+      "explanation": "Kanban se basa en un tablero con columnas por estado y límites WIP que evitan acumular tareas a medio hacer; el flujo es continuo, sin iteraciones obligatorias. Las iteraciones fijas y los roles son de Scrum, la programación en parejas es de XP y documentarlo todo al principio corresponde a la cascada.",
+      "difficulty": 1,
+      "tags": [
+        "kanban"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-026",
+      "moduleId": "ed",
+      "topicId": "ides",
+      "stem": "¿Qué diferencia hay entre un lenguaje **compilado** y uno **interpretado**?",
+      "options": [
+        "El compilado se traduce entero a código máquina antes de ejecutarse; el interpretado se traduce y ejecuta instrucción a instrucción en tiempo de ejecución",
+        "El interpretado siempre es más rápido",
+        "El compilado no necesita sistema operativo",
+        "No hay diferencia en la forma de ejecutarse"
+      ],
+      "correct": 0,
+      "explanation": "El compilador genera un ejecutable que después corre sin él; el intérprete lee y ejecuta el código cada vez. Por eso el código compilado suele ser más rápido, no más lento. Ambos se ejecutan sobre un sistema operativo, salvo casos especiales. Java combina las dos cosas: compila a *bytecode* que la JVM interpreta y compila en tiempo de ejecución (JIT).",
+      "difficulty": 1,
+      "tags": [
+        "compilacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-027",
+      "moduleId": "ed",
+      "topicId": "ides",
+      "stem": "¿Qué fichero describe un proyecto Maven, con sus dependencias y su configuración de construcción?",
+      "options": [
+        "`build.gradle`",
+        "`package.json`",
+        "`MANIFEST.MF`",
+        "`pom.xml`"
+      ],
+      "correct": 3,
+      "explanation": "Maven usa el POM (*Project Object Model*) en `pom.xml`. `build.gradle` es de Gradle, `package.json` es de los proyectos Node.js y `MANIFEST.MF` es el manifiesto dentro de un JAR.",
+      "difficulty": 2,
+      "tags": [
+        "maven"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-028",
+      "moduleId": "ed",
+      "topicId": "ides",
+      "stem": "¿Qué es un **punto de ruptura condicional** en un depurador?",
+      "options": [
+        "Un punto de ruptura que se elimina tras detenerse una vez",
+        "Una instrucción `if` que se añade al código para depurar",
+        "Un punto de ruptura que solo detiene la ejecución cuando se cumple una expresión, por ejemplo `i == 50`",
+        "Un punto en el que el programa termina con error"
+      ],
+      "correct": 2,
+      "explanation": "Los puntos de ruptura condicionales evitan detenerse en cada iteración de un bucle: el depurador evalúa la condición y solo para si es verdadera. El que se borra tras usarse es temporal, añadir un `if` modifica el código y no es una función del depurador, y no tiene nada que ver con errores.",
+      "difficulty": 2,
+      "tags": [
+        "depuracion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-029",
+      "moduleId": "ed",
+      "topicId": "git",
+      "stem": "¿Qué hace `git add fichero.txt`?",
+      "options": [
+        "Crea un commit con el fichero",
+        "Sube el fichero al repositorio remoto",
+        "Añade los cambios del fichero al área de preparación (*staging*) para el próximo commit",
+        "Crea el fichero vacío"
+      ],
+      "correct": 2,
+      "explanation": "`git add` prepara los cambios; después `git commit` los registra en el historial local y `git push` los envía al remoto. `git add` no crea ficheros.",
+      "difficulty": 1,
+      "tags": [
+        "comandos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-030",
+      "moduleId": "ed",
+      "topicId": "git",
+      "stem": "¿Qué ocurre al hacer `git merge` cuando las dos ramas han modificado las mismas líneas de un fichero de forma distinta?",
+      "options": [
+        "Git se queda automáticamente con la versión de la rama actual",
+        "Se produce un conflicto que hay que resolver a mano antes de completar el commit de fusión",
+        "Git se queda automáticamente con la versión más reciente",
+        "La fusión se cancela y se borra la rama"
+      ],
+      "correct": 1,
+      "explanation": "Git marca el conflicto con `<<<<<<<`, `=======` y `>>>>>>>`; hay que editar el fichero, marcarlo como resuelto con `git add` y completar la fusión con `git commit`. No elige automáticamente ninguna versión (salvo que se le pida con estrategias como `-X ours`), y no borra ramas.",
+      "difficulty": 2,
+      "tags": [
+        "merge"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-031",
+      "moduleId": "ed",
+      "topicId": "git",
+      "stem": "¿Qué diferencia hay entre `git revert` y `git reset --hard`?",
+      "options": [
+        "`revert` crea un commit nuevo que deshace otro, sin reescribir el historial; `reset --hard` mueve la rama a otro commit y descarta los cambios posteriores",
+        "`revert` borra el commit del historial y `reset` crea uno nuevo",
+        "Ambos son equivalentes",
+        "`reset --hard` solo afecta al repositorio remoto"
+      ],
+      "correct": 0,
+      "explanation": "`git revert` es seguro en ramas compartidas porque añade historia en lugar de quitarla. `git reset --hard` reescribe la rama local y descarta los cambios del directorio de trabajo, por lo que no conviene usarlo sobre commits ya publicados. Ninguno de los dos actúa directamente sobre el remoto.",
+      "difficulty": 2,
+      "tags": [
+        "reset",
+        "revert"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-032",
+      "moduleId": "ed",
+      "topicId": "git",
+      "stem": "¿Para qué sirve el fichero `.gitignore`?",
+      "options": [
+        "Para borrar ficheros del historial",
+        "Para impedir que otros usuarios clonen el repositorio",
+        "Para ignorar los conflictos durante una fusión",
+        "Para indicar qué ficheros no rastreados debe ignorar Git, como binarios compilados o dependencias"
+      ],
+      "correct": 3,
+      "explanation": "`.gitignore` contiene patrones de ficheros que Git no debe proponer añadir. No afecta a ficheros que ya están versionados (habría que quitarlos con `git rm --cached`), no reescribe el historial ni controla permisos, y no tiene relación con los conflictos.",
+      "difficulty": 1,
+      "tags": [
+        "gitignore"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-033",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "¿Qué verifican las **pruebas de integración**?",
+      "options": [
+        "Que cada método funciona aislado",
+        "Que el sistema satisface al cliente final",
+        "El rendimiento bajo carga",
+        "Que varios módulos o componentes funcionan correctamente juntos"
+      ],
+      "correct": 3,
+      "explanation": "Las pruebas de integración comprueban las interfaces e interacciones entre componentes. Probar cada unidad aislada es la prueba unitaria, la conformidad del cliente es la prueba de aceptación y el comportamiento bajo carga es una prueba de rendimiento o de carga.",
+      "difficulty": 1,
+      "tags": [
+        "niveles"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-034",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "En JUnit 5, ¿cómo se comprueba que un método lanza una excepción concreta?",
+      "options": [
+        "`assertEquals(IllegalArgumentException.class, metodo(-1));`",
+        "`@Test(expected = IllegalArgumentException.class)`",
+        "`assertThrows(IllegalArgumentException.class, () -> metodo(-1));`",
+        "`assertTrue(metodo(-1) instanceof Exception);`"
+      ],
+      "correct": 2,
+      "explanation": "`assertThrows` ejecuta la lambda, comprueba el tipo de la excepción y la devuelve para inspeccionarla. `@Test(expected = …)` era la forma de JUnit 4 y no existe en JUnit 5; las otras dos opciones llamarían al método, que lanzaría la excepción y haría fallar el test.",
+      "difficulty": 2,
+      "tags": [
+        "junit"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-035",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "Un campo «edad» acepta enteros entre 18 y 65. Según la técnica de **clases de equivalencia**, ¿cuántas clases se identifican como mínimo?",
+      "options": [
+        "Dos: válida y no válida",
+        "Tres: una válida (18 a 65) y dos no válidas (menor que 18 y mayor que 65)",
+        "Una por cada valor posible",
+        "Cuatro: los dos límites y dos valores intermedios"
+      ],
+      "correct": 1,
+      "explanation": "Para un rango se define una clase válida y dos no válidas, una por debajo y otra por encima, y se prueba un representante de cada una (también podrían añadirse clases para valores no numéricos). Probar cada valor sería exhaustivo, y centrarse en los límites es la técnica de valores límite.",
+      "difficulty": 2,
+      "tags": [
+        "clases-equivalencia"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-036",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "¿Cuál es el ciclo del desarrollo guiado por pruebas (TDD)?",
+      "options": [
+        "Escribir una prueba que falle, escribir el código mínimo para que pase y refactorizar (rojo, verde, refactorizar)",
+        "Escribir todo el código y después todas las pruebas",
+        "Escribir las pruebas solo cuando aparece un error",
+        "Probar manualmente antes de cada entrega"
+      ],
+      "correct": 0,
+      "explanation": "En TDD la prueba va antes que el código: primero falla (rojo), luego se hace pasar con la implementación mínima (verde) y después se mejora el diseño sin romperla. Escribir las pruebas al final, solo ante errores o manualmente no es TDD.",
+      "difficulty": 2,
+      "tags": [
+        "tdd"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-037",
+      "moduleId": "ed",
+      "topicId": "pruebas",
+      "stem": "En pruebas unitarias, ¿para qué se usa un objeto simulado (*mock*), por ejemplo con Mockito?",
+      "options": [
+        "Para sustituir una dependencia (una base de datos, un servicio remoto…) y aislar el código que se prueba",
+        "Para medir la cobertura de código",
+        "Para generar datos de prueba aleatorios",
+        "Para ejecutar las pruebas en paralelo"
+      ],
+      "correct": 0,
+      "explanation": "Un *mock* imita una dependencia con respuestas programadas y permite verificar cómo se ha usado, de modo que la prueba no depende de sistemas externos. La cobertura la miden herramientas como JaCoCo, y generar datos aleatorios o paralelizar son cuestiones distintas.",
+      "difficulty": 2,
+      "tags": [
+        "mocks"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-038",
+      "moduleId": "ed",
+      "topicId": "refactorizacion",
+      "stem": "¿Qué refactorización corresponde al mal olor «método demasiado largo»?",
+      "options": [
+        "Renombrar la clase",
+        "Añadir comentarios a cada línea",
+        "Convertir el método en estático",
+        "Extraer método: mover un fragmento con sentido propio a un método nuevo con un nombre descriptivo"
+      ],
+      "correct": 3,
+      "explanation": "Extraer método divide el código en piezas con nombre, más legibles y reutilizables. Renombrar la clase no reduce el método, los comentarios no resuelven el problema de estructura y convertirlo en estático tampoco lo acorta.",
+      "difficulty": 2,
+      "tags": [
+        "code-smells"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-039",
+      "moduleId": "ed",
+      "topicId": "refactorizacion",
+      "stem": "¿Qué es el mal olor de código llamado **código duplicado** y cómo se suele corregir?",
+      "options": [
+        "Dos variables con el mismo nombre en ámbitos distintos",
+        "Un método con demasiados parámetros",
+        "La misma lógica repetida en varios sitios; se extrae a un método o clase común",
+        "Una clase que usa demasiado los datos de otra"
+      ],
+      "correct": 2,
+      "explanation": "El código duplicado obliga a cambiar lo mismo en varios lugares y es fuente de errores; se corrige extrayendo la parte común. Muchos parámetros es la «lista larga de parámetros» y usar demasiado los datos de otra clase es la «envidia de características» (*feature envy*).",
+      "difficulty": 2,
+      "tags": [
+        "code-smells"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-040",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de clases UML, ¿qué significan los símbolos `+`, `-` y `#` delante de un atributo?",
+      "options": [
+        "Atributo obligatorio, opcional y derivado",
+        "Visibilidad pública, privada y protegida",
+        "Atributo estático, de instancia y constante",
+        "Tipo numérico, cadena y booleano"
+      ],
+      "correct": 1,
+      "explanation": "UML indica la visibilidad con `+` (pública), `-` (privada), `#` (protegida) y `~` (de paquete). Lo estático se representa subrayado y lo derivado con una barra `/`.",
+      "difficulty": 1,
+      "tags": [
+        "clases"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-041",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En un diagrama de clases, ¿cómo se representa que una clase **implementa** una interfaz?",
+      "options": [
+        "Con una línea continua acabada en un triángulo hueco",
+        "Con una línea discontinua acabada en un triángulo hueco (realización)",
+        "Con una línea con un rombo hueco",
+        "Con una flecha discontinua abierta"
+      ],
+      "correct": 1,
+      "explanation": "La realización se dibuja con línea discontinua y triángulo hueco. La línea continua con triángulo es la generalización (herencia entre clases), el rombo hueco es la agregación y la flecha discontinua abierta es una dependencia.",
+      "difficulty": 2,
+      "tags": [
+        "clases",
+        "herencia"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-042",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "En una asociación entre PEDIDO y LINEA_PEDIDO, ¿qué indica la multiplicidad `1..*` en el extremo de LINEA_PEDIDO?",
+      "options": [
+        "Que cada pedido tiene al menos una línea y puede tener muchas",
+        "Que cada pedido tiene exactamente una línea",
+        "Que un pedido puede no tener líneas",
+        "Que cada línea pertenece a varios pedidos"
+      ],
+      "correct": 0,
+      "explanation": "La multiplicidad indica cuántos objetos del extremo donde se escribe se relacionan con un objeto del otro: `1..*` significa «uno o más». Exactamente uno sería `1`, «puede no tener» sería `0..*` (o `*`), y lo que corresponde a cada línea se escribe en el extremo de PEDIDO.",
+      "difficulty": 2,
+      "tags": [
+        "clases",
+        "multiplicidad"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ed-043",
+      "moduleId": "ed",
+      "topicId": "uml",
+      "stem": "¿Qué diagrama UML muestra los nodos físicos (servidores, dispositivos) y los artefactos de software desplegados en ellos?",
+      "options": [
+        "El diagrama de componentes",
+        "El diagrama de paquetes",
+        "El diagrama de casos de uso",
+        "El diagrama de despliegue"
+      ],
+      "correct": 3,
+      "explanation": "El diagrama de despliegue representa la arquitectura física: nodos, artefactos y conexiones. El de componentes muestra piezas de software y sus interfaces, el de paquetes la organización lógica en espacios de nombres y el de casos de uso la funcionalidad vista por los actores.",
+      "difficulty": 1,
+      "tags": [
+        "componentes",
+        "despliegue"
+      ],
+      "status": "unverified"
     }
   ]
 }

@@ -341,6 +341,257 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "di-016",
+      "moduleId": "di",
+      "topicId": "componentes-eventos",
+      "stem": "En Swing, ¿qué componente permite al usuario elegir una opción de una lista desplegable?",
+      "options": [
+        "`JCheckBox`",
+        "`JTextArea`",
+        "`JLabel`",
+        "`JComboBox`"
+      ],
+      "correct": 3,
+      "explanation": "`JComboBox` muestra una lista desplegable de la que se elige un elemento. `JCheckBox` es una casilla de verificación, `JTextArea` un área de texto de varias líneas y `JLabel` una etiqueta no editable.",
+      "difficulty": 1,
+      "tags": [
+        "swing"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-017",
+      "moduleId": "di",
+      "topicId": "componentes-eventos",
+      "stem": "En Swing/AWT, ¿para qué sirven las clases adaptadoras como `MouseAdapter` o `WindowAdapter`?",
+      "options": [
+        "Convierten eventos de ratón en eventos de teclado",
+        "Adaptan componentes de AWT para que funcionen en JavaFX",
+        "Ajustan el tamaño de los componentes a la ventana",
+        "Implementan la interfaz de escucha con métodos vacíos para que solo haya que sobrescribir los que interesan"
+      ],
+      "correct": 3,
+      "explanation": "`MouseListener` tiene cinco métodos; heredando de `MouseAdapter` basta con sobrescribir, por ejemplo, `mouseClicked`. No convierten tipos de eventos, no sirven de puente con JavaFX y el tamaño de los componentes lo gestionan los *layout managers*.",
+      "difficulty": 2,
+      "tags": [
+        "eventos",
+        "adaptadores"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-018",
+      "moduleId": "di",
+      "topicId": "componentes-eventos",
+      "stem": "En JavaFX, ¿qué relación hay entre `Stage`, `Scene` y los nodos?",
+      "options": [
+        "La `Scene` contiene varios `Stage`",
+        "Los nodos contienen a la `Scene`",
+        "El `Stage` es la ventana, contiene una `Scene` y la escena contiene el grafo de nodos (controles y contenedores)",
+        "`Stage` y `Scene` son sinónimos"
+      ],
+      "correct": 2,
+      "explanation": "JavaFX usa la metáfora del teatro: el escenario (`Stage`) es la ventana, la escena (`Scene`) es el contenido que se muestra en ella y su nodo raíz encabeza el grafo de escena con los controles y los contenedores.",
+      "difficulty": 2,
+      "tags": [
+        "javafx"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-019",
+      "moduleId": "di",
+      "topicId": "componentes-eventos",
+      "stem": "En JavaFX, ¿qué permite el *binding* de propiedades, por ejemplo `etiqueta.textProperty().bind(campo.textProperty())`?",
+      "options": [
+        "Copiar el texto una sola vez",
+        "Que la etiqueta se actualice automáticamente cada vez que cambia el texto del campo",
+        "Que el campo se actualice al cambiar la etiqueta",
+        "Asociar un evento de clic a la etiqueta"
+      ],
+      "correct": 1,
+      "explanation": "`bind` crea una dependencia unidireccional: la propiedad destino sigue siempre a la de origen. Copiar una vez sería `setText(campo.getText())`; la sincronización en ambos sentidos se hace con `bindBidirectional`, y los eventos de clic se gestionan con manejadores, no con *bindings*.",
+      "difficulty": 2,
+      "tags": [
+        "javafx",
+        "propiedades"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-020",
+      "moduleId": "di",
+      "topicId": "diseno-gui",
+      "stem": "¿Qué *layout manager* de Swing coloca los componentes en una cuadrícula de filas y columnas del mismo tamaño?",
+      "options": [
+        "`GridLayout`",
+        "`FlowLayout`",
+        "`BorderLayout`",
+        "`BoxLayout`"
+      ],
+      "correct": 0,
+      "explanation": "`GridLayout` divide el contenedor en celdas iguales. `FlowLayout` coloca los componentes uno tras otro como el texto de una línea, `BorderLayout` usa cinco regiones y `BoxLayout` los apila en una sola fila o columna. Para cuadrículas con celdas de distinto tamaño se usa `GridBagLayout`.",
+      "difficulty": 1,
+      "tags": [
+        "layouts"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-021",
+      "moduleId": "di",
+      "topicId": "diseno-gui",
+      "stem": "¿Qué contenedor de JavaFX coloca sus hijos en una única columna vertical?",
+      "options": [
+        "`VBox`",
+        "`HBox`",
+        "`GridPane`",
+        "`StackPane`"
+      ],
+      "correct": 0,
+      "explanation": "`VBox` apila los nodos verticalmente y `HBox` los coloca en horizontal. `GridPane` usa filas y columnas y `StackPane` superpone los nodos unos sobre otros.",
+      "difficulty": 2,
+      "tags": [
+        "javafx",
+        "layouts"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-022",
+      "moduleId": "di",
+      "topicId": "usabilidad",
+      "stem": "Que los botones de «Aceptar» y «Cancelar» estén siempre en la misma posición y con el mismo estilo en toda la aplicación aplica la heurística de Nielsen de…",
+      "options": [
+        "Prevención de errores",
+        "Flexibilidad y eficiencia de uso",
+        "Ayuda y documentación",
+        "Consistencia y estándares"
+      ],
+      "correct": 3,
+      "explanation": "Mantener la misma apariencia y comportamiento en toda la aplicación, y seguir las convenciones de la plataforma, es la heurística de consistencia y estándares. La prevención de errores busca evitar que el usuario se equivoque, la flexibilidad ofrece atajos a los expertos y la ayuda se refiere a la documentación.",
+      "difficulty": 1,
+      "tags": [
+        "heuristicas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-023",
+      "moduleId": "di",
+      "topicId": "usabilidad",
+      "stem": "Pedir confirmación antes de borrar un registro de forma irreversible es un ejemplo de la heurística de…",
+      "options": [
+        "Visibilidad del estado del sistema",
+        "Reconocer mejor que recordar",
+        "Prevención de errores",
+        "Diseño estético y minimalista"
+      ],
+      "correct": 2,
+      "explanation": "Evitar que una acción grave se ejecute por descuido es prevención de errores. La visibilidad del estado informa de lo que ocurre (por ejemplo, con barras de progreso), «reconocer mejor que recordar» evita que el usuario tenga que memorizar información y el diseño minimalista elimina lo irrelevante.",
+      "difficulty": 2,
+      "tags": [
+        "heuristicas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-024",
+      "moduleId": "di",
+      "topicId": "informes",
+      "stem": "En JasperReports, ¿qué fichero se carga en tiempo de ejecución para rellenar el informe con datos?",
+      "options": [
+        "El `.jrxml` sin compilar, siempre",
+        "El `.jasper`, que es el diseño `.jrxml` compilado",
+        "Un fichero `.class` generado por el programador",
+        "Un `.pdf` de plantilla"
+      ],
+      "correct": 1,
+      "explanation": "El diseño en XML (`.jrxml`) se compila a `.jasper`, que es el que usa `JasperFillManager` junto con los datos para generar un `JasperPrint`, exportable a PDF, HTML o Excel. También puede compilarse el `.jrxml` en tiempo de ejecución, pero lo habitual es distribuir el `.jasper`; no es un `.class` ni parte de un PDF.",
+      "difficulty": 2,
+      "tags": [
+        "jasper"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-025",
+      "moduleId": "di",
+      "topicId": "informes",
+      "stem": "En un generador de informes, ¿cuándo conviene usar un **subinforme**?",
+      "options": [
+        "Para dividir un informe largo en varias páginas",
+        "Para incluir dentro de cada registro datos relacionados de otra consulta, como las líneas de cada factura",
+        "Para cambiar el tamaño del papel",
+        "Para exportar el informe a PDF"
+      ],
+      "correct": 1,
+      "explanation": "Un subinforme es un informe incrustado que recibe parámetros del principal, típico en relaciones maestro-detalle. La paginación es automática, el tamaño de papel es una propiedad del informe y la exportación no requiere subinformes.",
+      "difficulty": 2,
+      "tags": [
+        "informes",
+        "subinformes"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-026",
+      "moduleId": "di",
+      "topicId": "documentacion",
+      "stem": "¿Qué etiqueta de Javadoc describe el valor que devuelve un método?",
+      "options": [
+        "`@return`",
+        "`@param`",
+        "`@see`",
+        "`@since`"
+      ],
+      "correct": 0,
+      "explanation": "`@return` documenta el valor devuelto. `@param` describe cada parámetro, `@see` añade una referencia a otro elemento y `@since` indica la versión en que apareció.",
+      "difficulty": 1,
+      "tags": [
+        "javadoc"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-027",
+      "moduleId": "di",
+      "topicId": "distribucion",
+      "stem": "¿Qué ventaja tiene distribuir una aplicación de escritorio Java con una imagen de ejecución propia (`jlink` y `jpackage`)?",
+      "options": [
+        "El código queda cifrado y no se puede descompilar",
+        "Funciona en cualquier sistema operativo con un único instalador",
+        "La aplicación pasa a ser una aplicación web",
+        "El usuario no necesita tener instalado Java, porque el instalador incluye un entorno reducido con los módulos necesarios"
+      ],
+      "correct": 3,
+      "explanation": "`jlink` crea un entorno de ejecución con solo los módulos necesarios y `jpackage` lo empaqueta con la aplicación en un instalador nativo. No cifra el código, cada instalador es específico de un sistema operativo (`.msi`, `.deb`, `.dmg`…) y la aplicación sigue siendo de escritorio.",
+      "difficulty": 2,
+      "tags": [
+        "instaladores"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "di-028",
+      "moduleId": "di",
+      "topicId": "pruebas",
+      "stem": "¿Qué pruebas comprueban que la interfaz es fácil de usar observando a usuarios reales mientras realizan tareas?",
+      "options": [
+        "Las pruebas unitarias",
+        "Las pruebas de carga",
+        "Las pruebas de usabilidad",
+        "Las pruebas de regresión"
+      ],
+      "correct": 2,
+      "explanation": "En una prueba de usabilidad, usuarios representativos realizan tareas mientras se mide el éxito, el tiempo y los errores, y se recogen sus impresiones. Las pruebas unitarias verifican código aislado, las de carga el rendimiento y las de regresión que los cambios no rompen lo que ya funcionaba.",
+      "difficulty": 2,
+      "tags": [
+        "tipos"
+      ],
+      "status": "unverified"
     }
   ]
 }

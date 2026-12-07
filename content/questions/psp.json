@@ -352,6 +352,333 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "psp-016",
+      "moduleId": "psp",
+      "topicId": "procesos-hilos",
+      "stem": "En Java, ¿en qué estado está un hilo justo después de crear el objeto `Thread` y antes de llamar a `start()`?",
+      "options": [
+        "`RUNNABLE`",
+        "`BLOCKED`",
+        "`TERMINATED`",
+        "`NEW`"
+      ],
+      "correct": 3,
+      "explanation": "`Thread.getState()` devuelve `NEW` hasta que se llama a `start()`; entonces pasa a `RUNNABLE`. `BLOCKED` es esperar un monitor, y `TERMINATED` corresponde a un hilo que ya ha terminado su `run()`.",
+      "difficulty": 1,
+      "tags": [
+        "estados"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-017",
+      "moduleId": "psp",
+      "topicId": "procesos-hilos",
+      "stem": "¿Cuáles son las dos formas clásicas de definir la tarea de un hilo en Java?",
+      "options": [
+        "Implementar `Serializable` o `Cloneable`",
+        "Usar `synchronized` o `volatile`",
+        "Extender `Thread` y sobrescribir `run()`, o implementar `Runnable` y pasarlo al constructor de `Thread`",
+        "Llamar a `main()` desde otro método o usar `System.exit()`"
+      ],
+      "correct": 2,
+      "explanation": "Se puede heredar de `Thread` o implementar `Runnable` (preferible, porque deja libre la herencia y separa la tarea del hilo); también existe `Callable` para tareas que devuelven un resultado. `Serializable` y `Cloneable` no tienen relación con los hilos, y `synchronized` y `volatile` sirven para sincronizar.",
+      "difficulty": 1,
+      "tags": [
+        "creacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-018",
+      "moduleId": "psp",
+      "topicId": "procesos-hilos",
+      "stem": "¿Qué hace `t.join()` cuando lo llama el hilo principal?",
+      "options": [
+        "Une los dos hilos en uno solo",
+        "El hilo principal espera a que termine el hilo `t`",
+        "Arranca el hilo `t`",
+        "Interrumpe el hilo `t`"
+      ],
+      "correct": 1,
+      "explanation": "`join` bloquea al hilo que lo llama hasta que `t` finaliza (o hasta que pase el tiempo máximo, si se indica). No fusiona hilos, el arranque se hace con `start()` y la interrupción con `interrupt()`.",
+      "difficulty": 2,
+      "tags": [
+        "join"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-019",
+      "moduleId": "psp",
+      "topicId": "procesos-hilos",
+      "stem": "Tras lanzar un proceso con `Process p = new ProcessBuilder(\"ls\").start();`, ¿cómo se leen desde Java los datos que escribe en su salida estándar?",
+      "options": [
+        "Con `p.getInputStream()`",
+        "Con `p.getOutputStream()`",
+        "Con `System.in`",
+        "Con `p.waitFor()`"
+      ],
+      "correct": 0,
+      "explanation": "La salida del proceso hijo es una entrada para el padre, de ahí el nombre `getInputStream()`. `getOutputStream()` sirve para escribir en la entrada estándar del hijo, `System.in` es la entrada del propio programa Java y `waitFor()` espera a que termine y devuelve su código de salida.",
+      "difficulty": 2,
+      "tags": [
+        "procesos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-020",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "¿Qué clase de `java.util.concurrent.atomic` permite que varios hilos incrementen un contador de forma segura sin `synchronized`?",
+      "options": [
+        "`AtomicInteger`, con `incrementAndGet()`",
+        "`Integer`",
+        "`volatile int`",
+        "`ThreadLocal<Integer>`"
+      ],
+      "correct": 0,
+      "explanation": "`AtomicInteger` usa operaciones atómicas del procesador (comparar e intercambiar) para que la lectura, el incremento y la escritura sean indivisibles. `Integer` es inmutable y no es atómico, `volatile` garantiza visibilidad pero no atomicidad, y `ThreadLocal` da una copia a cada hilo, así que no habría un contador compartido.",
+      "difficulty": 2,
+      "tags": [
+        "atomic"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-021",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "¿Qué diferencia hay entre `Runnable` y `Callable` en Java?",
+      "options": [
+        "`Runnable` devuelve un resultado y `Callable` no",
+        "`Callable` solo se usa con la clase `Thread`",
+        "Son idénticas",
+        "`Callable` devuelve un resultado y puede lanzar excepciones comprobadas; `Runnable` no devuelve nada"
+      ],
+      "correct": 3,
+      "explanation": "`Callable<V>` define `V call() throws Exception`; al enviarla a un `ExecutorService` se obtiene un `Future<V>` del que se lee el resultado con `get()`. `Runnable` define `void run()` sin excepciones comprobadas. `Thread` solo acepta `Runnable`; `Callable` se usa con ejecutores.",
+      "difficulty": 2,
+      "tags": [
+        "callable",
+        "future"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-022",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "¿Para qué sirve un `Semaphore` inicializado con 3 permisos?",
+      "options": [
+        "Para que el recurso solo se use 3 veces en total",
+        "Para crear 3 hilos",
+        "Para que como máximo 3 hilos accedan a la vez a un recurso",
+        "Para que 3 hilos se esperen mutuamente en un punto"
+      ],
+      "correct": 2,
+      "explanation": "Cada `acquire()` consume un permiso y bloquea si no quedan; `release()` lo devuelve. Con 3 permisos hasta tres hilos pueden estar dentro a la vez. Los permisos se recuperan, así que no es un límite de usos totales; no crea hilos, y esperarse mutuamente es la función de `CyclicBarrier` o `CountDownLatch`.",
+      "difficulty": 2,
+      "tags": [
+        "semaforos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-023",
+      "moduleId": "psp",
+      "topicId": "concurrencia",
+      "stem": "En el problema productor-consumidor con un monitor, ¿por qué se recomienda comprobar la condición con `while` y no con `if` antes de llamar a `wait()`?",
+      "options": [
+        "Porque `wait()` solo funciona dentro de un `while`",
+        "Porque el hilo puede despertar sin que la condición se cumpla (despertares espurios u otro hilo que se adelanta), y hay que volver a comprobarla",
+        "Porque con `if` se produce siempre un interbloqueo",
+        "Por estilo, no tiene efecto práctico"
+      ],
+      "correct": 1,
+      "explanation": "Tras `notify` o `notifyAll`, otro hilo puede consumir el elemento antes que el despertado, y la JVM permite despertares espurios. El `while` vuelve a evaluar la condición y, si no se cumple, espera de nuevo. `wait()` funciona en cualquier bloque `synchronized` sobre el objeto, y el `if` no causa interbloqueos, sino estados incorrectos.",
+      "difficulty": 2,
+      "tags": [
+        "wait-notify"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-024",
+      "moduleId": "psp",
+      "topicId": "problemas",
+      "stem": "¿Qué es la **inanición** (*starvation*) en programación concurrente?",
+      "options": [
+        "Que dos hilos se bloquean esperándose mutuamente",
+        "Que un hilo no consigue nunca el recurso que necesita porque otros se lo adelantan continuamente",
+        "Que el programa se queda sin memoria",
+        "Que un hilo termina antes de tiempo"
+      ],
+      "correct": 1,
+      "explanation": "En la inanición el hilo podría avanzar, pero la política de asignación (por ejemplo, de prioridades) siempre favorece a otros. Esperarse mutuamente es el interbloqueo; quedarse sin memoria y terminar antes de tiempo son problemas distintos.",
+      "difficulty": 2,
+      "tags": [
+        "inanicion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-025",
+      "moduleId": "psp",
+      "topicId": "problemas",
+      "stem": "Dos hilos ejecutan este código a la vez sobre los mismos objetos `a` y `b`. ¿Qué puede ocurrir?\n\n```java\n// Hilo 1\nsynchronized (a) { synchronized (b) { ... } }\n// Hilo 2\nsynchronized (b) { synchronized (a) { ... } }\n```",
+      "options": [
+        "Un interbloqueo: cada hilo tiene un cerrojo y espera el que tiene el otro",
+        "Nada: `synchronized` impide los interbloqueos",
+        "Una condición de carrera sobre los datos protegidos",
+        "Un error de compilación"
+      ],
+      "correct": 0,
+      "explanation": "Si el hilo 1 toma `a` y el hilo 2 toma `b` antes de que el otro avance, ambos esperan para siempre. Se evita adquiriendo los cerrojos siempre en el mismo orden. `synchronized` evita las condiciones de carrera sobre lo protegido, pero no los interbloqueos, y el código compila sin problema.",
+      "difficulty": 3,
+      "tags": [
+        "interbloqueo"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-026",
+      "moduleId": "psp",
+      "topicId": "sockets",
+      "stem": "En Java, ¿qué clase usa un **cliente** TCP para conectarse a un servidor?",
+      "options": [
+        "`ServerSocket`",
+        "`DatagramSocket`",
+        "`URL`",
+        "`Socket`"
+      ],
+      "correct": 3,
+      "explanation": "`new Socket(host, puerto)` abre la conexión, y con `getInputStream` y `getOutputStream` se intercambian datos. `ServerSocket` lo usa el servidor para esperar conexiones, `DatagramSocket` es para UDP y `URL` es una abstracción de alto nivel para recursos web.",
+      "difficulty": 1,
+      "tags": [
+        "tcp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-027",
+      "moduleId": "psp",
+      "topicId": "sockets",
+      "stem": "En Java, ¿con qué clases se envía un datagrama UDP?",
+      "options": [
+        "Con `ServerSocket` y `Socket`",
+        "Con `HttpURLConnection`",
+        "Con `DatagramSocket`, enviando un `DatagramPacket` que lleva los datos, la dirección y el puerto de destino",
+        "Con `ObjectOutputStream` sobre un `Socket`"
+      ],
+      "correct": 2,
+      "explanation": "En UDP no hay conexión: cada `DatagramPacket` lleva su destino y se envía con `socket.send(paquete)`. `ServerSocket` y `Socket` son de TCP, `HttpURLConnection` es para HTTP (sobre TCP) y los flujos de objetos sobre `Socket` también usan TCP.",
+      "difficulty": 2,
+      "tags": [
+        "udp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-028",
+      "moduleId": "psp",
+      "topicId": "sockets",
+      "stem": "¿Cómo atiende habitualmente un servidor TCP en Java a varios clientes a la vez?",
+      "options": [
+        "Abriendo un `ServerSocket` por cada cliente en el mismo puerto",
+        "Llamando a `accept()` una única vez",
+        "Tras cada `accept()`, delega el `Socket` del cliente en un hilo nuevo o en un *pool* de hilos y vuelve a esperar conexiones",
+        "No es posible: TCP solo admite un cliente por servidor"
+      ],
+      "correct": 2,
+      "explanation": "El hilo principal solo acepta conexiones y cada cliente se atiende en paralelo en otro hilo. No se puede abrir varios `ServerSocket` en el mismo puerto, una sola llamada a `accept()` solo atiende a un cliente, y TCP admite muchas conexiones simultáneas a un mismo puerto, distinguidas por la dirección y el puerto del cliente.",
+      "difficulty": 2,
+      "tags": [
+        "servidor",
+        "hilos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-029",
+      "moduleId": "psp",
+      "topicId": "servicios",
+      "stem": "¿Qué puertos usan por defecto los protocolos de correo SMTP, POP3 e IMAP, sin cifrar?",
+      "options": [
+        "21, 22 y 23",
+        "25, 110 y 143",
+        "80, 443 y 8080",
+        "53, 67 y 68"
+      ],
+      "correct": 1,
+      "explanation": "SMTP (envío entre servidores) usa el 25, POP3 el 110 e IMAP el 143; sus variantes cifradas usan, por ejemplo, el 465 o el 587 para el envío, y el 995 y el 993. Los puertos 21, 22 y 23 son de FTP, SSH y Telnet; los 80, 443 y 8080, de la web; y los 53, 67 y 68, de DNS y DHCP.",
+      "difficulty": 1,
+      "tags": [
+        "puertos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-030",
+      "moduleId": "psp",
+      "topicId": "servicios",
+      "stem": "Desde Java 11, ¿qué API estándar se recomienda para hacer peticiones HTTP?",
+      "options": [
+        "`java.net.http.HttpClient`",
+        "`java.net.DatagramSocket`",
+        "`java.rmi.Naming`",
+        "`javax.swing.SwingWorker`"
+      ],
+      "correct": 0,
+      "explanation": "`HttpClient` permite peticiones síncronas y asíncronas, HTTP/2 y una API fluida con `HttpRequest` y `HttpResponse`. `DatagramSocket` es para UDP, RMI sirve para invocar objetos remotos y `SwingWorker` ejecuta tareas en segundo plano en Swing.",
+      "difficulty": 2,
+      "tags": [
+        "http",
+        "java"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-031",
+      "moduleId": "psp",
+      "topicId": "seguridad",
+      "stem": "¿Con qué clave se genera una **firma digital** y con cuál se verifica?",
+      "options": [
+        "Se firma con la clave pública del receptor y se verifica con su privada",
+        "Se firma y se verifica con la misma clave secreta compartida",
+        "Se firma con la clave pública del emisor y se verifica con su privada",
+        "Se firma con la clave privada del emisor y se verifica con su clave pública"
+      ],
+      "correct": 3,
+      "explanation": "Solo el emisor tiene su clave privada, así que la firma demuestra autoría e integridad, y cualquiera puede comprobarla con la clave pública. Cifrar con la pública del receptor sirve para confidencialidad, no para firmar; una clave compartida da un código MAC, que no permite el no repudio.",
+      "difficulty": 2,
+      "tags": [
+        "firma"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "psp-032",
+      "moduleId": "psp",
+      "topicId": "seguridad",
+      "stem": "¿Por qué se añade una **sal** (*salt*) aleatoria antes de calcular el hash de una contraseña?",
+      "options": [
+        "Para poder descifrar después la contraseña",
+        "Para que el hash sea más corto",
+        "Para que el hash se calcule más rápido",
+        "Para que dos contraseñas iguales den hashes distintos e inutilizar las tablas precalculadas (*rainbow tables*)"
+      ],
+      "correct": 3,
+      "explanation": "La sal, distinta para cada usuario y guardada junto al hash, obliga al atacante a atacar cada contraseña por separado. Un hash no se descifra, la sal no cambia la longitud de la salida y lo deseable es que el cálculo sea lento (bcrypt, Argon2), no rápido.",
+      "difficulty": 2,
+      "tags": [
+        "sal",
+        "hash"
+      ],
+      "status": "unverified"
     }
   ]
 }

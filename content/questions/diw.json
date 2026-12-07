@@ -236,6 +236,236 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "diw-011",
+      "moduleId": "diw",
+      "topicId": "html",
+      "stem": "¿Qué atributo de `<label>` lo asocia con un campo de formulario?",
+      "options": [
+        "`name`",
+        "`href`",
+        "`for`, con el valor del `id` del campo",
+        "`target`"
+      ],
+      "correct": 2,
+      "explanation": "`<label for=\"email\">` se asocia con `<input id=\"email\">`: al pulsar la etiqueta se enfoca el campo y los lectores de pantalla la anuncian. También se puede asociar envolviendo el campo dentro del `label`. `name` identifica el dato al enviarlo y `href` y `target` son de los enlaces.",
+      "difficulty": 1,
+      "tags": [
+        "formularios"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-012",
+      "moduleId": "diw",
+      "topicId": "html",
+      "stem": "¿Qué elemento de HTML5 contiene el contenido principal y único de la página, y debe aparecer una sola vez visible?",
+      "options": [
+        "`<section>`",
+        "`<main>`",
+        "`<body>`",
+        "`<header>`"
+      ],
+      "correct": 1,
+      "explanation": "`<main>` marca el contenido principal, excluyendo cabeceras, navegación y pies repetidos, y ayuda a los lectores de pantalla a saltar directamente a él. `<section>` agrupa contenido temático y puede repetirse, `<body>` contiene todo el documento y `<header>` es la cabecera.",
+      "difficulty": 1,
+      "tags": [
+        "semantica"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-013",
+      "moduleId": "diw",
+      "topicId": "html",
+      "stem": "¿Qué hace el atributo `required` en un `<input>`?",
+      "options": [
+        "Impide enviar el formulario si el campo está vacío, con la validación nativa del navegador",
+        "Cifra el contenido del campo",
+        "Valida el campo en el servidor",
+        "Hace que el campo sea de solo lectura"
+      ],
+      "correct": 0,
+      "explanation": "`required` activa la validación del navegador antes del envío. Es solo una ayuda: siempre hay que validar también en el servidor, porque la del cliente se puede saltar. No cifra nada y el campo de solo lectura se consigue con `readonly`.",
+      "difficulty": 2,
+      "tags": [
+        "formularios",
+        "validacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-014",
+      "moduleId": "diw",
+      "topicId": "css",
+      "stem": "¿Respecto a qué se coloca un elemento con `position: absolute`?",
+      "options": [
+        "Siempre respecto a la ventana del navegador, aunque se haga *scroll*",
+        "Respecto a su posición normal en el flujo",
+        "Respecto a su elemento hermano anterior",
+        "Respecto a su ancestro posicionado más cercano (con `position` distinto de `static`) o, si no hay, respecto al bloque contenedor inicial"
+      ],
+      "correct": 3,
+      "explanation": "Un elemento absoluto sale del flujo y se coloca según su ancestro posicionado más cercano; por eso se suele poner `position: relative` al contenedor. Fijarlo a la ventana es `position: fixed` y desplazarlo respecto a su posición normal es `position: relative`.",
+      "difficulty": 2,
+      "tags": [
+        "posicionamiento"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-015",
+      "moduleId": "diw",
+      "topicId": "css",
+      "stem": "Dos reglas con la misma especificidad asignan colores distintos al mismo elemento. ¿Cuál se aplica?",
+      "options": [
+        "La primera que aparece",
+        "La que tenga el color más oscuro",
+        "Ninguna, el navegador usa el color por defecto",
+        "La que aparece en último lugar en el orden de la hoja de estilos"
+      ],
+      "correct": 3,
+      "explanation": "Cuando el origen, la importancia y la especificidad empatan, decide el orden de aparición: gana la última declaración. Por eso el orden en que se cargan las hojas de estilo importa.",
+      "difficulty": 2,
+      "tags": [
+        "cascada"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-016",
+      "moduleId": "diw",
+      "topicId": "css",
+      "stem": "¿Qué diferencia hay entre `padding` y `margin`?",
+      "options": [
+        "`margin` es interior y `padding` exterior",
+        "`padding` solo se aplica a elementos en línea",
+        "`padding` es el espacio interior entre el contenido y el borde; `margin` es el espacio exterior entre el borde y otros elementos",
+        "Son equivalentes"
+      ],
+      "correct": 2,
+      "explanation": "En el modelo de caja, de dentro afuera hay contenido, relleno (`padding`), borde y margen (`margin`). El fondo del elemento se extiende bajo el `padding` pero no bajo el `margin`, y los márgenes verticales de bloques adyacentes pueden colapsar.",
+      "difficulty": 1,
+      "tags": [
+        "modelo-caja"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-017",
+      "moduleId": "diw",
+      "topicId": "responsive",
+      "stem": "¿A qué es relativa la unidad `rem` en CSS?",
+      "options": [
+        "Al tamaño de fuente del elemento padre",
+        "Al tamaño de fuente del elemento raíz (`html`)",
+        "Al ancho de la ventana",
+        "A la altura de la ventana"
+      ],
+      "correct": 1,
+      "explanation": "`1rem` es el tamaño de fuente de `html` (16 px por defecto en los navegadores), lo que la hace predecible y respeta la configuración del usuario. `em` depende del tamaño de fuente del propio elemento (que se hereda del padre), y `vw` y `vh` son el 1 % del ancho y del alto de la ventana.",
+      "difficulty": 2,
+      "tags": [
+        "unidades"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-018",
+      "moduleId": "diw",
+      "topicId": "responsive",
+      "stem": "¿Para qué sirve el atributo `srcset` de `<img>`?",
+      "options": [
+        "Para ofrecer varias versiones de la imagen y que el navegador elija la más adecuada según el ancho de pantalla o la densidad de píxeles",
+        "Para indicar el texto alternativo",
+        "Para cargar la imagen de forma diferida",
+        "Para definir el estilo de la imagen"
+      ],
+      "correct": 0,
+      "explanation": "Con `srcset` (y `sizes`) el navegador descarga la imagen más apropiada, ahorrando datos en móviles. El texto alternativo va en `alt`, la carga diferida se activa con `loading=\"lazy\"` y el estilo se define con CSS.",
+      "difficulty": 2,
+      "tags": [
+        "imagenes"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-019",
+      "moduleId": "diw",
+      "topicId": "accesibilidad",
+      "stem": "¿Qué valor de `alt` debe llevar una imagen puramente decorativa?",
+      "options": [
+        "`alt=\"\"` (vacío), para que los lectores de pantalla la ignoren",
+        "La palabra «imagen»",
+        "El nombre del fichero",
+        "Ningún atributo `alt`"
+      ],
+      "correct": 0,
+      "explanation": "Un `alt` vacío indica que la imagen no aporta información y los lectores de pantalla la omiten. Escribir «imagen» o el nombre del fichero añade ruido, y sin atributo `alt` algunos lectores leen el nombre del fichero; además, el HTML exige el atributo.",
+      "difficulty": 1,
+      "tags": [
+        "imagenes"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-020",
+      "moduleId": "diw",
+      "topicId": "accesibilidad",
+      "stem": "¿Qué niveles de conformidad define WCAG?",
+      "options": [
+        "1, 2 y 3",
+        "Básico, medio y avanzado",
+        "Bronce, plata y oro",
+        "A, AA y AAA, de menor a mayor exigencia"
+      ],
+      "correct": 3,
+      "explanation": "WCAG clasifica cada criterio de éxito en los niveles A (mínimo), AA y AAA. AA es el nivel que suelen exigir las normas, como la europea EN 301 549 aplicable al sector público.",
+      "difficulty": 2,
+      "tags": [
+        "wcag",
+        "niveles"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-021",
+      "moduleId": "diw",
+      "topicId": "usabilidad",
+      "stem": "¿Qué son las «migas de pan» (*breadcrumbs*) en un sitio web?",
+      "options": [
+        "Las *cookies* de sesión",
+        "Un historial de las búsquedas",
+        "Una ruta de enlaces que muestra dónde está el usuario dentro de la jerarquía del sitio",
+        "Un menú desplegable de idiomas"
+      ],
+      "correct": 2,
+      "explanation": "Las migas de pan (por ejemplo, Inicio › Productos › Portátiles) orientan al usuario y le permiten volver a niveles superiores con un clic. No tienen relación con las *cookies*, el historial de búsquedas ni el selector de idioma.",
+      "difficulty": 1,
+      "tags": [
+        "navegacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "diw-022",
+      "moduleId": "diw",
+      "topicId": "multimedia",
+      "stem": "¿Qué formato de imagen es vectorial y adecuado para logotipos e iconos que deben escalar sin perder calidad?",
+      "options": [
+        "JPEG",
+        "SVG",
+        "PNG",
+        "WebP"
+      ],
+      "correct": 1,
+      "explanation": "SVG describe la imagen con formas geométricas en XML, así que escala sin pixelarse. JPEG, PNG y WebP son formatos de mapa de bits: JPEG va bien con fotografías, PNG con imágenes con transparencia y WebP ofrece buena compresión con o sin pérdida.",
+      "difficulty": 2,
+      "tags": [
+        "formatos"
+      ],
+      "status": "unverified"
     }
   ]
 }

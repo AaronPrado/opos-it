@@ -246,6 +246,296 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "dwec-011",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconsole.log('5' + 3, '5' - 3);\n```",
+      "options": [
+        "`8 2`",
+        "`53 2`",
+        "`53 NaN`",
+        "`8 8`"
+      ],
+      "correct": 1,
+      "explanation": "Con `+`, si uno de los operandos es una cadena se concatena: «53». El operador `-` solo tiene sentido numérico, así que convierte la cadena en número: 5 − 3 = 2.",
+      "difficulty": 1,
+      "tags": [
+        "coercion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-012",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconsole.log([10, 1, 2].sort());\n```",
+      "options": [
+        "`[1, 10, 2]`",
+        "`[1, 2, 10]`",
+        "`[10, 2, 1]`",
+        "`[10, 1, 2]`"
+      ],
+      "correct": 0,
+      "explanation": "Sin función de comparación, `sort` convierte los elementos en cadenas y los ordena lexicográficamente: «1» < «10» < «2». Para ordenar números hay que pasar un comparador: `sort((a, b) => a - b)`.",
+      "difficulty": 2,
+      "tags": [
+        "arrays"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-013",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconst o = { a: 1 };\nconst c = { ...o, b: 2 };\no.a = 9;\nconsole.log(c.a, c.b);\n```",
+      "options": [
+        "`9 2`",
+        "`undefined 2`",
+        "`9 undefined`",
+        "`1 2`"
+      ],
+      "correct": 3,
+      "explanation": "La sintaxis de propagación crea un objeto nuevo copiando las propiedades de `o` en ese momento, así que cambiar `o.a` después no afecta a `c`. La copia es superficial: si `a` fuera un objeto, ambos compartirían la referencia.",
+      "difficulty": 2,
+      "tags": [
+        "objetos",
+        "spread"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-014",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconst [x, , y = 10] = [1, 2];\nconsole.log(x, y);\n```",
+      "options": [
+        "`1 2`",
+        "`1 undefined`",
+        "`1 10`",
+        "`2 10`"
+      ],
+      "correct": 2,
+      "explanation": "La desestructuración asigna por posición: `x` recibe el 1, el hueco salta el 2 y `y` correspondería a la tercera posición, que no existe, así que toma su valor por defecto, 10.",
+      "difficulty": 2,
+      "tags": [
+        "desestructuracion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-015",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconsole.log(null ?? 'def', 0 ?? 'def', 0 || 'def');\n```",
+      "options": [
+        "`def def def`",
+        "`null 0 def`",
+        "`def 0 def`",
+        "`def 0 0`"
+      ],
+      "correct": 2,
+      "explanation": "`??` solo usa el valor de la derecha si el de la izquierda es `null` o `undefined`; 0 no lo es, así que se queda. `||` usa el de la derecha con cualquier valor falso (0, cadena vacía, `false`, `NaN`…), así que 0 se sustituye por «def».",
+      "difficulty": 2,
+      "tags": [
+        "operadores"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-016",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nconsole.log(0.1 + 0.2 === 0.3);\n```",
+      "options": [
+        "`true`",
+        "`false`",
+        "`NaN`",
+        "Lanza un error"
+      ],
+      "correct": 1,
+      "explanation": "Los números de JavaScript son de coma flotante IEEE 754 de doble precisión, y 0,1 y 0,2 no tienen representación binaria exacta: la suma da 0.30000000000000004. Para comparar decimales se usa una tolerancia, como `Math.abs(a - b) < Number.EPSILON`.",
+      "difficulty": 1,
+      "tags": [
+        "numeros"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-017",
+      "moduleId": "dwec",
+      "topicId": "javascript",
+      "stem": "¿Qué diferencia hay entre `let` y `const` en JavaScript?",
+      "options": [
+        "Ambas tienen ámbito de bloque, pero una variable `const` no se puede reasignar",
+        "`const` hace inmutable el objeto al que apunta",
+        "`let` tiene ámbito de función y `const` de bloque",
+        "`const` permite declarar la misma variable dos veces"
+      ],
+      "correct": 0,
+      "explanation": "`let` y `const` tienen ámbito de bloque; `const` impide reasignar la variable, pero si apunta a un objeto este se puede modificar (para congelarlo existe `Object.freeze`). El ámbito de función es propio de `var`, y ninguna de las dos permite redeclarar en el mismo ámbito.",
+      "difficulty": 1,
+      "tags": [
+        "variables"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-018",
+      "moduleId": "dwec",
+      "topicId": "dom",
+      "stem": "¿Qué devuelve `document.querySelector(\".item\")`?",
+      "options": [
+        "Todos los elementos con la clase `item`",
+        "El elemento con id `item`",
+        "Un array con los textos de los elementos `item`",
+        "El primer elemento del documento con la clase `item`, o `null` si no hay ninguno"
+      ],
+      "correct": 3,
+      "explanation": "`querySelector` acepta cualquier selector CSS y devuelve solo la primera coincidencia. Para obtener todas se usa `querySelectorAll`, que devuelve una `NodeList`; un id se seleccionaría con `#item`.",
+      "difficulty": 1,
+      "tags": [
+        "seleccion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-019",
+      "moduleId": "dwec",
+      "topicId": "dom",
+      "stem": "Para mostrar en la página un texto introducido por el usuario, ¿qué propiedad es más segura frente a XSS?",
+      "options": [
+        "`innerHTML`",
+        "`outerHTML`",
+        "`document.write`",
+        "`textContent`, porque inserta el texto tal cual, sin interpretarlo como HTML"
+      ],
+      "correct": 3,
+      "explanation": "`textContent` trata la cadena como texto, así que una etiqueta `<script>` o un atributo `onerror` se muestran literalmente. `innerHTML`, `outerHTML` y `document.write` interpretan el HTML y pueden ejecutar código inyectado.",
+      "difficulty": 2,
+      "tags": [
+        "seguridad",
+        "xss"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-020",
+      "moduleId": "dwec",
+      "topicId": "dom",
+      "stem": "¿En qué consiste la **delegación de eventos**?",
+      "options": [
+        "En pasar el evento a otro hilo",
+        "En registrar un manejador distinto en cada hijo",
+        "En registrar un único manejador en un elemento padre y usar `event.target` para saber qué hijo originó el evento, aprovechando la propagación",
+        "En cancelar el evento con `preventDefault()`"
+      ],
+      "correct": 2,
+      "explanation": "Gracias al burbujeo, los eventos de los hijos llegan al padre; un único manejador sirve para todos, incluidos los elementos añadidos después. JavaScript del navegador no ejecuta manejadores en otros hilos, registrar uno por hijo es justo lo que se evita, y `preventDefault` anula la acción por defecto.",
+      "difficulty": 2,
+      "tags": [
+        "eventos",
+        "delegacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-021",
+      "moduleId": "dwec",
+      "topicId": "asincronia",
+      "stem": "Indica qué muestra este código JavaScript:\n\n```javascript\nPromise.resolve(1).then(v => console.log('then', v));\nconsole.log('sync');\n```",
+      "options": [
+        "`then 1` y después `sync`",
+        "`sync` y después `then 1`",
+        "Solo `sync`",
+        "Solo `then 1`"
+      ],
+      "correct": 1,
+      "explanation": "Aunque la promesa ya esté resuelta, la función de `then` se encola como microtarea y se ejecuta cuando termina el código síncrono actual. Por eso se muestra primero «sync».",
+      "difficulty": 2,
+      "tags": [
+        "event-loop"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-022",
+      "moduleId": "dwec",
+      "topicId": "asincronia",
+      "stem": "¿Qué devuelve siempre una función declarada con `async`?",
+      "options": [
+        "Una promesa",
+        "El valor de su `return`, directamente",
+        "`undefined`",
+        "Un objeto `Response`"
+      ],
+      "correct": 0,
+      "explanation": "Una función `async` envuelve su resultado en una promesa: si devuelve 5 se obtiene una promesa resuelta con 5, y si lanza una excepción la promesa se rechaza. Para obtener el valor hay que usar `await` o `then`. `Response` es lo que devuelve `fetch`.",
+      "difficulty": 2,
+      "tags": [
+        "async-await"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-023",
+      "moduleId": "dwec",
+      "topicId": "asincronia",
+      "stem": "¿Qué hace `Promise.all([p1, p2, p3])`?",
+      "options": [
+        "Devuelve una promesa que se resuelve con un array de los tres resultados cuando todas se cumplen, o se rechaza en cuanto una falla",
+        "Devuelve el resultado de la primera promesa que termine",
+        "Ejecuta las promesas una detrás de otra",
+        "Espera a todas y nunca se rechaza"
+      ],
+      "correct": 0,
+      "explanation": "`Promise.all` espera a todas y conserva el orden de los resultados, pero falla con el primer rechazo. La primera en terminar es `Promise.race`, la que nunca se rechaza y devuelve el estado de cada una es `Promise.allSettled`, y las promesas ya están en marcha cuando se pasan, no se ejecutan en secuencia.",
+      "difficulty": 2,
+      "tags": [
+        "promesas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-024",
+      "moduleId": "dwec",
+      "topicId": "almacenamiento",
+      "stem": "¿Cómo se guarda correctamente un objeto en `localStorage`?",
+      "options": [
+        "`localStorage.setItem('k', obj)` directamente",
+        "`localStorage.k = obj` conserva el objeto",
+        "No se pueden guardar objetos de ninguna forma",
+        "`localStorage.setItem('k', JSON.stringify(obj))` y al leer `JSON.parse(localStorage.getItem('k'))`"
+      ],
+      "correct": 3,
+      "explanation": "`localStorage` solo almacena cadenas: un objeto pasado directamente se convierte en «[object Object]». Hay que serializarlo con `JSON.stringify` y reconstruirlo con `JSON.parse`. Asignar como propiedad también lo convierte en cadena.",
+      "difficulty": 2,
+      "tags": [
+        "json",
+        "localstorage"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "dwec-025",
+      "moduleId": "dwec",
+      "topicId": "frameworks",
+      "stem": "¿Qué es una aplicación de una sola página (SPA), como las que se crean con React, Angular o Vue?",
+      "options": [
+        "Una web con una única página de contenido",
+        "Una aplicación que solo funciona sin conexión",
+        "Una aplicación que carga un documento HTML inicial y después actualiza la vista con JavaScript sin recargar la página completa",
+        "Una aplicación renderizada siempre en el servidor"
+      ],
+      "correct": 2,
+      "explanation": "En una SPA la navegación la gestiona JavaScript en el cliente (enrutado del lado del cliente), pide datos al servidor y actualiza el DOM. Puede tener muchas «páginas» lógicas, no tiene por qué funcionar sin conexión y renderizar en el servidor es el enfoque tradicional (o SSR).",
+      "difficulty": 2,
+      "tags": [
+        "react",
+        "spa"
+      ],
+      "status": "unverified"
     }
   ]
 }

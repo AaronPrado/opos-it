@@ -826,6 +826,720 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "prog-036",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nSystem.out.println(1 + 2 + \"3\" + 4 + 5);\n```",
+      "options": [
+        "`12345`",
+        "`15`",
+        "`3345`",
+        "`645`"
+      ],
+      "correct": 2,
+      "explanation": "La expresión se evalúa de izquierda a derecha: 1 + 2 es la suma entera 3; al sumarle \"3\" se convierte en la cadena \"33\", y a partir de ahí cada `+` concatena: \"334\" y \"3345\". Solo se suma numéricamente lo que aparece antes de la primera cadena.",
+      "difficulty": 1,
+      "tags": [
+        "cadenas",
+        "operadores"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-037",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint i = 5;\nint j = i++ + ++i;\nSystem.out.println(i + \" \" + j);\n```",
+      "options": [
+        "`7 11`",
+        "`6 11`",
+        "`7 12`",
+        "`7 13`"
+      ],
+      "correct": 2,
+      "explanation": "`i++` devuelve 5 y deja `i` en 6; después `++i` incrementa `i` a 7 y devuelve 7. Por tanto `j` vale 5 + 7 = 12 e `i` termina en 7. El posincremento usa el valor anterior y el preincremento el nuevo.",
+      "difficulty": 2,
+      "tags": [
+        "operadores",
+        "incremento"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-038",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nchar c = 'A';\nc += 2;\nSystem.out.println(c);\n```",
+      "options": [
+        "`67`",
+        "`C`",
+        "`A2`",
+        "No compila: no se puede sumar un entero a un `char`"
+      ],
+      "correct": 1,
+      "explanation": "Los operadores compuestos como `+=` incluyen una conversión implícita al tipo de la variable, así que `c` pasa del código 65 al 67, que es la «C», y se imprime como carácter. Con `c = c + 2;` sí habría error de compilación, porque `c + 2` es un `int`.",
+      "difficulty": 2,
+      "tags": [
+        "tipos",
+        "char"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-039",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nSystem.out.println(10 / 3 * 3.0);\n```",
+      "options": [
+        "`9.0`",
+        "`10.0`",
+        "`9`",
+        "`10`"
+      ],
+      "correct": 0,
+      "explanation": "Se evalúa de izquierda a derecha: `10 / 3` es una división entera que da 3; después `3 * 3.0` promociona a `double` y da 9.0. El decimal se pierde en la primera operación, que se hace entre enteros.",
+      "difficulty": 2,
+      "tags": [
+        "tipos",
+        "division"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-040",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nStringBuilder sb = new StringBuilder(\"abc\");\nsb.append(\"d\").reverse();\nSystem.out.println(sb);\n```",
+      "options": [
+        "`abcd`",
+        "`abc`",
+        "`cbad`",
+        "`dcba`"
+      ],
+      "correct": 3,
+      "explanation": "A diferencia de `String`, `StringBuilder` es mutable: `append` añade «d» al mismo objeto y `reverse` lo invierte, también en el sitio. Ambos métodos devuelven el propio objeto, lo que permite encadenarlos.",
+      "difficulty": 1,
+      "tags": [
+        "cadenas",
+        "stringbuilder"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-041",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nSystem.out.println(\"Programacion\".substring(3, 7));\n```",
+      "options": [
+        "`grama`",
+        "`ogra`",
+        "`ogram`",
+        "`gram`"
+      ],
+      "correct": 3,
+      "explanation": "`substring(inicio, fin)` devuelve los caracteres desde el índice `inicio` (incluido) hasta `fin` (excluido), contando desde 0: índices 3, 4, 5 y 6, que son «g», «r», «a» y «m». La longitud del resultado siempre es `fin − inicio`.",
+      "difficulty": 1,
+      "tags": [
+        "cadenas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-042",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint s = 0;\nfor (int k = 0; k < 10; k += 3) s += k;\nSystem.out.println(s);\n```",
+      "options": [
+        "`30`",
+        "`12`",
+        "`18`",
+        "`27`"
+      ],
+      "correct": 2,
+      "explanation": "`k` toma los valores 0, 3, 6 y 9; el siguiente, 12, ya no cumple `k < 10`. La suma es 0 + 3 + 6 + 9 = 18.",
+      "difficulty": 1,
+      "tags": [
+        "bucles"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-043",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint x = 0;\ndo {\n    x++;\n} while (x < 0);\nSystem.out.println(x);\n```",
+      "options": [
+        "`0`",
+        "`1`",
+        "No termina nunca",
+        "No compila"
+      ],
+      "correct": 1,
+      "explanation": "Un `do-while` evalúa la condición después de ejecutar el cuerpo, así que este se ejecuta al menos una vez: `x` pasa a 1 y entonces `1 < 0` es falso. Con un `while` normal el cuerpo no se ejecutaría y se imprimiría 0.",
+      "difficulty": 1,
+      "tags": [
+        "bucles"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-044",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint[][] m = new int[3][4];\nSystem.out.println(m.length + \" \" + m[0].length);\n```",
+      "options": [
+        "`3 4`",
+        "`4 3`",
+        "`12 4`",
+        "`3 3`"
+      ],
+      "correct": 0,
+      "explanation": "Un array bidimensional en Java es un array de arrays: `m.length` es el número de filas (3) y `m[0].length` la longitud de la primera fila (4). El total de elementos, 12, no lo da ningún atributo `length`.",
+      "difficulty": 1,
+      "tags": [
+        "arrays"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-045",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nint z = 0;\nboolean b = (z != 0) && (10 / z > 1);\nSystem.out.println(b);\n```",
+      "options": [
+        "`false`",
+        "Lanza `ArithmeticException` por dividir entre cero",
+        "`true`",
+        "No compila"
+      ],
+      "correct": 0,
+      "explanation": "`&&` es un operador en cortocircuito: como `z != 0` es falso, el resultado ya es `false` y la división no llega a evaluarse. Con `&`, que evalúa ambos operandos, sí se lanzaría `ArithmeticException`.",
+      "difficulty": 2,
+      "tags": [
+        "operadores",
+        "cortocircuito"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-046",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nInteger a = 127, b = 127, c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));\n```",
+      "options": [
+        "`true true`",
+        "`false false`",
+        "`false true`",
+        "`true false`"
+      ],
+      "correct": 3,
+      "explanation": "El autoboxing usa `Integer.valueOf`, que reutiliza objetos en caché para los valores de −128 a 127; por eso `a` y `b` son el mismo objeto. 128 queda fuera de la caché y se crean dos objetos distintos, así que `==` compara referencias y da `false`. Los objetos se comparan con `equals`.",
+      "difficulty": 2,
+      "tags": [
+        "wrappers"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-047",
+      "moduleId": "prog",
+      "topicId": "fundamentos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nSystem.out.println(Math.round(2.5) + \" \" + Math.round(-2.5));\n```",
+      "options": [
+        "`3 -3`",
+        "`2 -2`",
+        "`3 -2`",
+        "`2 -3`"
+      ],
+      "correct": 2,
+      "explanation": "`Math.round(x)` equivale a redondear `x + 0.5` hacia abajo: 2.5 + 0.5 = 3, y −2.5 + 0.5 = −2. Por eso los casos intermedios se redondean siempre hacia el infinito positivo.",
+      "difficulty": 2,
+      "tags": [
+        "math"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-048",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nclass P { int x = 1; int get() { return x; } }\nclass H extends P { int x = 2; int get() { return x; } }\n\nP o = new H();\nSystem.out.println(o.x + \" \" + o.get());\n```",
+      "options": [
+        "`2 2`",
+        "`1 2`",
+        "`1 1`",
+        "`2 1`"
+      ],
+      "correct": 1,
+      "explanation": "Los métodos se resuelven en tiempo de ejecución según el objeto real (H), así que `get()` devuelve 2. Los atributos no se sobrescriben, se ocultan, y el acceso `o.x` se resuelve según el tipo declarado de la referencia (P), que da 1.",
+      "difficulty": 2,
+      "tags": [
+        "herencia",
+        "polimorfismo"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-049",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nclass Punto { int x; Punto(int x) { this.x = x; } }\n\nPunto p1 = new Punto(1);\nPunto p2 = p1;\np2.x = 5;\nSystem.out.println(p1.x);\n```",
+      "options": [
+        "`1`",
+        "`5`",
+        "`0`",
+        "No compila"
+      ],
+      "correct": 1,
+      "explanation": "`p2 = p1` copia la referencia, no el objeto: las dos variables apuntan al mismo `Punto`, así que el cambio hecho a través de `p2` se ve a través de `p1`. Para tener objetos independientes habría que crear otro con `new` o clonarlo.",
+      "difficulty": 1,
+      "tags": [
+        "referencias"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-050",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "¿Qué modificador de acceso hace que un miembro sea visible solo dentro de su clase?",
+      "options": [
+        "`private`",
+        "`protected`",
+        "Sin modificador (acceso de paquete)",
+        "`public`"
+      ],
+      "correct": 0,
+      "explanation": "`private` restringe el acceso a la propia clase y es la base de la encapsulación. Sin modificador, el miembro es visible en todo el paquete; `protected` añade además las subclases de otros paquetes y `public` lo hace visible desde cualquier parte.",
+      "difficulty": 1,
+      "tags": [
+        "encapsulacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-051",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "¿Qué diferencia hay entre **sobrecarga** y **sobrescritura** de métodos en Java?",
+      "options": [
+        "La sobrecarga ocurre en las subclases y la sobrescritura en la misma clase",
+        "La sobrescritura se resuelve en compilación y la sobrecarga en ejecución",
+        "Son lo mismo con distinto nombre",
+        "La sobrecarga define métodos con el mismo nombre y distintos parámetros; la sobrescritura redefine en una subclase un método heredado con la misma firma"
+      ],
+      "correct": 3,
+      "explanation": "La sobrecarga se resuelve en tiempo de compilación según los tipos de los argumentos, y puede darse en la misma clase o entre clase y subclase. La sobrescritura se resuelve en tiempo de ejecución (enlace dinámico) según el objeto real, y exige la misma firma y un tipo de retorno compatible.",
+      "difficulty": 2,
+      "tags": [
+        "sobrecarga"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-052",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "¿Qué significa declarar una clase como `final` en Java?",
+      "options": [
+        "Que sus objetos son inmutables",
+        "Que todos sus métodos son estáticos",
+        "Que no se pueden crear subclases suyas",
+        "Que no se pueden crear objetos de ella"
+      ],
+      "correct": 2,
+      "explanation": "Una clase `final`, como `String`, no puede extenderse. Eso no hace inmutables sus objetos por sí solo (hace falta además que sus atributos no se puedan modificar), no afecta a si los métodos son estáticos, e impedir crear objetos es propio de las clases abstractas o de un constructor privado.",
+      "difficulty": 2,
+      "tags": [
+        "final"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-053",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Si se sobrescribe `equals` en una clase, ¿qué otro método debe sobrescribirse para que sus objetos funcionen correctamente en un `HashSet` o como claves de un `HashMap`?",
+      "options": [
+        "`toString`",
+        "`compareTo`",
+        "`hashCode`",
+        "`clone`"
+      ],
+      "correct": 2,
+      "explanation": "El contrato de `Object` exige que dos objetos iguales según `equals` tengan el mismo `hashCode`. Las colecciones basadas en hash buscan primero por el código hash, así que si no coincide pueden tratar como distintos dos objetos iguales. `toString` es solo una representación textual, `compareTo` lo usan las colecciones ordenadas y `clone` copia objetos.",
+      "difficulty": 2,
+      "tags": [
+        "equals",
+        "hashcode"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-054",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\ninterface Animal { default String sonido() { return \"...\"; } }\nclass Perro implements Animal { public String sonido() { return \"guau\"; } }\n\nAnimal a = new Perro();\nSystem.out.println(a.sonido());\n```",
+      "options": [
+        "`...`",
+        "`guau`",
+        "No compila: un método `default` no se puede sobrescribir",
+        "No compila: falta `@Override`"
+      ],
+      "correct": 1,
+      "explanation": "Un método `default` ofrece una implementación por defecto que las clases pueden sobrescribir; por enlace dinámico se ejecuta la versión de `Perro`. La anotación `@Override` es recomendable, pero opcional. El método de la clase debe ser `public` porque los métodos de una interfaz lo son.",
+      "difficulty": 2,
+      "tags": [
+        "interfaces"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-055",
+      "moduleId": "prog",
+      "topicId": "poo",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nenum Color { ROJO, VERDE, AZUL }\n\nSystem.out.println(Color.valueOf(\"VERDE\").ordinal());\n```",
+      "options": [
+        "`1`",
+        "`2`",
+        "`VERDE`",
+        "`0`"
+      ],
+      "correct": 0,
+      "explanation": "`valueOf` devuelve la constante con ese nombre y `ordinal()` su posición en la declaración, empezando en 0: ROJO es 0, VERDE es 1 y AZUL es 2.",
+      "difficulty": 1,
+      "tags": [
+        "enum"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-056",
+      "moduleId": "prog",
+      "topicId": "excepciones",
+      "stem": "¿Qué hay de incorrecto en este código?\n\n```java\ntry {\n    leerFichero();\n} catch (Exception e) {\n    System.out.println(\"Error\");\n} catch (IOException e) {\n    System.out.println(\"E/S\");\n}\n```",
+      "options": [
+        "Nada: se ejecutará el bloque más específico",
+        "Solo se puede poner un `catch` por cada `try`",
+        "Compila, pero el segundo `catch` se ejecuta siempre",
+        "No compila: el segundo `catch` es inalcanzable porque `IOException` es subclase de `Exception`"
+      ],
+      "correct": 3,
+      "explanation": "Los bloques `catch` se prueban en orden y el primero que encaja captura la excepción. Como `Exception` es más general, ya captura cualquier `IOException`, y el compilador rechaza el bloque inalcanzable. Hay que poner los tipos más específicos primero. Un `try` admite varios `catch`.",
+      "difficulty": 2,
+      "tags": [
+        "jerarquia"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-057",
+      "moduleId": "prog",
+      "topicId": "excepciones",
+      "stem": "¿Qué indica la cláusula `throws IOException` en la cabecera de un método?",
+      "options": [
+        "Que el método lanza siempre esa excepción",
+        "Que el método captura internamente esa excepción",
+        "Que convierte la excepción en una no comprobada",
+        "Que el método puede propagar esa excepción comprobada y quien lo llame debe capturarla o declararla"
+      ],
+      "correct": 3,
+      "explanation": "`throws` declara las excepciones comprobadas que el método puede dejar escapar; el compilador obliga a quien lo llama a tratarlas o a declararlas a su vez. No implica que se lancen siempre, no las captura (eso sería un `try-catch`) y no cambia su tipo. Lanzar una excepción se hace con `throw`.",
+      "difficulty": 1,
+      "tags": [
+        "throws"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-058",
+      "moduleId": "prog",
+      "topicId": "excepciones",
+      "stem": "¿De qué clase conviene heredar para crear una excepción propia **no comprobada**?",
+      "options": [
+        "`Exception`",
+        "`Error`",
+        "`RuntimeException`",
+        "`Throwable`"
+      ],
+      "correct": 2,
+      "explanation": "Las subclases de `RuntimeException` no obligan a declararlas ni capturarlas. Heredar de `Exception` (sin pasar por `RuntimeException`) da una excepción comprobada; `Error` se reserva para problemas graves de la JVM, como `OutOfMemoryError`, y `Throwable` es la raíz común, que no se suele extender directamente.",
+      "difficulty": 2,
+      "tags": [
+        "personalizadas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-059",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nList<Integer> l = new ArrayList<>(List.of(5, 3, 8));\nl.remove(1);\nSystem.out.println(l);\n```",
+      "options": [
+        "`[3, 8]`",
+        "`[5, 8]`",
+        "`[5, 3, 8]`",
+        "`[5, 3]`"
+      ],
+      "correct": 1,
+      "explanation": "`List<Integer>` tiene dos versiones de `remove`: `remove(int índice)` y `remove(Object o)`. Con el literal `1`, de tipo `int`, se elige la primera y se borra el elemento de la posición 1, el 3. Para borrar el valor 1 habría que escribir `l.remove(Integer.valueOf(1))`.",
+      "difficulty": 2,
+      "tags": [
+        "list"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-060",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nMap<String, Integer> m = new HashMap<>();\nfor (String w : \"a b a c a\".split(\" \")) m.merge(w, 1, Integer::sum);\nSystem.out.println(m.get(\"a\"));\n```",
+      "options": [
+        "`3`",
+        "`1`",
+        "`null`",
+        "`5`"
+      ],
+      "correct": 0,
+      "explanation": "`merge` inserta el valor 1 si la clave no existe y, si existe, lo combina con el actual usando la función, aquí la suma. La palabra «a» aparece tres veces, así que acaba con 3. Es una forma habitual de contar frecuencias.",
+      "difficulty": 2,
+      "tags": [
+        "map"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-061",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nDeque<Integer> p = new ArrayDeque<>();\np.push(1); p.push(2); p.push(3);\nSystem.out.println(p.pop() + \" \" + p.peek());\n```",
+      "options": [
+        "`3 2`",
+        "`1 2`",
+        "`3 3`",
+        "`1 1`"
+      ],
+      "correct": 0,
+      "explanation": "Usado con `push` y `pop`, `ArrayDeque` funciona como una pila (LIFO): `pop` saca el último elemento metido, el 3, y `peek` consulta el siguiente sin sacarlo, el 2. Es la alternativa recomendada a la antigua clase `Stack`.",
+      "difficulty": 2,
+      "tags": [
+        "pila",
+        "deque"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-062",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nTreeSet<Integer> t = new TreeSet<>(List.of(5, 1, 3, 1));\nSystem.out.println(t);\n```",
+      "options": [
+        "`[5, 1, 3, 1]`",
+        "`[5, 1, 3]`",
+        "`[1, 1, 3, 5]`",
+        "`[1, 3, 5]`"
+      ],
+      "correct": 3,
+      "explanation": "Un `Set` no admite duplicados, así que el segundo 1 se descarta, y `TreeSet` mantiene los elementos en su orden natural. Un `LinkedHashSet` conservaría el orden de inserción, [5, 1, 3].",
+      "difficulty": 1,
+      "tags": [
+        "set"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-063",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "¿En qué operación es claramente más eficiente un `ArrayList` que un `LinkedList`?",
+      "options": [
+        "En insertar al principio de la lista",
+        "En borrar el primer elemento",
+        "En el acceso por índice con `get(i)`, que es O(1)",
+        "En insertar en mitad de la lista a través de un iterador"
+      ],
+      "correct": 2,
+      "explanation": "`ArrayList` está respaldado por un array, así que acceder a una posición es inmediato, mientras que `LinkedList` tiene que recorrer nodos (O(n)). Insertar o borrar al principio, o en mitad a través de un iterador, obliga a `ArrayList` a desplazar elementos, mientras que en `LinkedList` solo hay que cambiar enlaces.",
+      "difficulty": 2,
+      "tags": [
+        "arraylist",
+        "linkedlist"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-064",
+      "moduleId": "prog",
+      "topicId": "colecciones",
+      "stem": "¿Qué significa `List<? extends Number>` como tipo de un parámetro?",
+      "options": [
+        "Una lista en la que se pueden añadir números de cualquier tipo",
+        "Una lista de algún subtipo de `Number` (como `List<Integer>` o `List<Double>`) de la que se puede leer `Number`, pero en la que no se pueden añadir elementos salvo `null`",
+        "Una lista que solo admite objetos de la clase `Number` exacta",
+        "Una lista de supertipos de `Number`"
+      ],
+      "correct": 1,
+      "explanation": "El comodín con límite superior hace el parámetro covariante: acepta `List<Integer>`, `List<Double>`… y todo lo que se lee es un `Number`. Como el compilador no sabe el tipo exacto, no permite añadir elementos. Para añadir se usa `? super Integer`, que es el comodín con límite inferior (regla PECS: *producer extends, consumer super*).",
+      "difficulty": 2,
+      "tags": [
+        "genericos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-065",
+      "moduleId": "prog",
+      "topicId": "lambdas",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nString r = Stream.of(\"ana\", \"luis\", \"eva\", \"marta\")\n        .filter(n -> n.length() > 3)\n        .map(String::toUpperCase)\n        .collect(Collectors.joining(\",\"));\nSystem.out.println(r);\n```",
+      "options": [
+        "`ANA,LUIS,EVA,MARTA`",
+        "`LUIS,MARTA`",
+        "`luis,marta`",
+        "`ANA,EVA`"
+      ],
+      "correct": 1,
+      "explanation": "`filter` conserva los nombres de más de 3 letras («luis» y «marta»), `map` los pasa a mayúsculas y `joining(\",\")` los concatena separados por comas. Los nombres de 3 letras no cumplen `> 3`.",
+      "difficulty": 2,
+      "tags": [
+        "streams"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-066",
+      "moduleId": "prog",
+      "topicId": "lambdas",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nSystem.out.println(IntStream.rangeClosed(1, 4).map(n -> n * n).sum());\n```",
+      "options": [
+        "`30`",
+        "`10`",
+        "`14`",
+        "`16`"
+      ],
+      "correct": 0,
+      "explanation": "`rangeClosed(1, 4)` genera 1, 2, 3 y 4 (incluye el extremo); al elevar al cuadrado se obtiene 1, 4, 9 y 16, que suman 30. Con `range(1, 4)` el 4 quedaría fuera y la suma sería 14.",
+      "difficulty": 1,
+      "tags": [
+        "streams"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-067",
+      "moduleId": "prog",
+      "topicId": "lambdas",
+      "stem": "¿Para qué sirve `Optional<T>` en Java 8+?",
+      "options": [
+        "Para declarar parámetros opcionales en los métodos",
+        "Para que un atributo sea opcional al serializar",
+        "Para capturar excepciones dentro de una lambda",
+        "Para representar un valor que puede estar ausente sin devolver `null`, obligando a tratar el caso vacío (con `orElse`, `ifPresent`, `map`…)"
+      ],
+      "correct": 3,
+      "explanation": "`Optional` es un contenedor que puede tener un valor o estar vacío; métodos como `findFirst` o `max` de los streams lo devuelven. Java no tiene parámetros opcionales (se usa sobrecarga), la serialización no tiene que ver con `Optional` y las excepciones en lambdas se gestionan con `try-catch` dentro de ellas.",
+      "difficulty": 2,
+      "tags": [
+        "optional"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-068",
+      "moduleId": "prog",
+      "topicId": "lambdas",
+      "stem": "¿Qué ocurre si en un stream se encadenan `filter` y `map` pero no se llama a ninguna operación terminal?",
+      "options": [
+        "Se procesan todos los elementos y el resultado se descarta",
+        "Se lanza una excepción",
+        "No se procesa ningún elemento: las operaciones intermedias son perezosas y solo se ejecutan cuando hay una operación terminal",
+        "Se procesa solo el primer elemento"
+      ],
+      "correct": 2,
+      "explanation": "Las operaciones intermedias (`filter`, `map`, `sorted`…) solo construyen el flujo; el trabajo empieza con una operación terminal como `collect`, `forEach`, `count` o `reduce`. Sin ella no se evalúa nada, no hay excepción y no se procesa ningún elemento.",
+      "difficulty": 2,
+      "tags": [
+        "streams",
+        "lazy"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-069",
+      "moduleId": "prog",
+      "topicId": "lambdas",
+      "stem": "¿Qué interfaz funcional de `java.util.function` recibe un argumento y devuelve un `boolean`?",
+      "options": [
+        "`Function<T, R>`",
+        "`Consumer<T>`",
+        "`Predicate<T>`",
+        "`Supplier<T>`"
+      ],
+      "correct": 2,
+      "explanation": "`Predicate<T>` define `boolean test(T t)` y es lo que recibe `filter`. `Function<T, R>` transforma un T en un R (`map`), `Consumer<T>` recibe un valor y no devuelve nada (`forEach`) y `Supplier<T>` no recibe nada y devuelve un valor.",
+      "difficulty": 2,
+      "tags": [
+        "interfaces-funcionales"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-070",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "Indica qué imprime este fragmento de Java:\n\n```java\nstatic int f(int n) { return n <= 1 ? 1 : n * f(n - 1); }\n\nSystem.out.println(f(5));\n```",
+      "options": [
+        "`24`",
+        "`120`",
+        "`15`",
+        "`5`"
+      ],
+      "correct": 1,
+      "explanation": "Es el factorial recursivo: f(5) = 5 · 4 · 3 · 2 · 1 = 120. El caso base, `n <= 1`, detiene la recursión. 24 es el factorial de 4 y 15 sería la suma de 1 a 5.",
+      "difficulty": 2,
+      "tags": [
+        "recursividad"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-071",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿Qué ocurre si un método recursivo no tiene un caso base alcanzable?",
+      "options": [
+        "Las llamadas se acumulan en la pila hasta lanzar `StackOverflowError`",
+        "Entra en un bucle infinito que nunca termina",
+        "El compilador da error",
+        "Devuelve 0"
+      ],
+      "correct": 0,
+      "explanation": "Cada llamada ocupa un marco en la pila; sin caso base se agota y la JVM lanza `StackOverflowError`. A diferencia de un bucle infinito, la recursión infinita consume memoria y termina con error. El compilador no detecta este problema.",
+      "difficulty": 2,
+      "tags": [
+        "recursividad"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "prog-072",
+      "moduleId": "prog",
+      "topicId": "algoritmos",
+      "stem": "¿En qué consiste el algoritmo de ordenación por **selección**?",
+      "options": [
+        "Se comparan elementos adyacentes y se intercambian si están desordenados",
+        "Se inserta cada elemento en su posición dentro de la parte ya ordenada",
+        "Se divide el array en mitades, se ordenan y se mezclan",
+        "En cada pasada se busca el menor elemento de la parte no ordenada y se intercambia con el primero de esa parte"
+      ],
+      "correct": 3,
+      "explanation": "La selección hace siempre O(n²) comparaciones, pero como mucho n − 1 intercambios. Comparar e intercambiar adyacentes es la burbuja, insertar en la parte ordenada es la inserción y dividir y mezclar es mergesort.",
+      "difficulty": 2,
+      "tags": [
+        "seleccion"
+      ],
+      "status": "unverified"
     }
   ]
 }

@@ -367,6 +367,296 @@
         "at": "2026-12-01",
         "note": "Verificada con los apuntes"
       }
+    },
+    {
+      "id": "ad-016",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "En Java, ¿qué diferencia hay entre los flujos de bytes y los de caracteres?",
+      "options": [
+        "Los de bytes (`InputStream`/`OutputStream`) manejan datos binarios; los de caracteres (`Reader`/`Writer`) manejan texto aplicando una codificación",
+        "Los de caracteres son siempre más rápidos",
+        "Los de bytes solo sirven para ficheros y los de caracteres para la red",
+        "No hay diferencia, son intercambiables"
+      ],
+      "correct": 0,
+      "explanation": "Los flujos de caracteres convierten bytes en caracteres según una codificación (UTF-8, ISO-8859-1…), por eso son los adecuados para texto; para imágenes o datos binarios se usan los de bytes. Ambos sirven para cualquier origen (ficheros, red, memoria) y no son intercambiables sin un puente como `InputStreamReader`.",
+      "difficulty": 1,
+      "tags": [
+        "flujos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-017",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "¿Qué hace `Files.readAllLines(Path.of(\"datos.txt\"))`?",
+      "options": [
+        "Devuelve un `Stream<String>` perezoso con las líneas",
+        "Lee solo la primera línea",
+        "Devuelve el contenido como un único `byte[]`",
+        "Lee todo el fichero y devuelve una `List<String>` con una línea por elemento, en UTF-8 por defecto"
+      ],
+      "correct": 3,
+      "explanation": "`readAllLines` carga el fichero completo en memoria como lista de líneas, lo que no conviene para ficheros muy grandes. El `Stream` perezoso lo devuelve `Files.lines`, y el `byte[]` lo devuelve `Files.readAllBytes`.",
+      "difficulty": 2,
+      "tags": [
+        "nio"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-018",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "¿Qué debe cumplir una clase para que sus objetos se puedan escribir con `ObjectOutputStream.writeObject`?",
+      "options": [
+        "Tener todos sus atributos públicos",
+        "Sobrescribir `toString()`",
+        "Implementar la interfaz `java.io.Serializable`",
+        "Tener un constructor sin parámetros público"
+      ],
+      "correct": 2,
+      "explanation": "`Serializable` es una interfaz de marca, sin métodos; si la clase o alguno de sus atributos no serializables no la implementa, se lanza `NotSerializableException`. La visibilidad de los atributos y `toString` no influyen, y el constructor sin parámetros solo se exige a la primera superclase no serializable.",
+      "difficulty": 2,
+      "tags": [
+        "serializacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-019",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "¿Para qué sirve un **XML Schema** (XSD)?",
+      "options": [
+        "Para transformar un XML en HTML",
+        "Para definir la estructura, los elementos y los tipos de datos válidos de un documento XML y poder validarlo",
+        "Para consultar nodos de un documento XML",
+        "Para dar estilo visual a un XML"
+      ],
+      "correct": 1,
+      "explanation": "Un XSD describe qué elementos y atributos admite un XML, en qué orden y con qué tipos; un documento que lo cumple es válido. Transformar es la función de XSLT, consultar nodos la de XPath o XQuery, y el estilo visual se da con CSS o XSL-FO.",
+      "difficulty": 2,
+      "tags": [
+        "xml"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-020",
+      "moduleId": "ad",
+      "topicId": "ficheros",
+      "stem": "¿Qué selecciona la expresión XPath `//libro[@año > 2000]/titulo`?",
+      "options": [
+        "Solo el primer libro posterior a 2000",
+        "Los elementos `titulo` hijos de cualquier `libro`, en cualquier nivel, cuyo atributo `año` sea mayor que 2000",
+        "Los atributos `año` de todos los libros",
+        "Los elementos `libro` que tienen un hijo `titulo`"
+      ],
+      "correct": 1,
+      "explanation": "`//` busca en cualquier profundidad, el predicado entre corchetes filtra por el atributo (`@` indica atributo) y `/titulo` baja a los hijos con ese nombre. Para quedarse con el primero habría que añadir `[1]`, y el resultado son los títulos, no los libros ni los atributos.",
+      "difficulty": 2,
+      "tags": [
+        "xml",
+        "xpath"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-021",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "¿Qué clase de JDBC se usa para obtener una conexión a partir de una URL, un usuario y una contraseña?",
+      "options": [
+        "`DriverManager`",
+        "`ResultSet`",
+        "`Statement`",
+        "`SQLException`"
+      ],
+      "correct": 0,
+      "explanation": "`DriverManager.getConnection(url, usuario, clave)` devuelve un objeto `Connection` (en aplicaciones grandes se prefiere un `DataSource` con un *pool* de conexiones). `Statement` ejecuta sentencias, `ResultSet` recorre resultados y `SQLException` es la excepción de JDBC.",
+      "difficulty": 1,
+      "tags": [
+        "conexion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-022",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "¿Qué método de `Statement` conviene usar para ejecutar una sentencia `SELECT`?",
+      "options": [
+        "`executeUpdate`, que devuelve el número de filas",
+        "`executeBatch`",
+        "`commit`",
+        "`executeQuery`, que devuelve un `ResultSet`"
+      ],
+      "correct": 3,
+      "explanation": "`executeQuery` es para consultas que devuelven filas. `executeUpdate` es para `INSERT`, `UPDATE`, `DELETE` y DDL y devuelve un entero, `executeBatch` ejecuta un lote de actualizaciones y `commit` es un método de `Connection` que confirma la transacción.",
+      "difficulty": 2,
+      "tags": [
+        "execute"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-023",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "¿Cómo se obtiene con JDBC el valor de la clave autogenerada tras un `INSERT`?",
+      "options": [
+        "Ejecutando `SELECT MAX(id)` justo después",
+        "Llamando a `executeUpdate`, que devuelve la clave",
+        "Preparando la sentencia con `Statement.RETURN_GENERATED_KEYS` y leyendo después `getGeneratedKeys()`",
+        "No es posible con JDBC"
+      ],
+      "correct": 2,
+      "explanation": "`con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)` y después `ps.getGeneratedKeys()` devuelven un `ResultSet` con las claves. `SELECT MAX(id)` falla con inserciones concurrentes y `executeUpdate` devuelve el número de filas afectadas, no la clave.",
+      "difficulty": 2,
+      "tags": [
+        "claves-generadas"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-024",
+      "moduleId": "ad",
+      "topicId": "jdbc",
+      "stem": "¿Qué interfaz de JDBC permite conocer el número de columnas y sus nombres y tipos a partir de un resultado?",
+      "options": [
+        "`DatabaseMetaData`",
+        "`Connection`",
+        "`ResultSetMetaData`",
+        "`Driver`"
+      ],
+      "correct": 2,
+      "explanation": "`rs.getMetaData()` devuelve un `ResultSetMetaData`, con `getColumnCount()`, `getColumnName(i)` y `getColumnTypeName(i)`. `DatabaseMetaData` describe la base de datos en su conjunto (tablas, versión del SGBD…), y `Connection` y `Driver` no ofrecen esa información.",
+      "difficulty": 2,
+      "tags": [
+        "metadatos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-025",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "¿Qué ventaja principal aporta un ORM como Hibernate?",
+      "options": [
+        "Que la base de datos deja de necesitar claves primarias",
+        "Mapear clases a tablas para trabajar con objetos en lugar de escribir SQL y convertir resultados a mano",
+        "Que no hace falta ningún SGBD",
+        "Que las consultas son siempre más rápidas que el SQL escrito a mano"
+      ],
+      "correct": 1,
+      "explanation": "El ORM resuelve el desajuste entre el modelo de objetos y el relacional: genera el SQL y convierte las filas en objetos. Sigue necesitando un SGBD y claves primarias (`@Id`), y no garantiza mejor rendimiento; mal usado puede generar muchas consultas, como en el problema N+1.",
+      "difficulty": 1,
+      "tags": [
+        "jpa"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-026",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "En JPA, ¿en qué estado queda una entidad tras llamar a `entityManager.persist(e)` dentro de una transacción?",
+      "options": [
+        "Gestionada (*managed*): sus cambios se sincronizan con la base de datos al confirmar",
+        "Separada (*detached*)",
+        "Eliminada (*removed*)",
+        "Nueva (*new* o *transient*)"
+      ],
+      "correct": 0,
+      "explanation": "`persist` convierte una entidad nueva en gestionada por el contexto de persistencia; al hacer `commit` (o `flush`) se inserta, y los cambios posteriores también se guardan. Queda separada al cerrar el contexto, eliminada tras `remove` y era nueva antes de `persist`.",
+      "difficulty": 2,
+      "tags": [
+        "jpa",
+        "estados"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-027",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "¿En qué consiste el problema de las **N+1 consultas** en un ORM?",
+      "options": [
+        "Se necesitan N+1 tablas para mapear N clases",
+        "El ORM ejecuta cada consulta N+1 veces por seguridad",
+        "Hay N+1 conexiones abiertas a la vez",
+        "Se lanza una consulta para obtener N entidades y otra adicional por cada una al acceder a una relación perezosa"
+      ],
+      "correct": 3,
+      "explanation": "Al recorrer una lista y acceder a una relación `LAZY` de cada elemento, el ORM hace una consulta por elemento. Se evita con `JOIN FETCH` en JPQL, grafos de entidad o carga por lotes. No tiene relación con el número de tablas, con repetir consultas ni con las conexiones.",
+      "difficulty": 2,
+      "tags": [
+        "jpa",
+        "n+1"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-028",
+      "moduleId": "ad",
+      "topicId": "orm",
+      "stem": "¿Qué hace la anotación `@GeneratedValue(strategy = GenerationType.IDENTITY)` sobre el atributo `@Id`?",
+      "options": [
+        "Genera un UUID aleatorio en Java",
+        "Obliga a asignar el id manualmente antes de persistir",
+        "Usa una secuencia de la base de datos",
+        "Delega la generación de la clave en una columna autoincremental de la base de datos"
+      ],
+      "correct": 3,
+      "explanation": "`IDENTITY` usa columnas `AUTO_INCREMENT` o `IDENTITY` del SGBD, y el id se conoce tras la inserción. `SEQUENCE` usaría una secuencia, los UUID se configuran con `GenerationType.UUID` (JPA 3.1) y, sin `@GeneratedValue`, el id se asigna a mano.",
+      "difficulty": 2,
+      "tags": [
+        "jpa",
+        "generatedvalue"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-029",
+      "moduleId": "ad",
+      "topicId": "bd-objetos-nosql",
+      "stem": "En MongoDB, ¿qué hace `db.productos.updateOne({ _id: 5 }, { $set: { precio: 20 } })`?",
+      "options": [
+        "Sustituye el documento entero por `{ precio: 20 }`",
+        "Inserta un documento nuevo con precio 20",
+        "Cambia a 20 el campo `precio` del documento con `_id` 5 y deja intactos los demás campos",
+        "Actualiza el precio de todos los productos"
+      ],
+      "correct": 2,
+      "explanation": "`$set` modifica solo los campos indicados (y los crea si no existen). Sin el operador, `replaceOne` sustituiría el documento completo. `updateOne` modifica como mucho un documento y no inserta salvo que se pase `{ upsert: true }`; para todos los que cumplen el filtro existe `updateMany`.",
+      "difficulty": 2,
+      "tags": [
+        "mongodb"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "ad-030",
+      "moduleId": "ad",
+      "topicId": "bd-objetos-nosql",
+      "stem": "En el *framework* de agregación de MongoDB, ¿qué etapa equivale aproximadamente a `GROUP BY` de SQL?",
+      "options": [
+        "`$match`",
+        "`$group`",
+        "`$project`",
+        "`$sort`"
+      ],
+      "correct": 1,
+      "explanation": "`$group` agrupa por una expresión `_id` y calcula acumuladores como `$sum` o `$avg`. `$match` filtra documentos (como `WHERE`, o `HAVING` si va después de agrupar), `$project` elige y transforma campos (como la lista del `SELECT`) y `$sort` ordena.",
+      "difficulty": 2,
+      "tags": [
+        "mongodb",
+        "agregacion"
+      ],
+      "status": "unverified"
     }
   ]
 }

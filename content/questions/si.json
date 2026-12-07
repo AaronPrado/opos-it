@@ -855,6 +855,643 @@
         "extension-de-signo"
       ],
       "status": "unverified"
+    },
+    {
+      "id": "si-038",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Qué componente de la CPU realiza las operaciones aritméticas y lógicas?",
+      "options": [
+        "La unidad aritmético-lógica (ALU)",
+        "La unidad de control",
+        "El contador de programa",
+        "El bus de direcciones"
+      ],
+      "correct": 0,
+      "explanation": "La ALU ejecuta sumas, restas, comparaciones y operaciones lógicas. La unidad de control interpreta las instrucciones y coordina al resto de componentes, el contador de programa es un registro que guarda la dirección de la siguiente instrucción y el bus de direcciones transporta direcciones de memoria, no realiza cálculos.",
+      "difficulty": 1,
+      "tags": [
+        "cpu"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-039",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Qué registro de la CPU contiene la dirección de memoria de la **siguiente** instrucción que se va a ejecutar?",
+      "options": [
+        "El registro de instrucción (IR)",
+        "El acumulador",
+        "El registro de estado",
+        "El contador de programa (PC)"
+      ],
+      "correct": 3,
+      "explanation": "El contador de programa (PC) apunta a la siguiente instrucción y se incrementa en cada ciclo, salvo en los saltos. El registro de instrucción guarda la instrucción que se está ejecutando, el acumulador almacena resultados intermedios de la ALU y el registro de estado guarda indicadores como cero, acarreo o desbordamiento.",
+      "difficulty": 2,
+      "tags": [
+        "cpu",
+        "registros"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-040",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "En la arquitectura de un ordenador, ¿qué determina el ancho del **bus de direcciones**?",
+      "options": [
+        "La cantidad de bits que se transfieren en cada lectura de datos",
+        "La frecuencia de reloj del procesador",
+        "La cantidad máxima de posiciones de memoria que se pueden direccionar",
+        "El número de núcleos del procesador"
+      ],
+      "correct": 2,
+      "explanation": "Con un bus de direcciones de n líneas se pueden direccionar 2ⁿ posiciones: por ejemplo, 32 bits permiten 4 GiB con direccionamiento por bytes. Los bits transferidos en cada acceso dependen del bus de datos; la frecuencia de reloj y el número de núcleos son características del procesador independientes del bus.",
+      "difficulty": 2,
+      "tags": [
+        "buses"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-041",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Qué nivel de RAID reparte los datos en bandas y la paridad distribuida entre todos los discos, y tolera el fallo de **un** disco?",
+      "options": [
+        "RAID 0",
+        "RAID 1",
+        "RAID 5",
+        "RAID 6"
+      ],
+      "correct": 2,
+      "explanation": "RAID 5 necesita al menos tres discos, distribuye la paridad entre todos y sobrevive al fallo de uno. RAID 0 reparte en bandas sin redundancia (no tolera fallos), RAID 1 es un espejo sin paridad y RAID 6 usa doble paridad, por lo que tolera el fallo de dos discos.",
+      "difficulty": 2,
+      "tags": [
+        "raid"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-042",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Qué ventaja principal tiene un disco SSD frente a un disco duro mecánico (HDD)?",
+      "options": [
+        "Mayor capacidad por euro",
+        "Menor tiempo de acceso, porque no tiene partes móviles",
+        "Un número ilimitado de ciclos de escritura",
+        "No necesita sistema de ficheros"
+      ],
+      "correct": 1,
+      "explanation": "Un SSD guarda los datos en memoria flash, sin cabezales ni platos, así que el tiempo de acceso es mucho menor. El HDD sigue siendo más barato por gigabyte, las celdas flash tienen un número limitado de ciclos de escritura y cualquier unidad de almacenamiento necesita un sistema de ficheros para organizar los datos.",
+      "difficulty": 1,
+      "tags": [
+        "almacenamiento"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-043",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿Qué sustituye UEFI en los ordenadores actuales?",
+      "options": [
+        "La BIOS tradicional, como firmware de arranque",
+        "El sistema operativo",
+        "El gestor de dispositivos del sistema operativo",
+        "La memoria caché del procesador"
+      ],
+      "correct": 0,
+      "explanation": "UEFI es la especificación de firmware que sustituye a la BIOS clásica: inicializa el hardware y arranca el cargador del sistema operativo, admite discos con tabla GPT y el arranque seguro (*Secure Boot*). No es un sistema operativo, ni un gestor de dispositivos, ni tiene relación con la caché.",
+      "difficulty": 1,
+      "tags": [
+        "firmware"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-044",
+      "moduleId": "si",
+      "topicId": "hardware",
+      "stem": "¿En qué principio se basa la eficacia de la memoria caché?",
+      "options": [
+        "En que la caché tiene más capacidad que la memoria principal",
+        "En que la caché es una memoria no volátil",
+        "En que los programas acceden a la memoria de forma aleatoria y uniforme",
+        "En la localidad de referencia, temporal y espacial, de los programas"
+      ],
+      "correct": 3,
+      "explanation": "Los programas tienden a reutilizar datos recientes (localidad temporal) y a acceder a posiciones cercanas (localidad espacial), por lo que una memoria pequeña y rápida acierta la mayoría de los accesos. La caché es más pequeña que la memoria principal, es volátil, y si los accesos fueran aleatorios y uniformes la caché apenas serviría.",
+      "difficulty": 2,
+      "tags": [
+        "memoria",
+        "cache"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-045",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "¿Qué diferencia hay entre un **programa** y un **proceso**?",
+      "options": [
+        "Son sinónimos",
+        "Un proceso es el código fuente y el programa es el código compilado",
+        "Un programa solo puede ejecutarse como un único proceso a la vez",
+        "Un programa es un fichero ejecutable pasivo; un proceso es un programa en ejecución con su propio estado y recursos"
+      ],
+      "correct": 3,
+      "explanation": "El programa es la secuencia de instrucciones almacenada; el proceso es una instancia en ejecución, con su contador de programa, registros, memoria y recursos asignados. Un mismo programa puede ejecutarse en varios procesos a la vez, y la distinción no tiene que ver con código fuente o compilado.",
+      "difficulty": 1,
+      "tags": [
+        "procesos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-046",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "Tres procesos llegan a la vez con ráfagas de CPU de 6, 3 y 1 ms, en ese orden. Con planificación **FCFS**, ¿cuál es el tiempo de espera medio?",
+      "options": [
+        "3 ms",
+        "1,67 ms",
+        "5 ms",
+        "10 ms"
+      ],
+      "correct": 2,
+      "explanation": "Con FCFS se atienden por orden de llegada: el primero espera 0 ms, el segundo 6 ms y el tercero 6 + 3 = 9 ms. La media es (0 + 6 + 9) / 3 = 5 ms. Con SJF (primero el más corto) las esperas serían 0, 1 y 4 ms, con una media de 1,67 ms; los otros valores no corresponden a ningún orden.",
+      "difficulty": 2,
+      "tags": [
+        "planificacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-047",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "¿Qué algoritmo de planificación minimiza el tiempo de espera medio cuando se conocen de antemano las ráfagas de CPU?",
+      "options": [
+        "FCFS (primero en llegar, primero en ser atendido)",
+        "SJF (primero el trabajo más corto)",
+        "Round Robin",
+        "Planificación por prioridades fijas"
+      ],
+      "correct": 1,
+      "explanation": "SJF es óptimo en tiempo de espera medio: atender primero los trabajos cortos reduce la espera acumulada del resto. FCFS puede hacer esperar a muchos procesos cortos tras uno largo (efecto convoy), Round Robin busca equidad y buen tiempo de respuesta, no minimizar la espera media, y las prioridades fijas dependen de un criterio ajeno a la duración.",
+      "difficulty": 2,
+      "tags": [
+        "planificacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-048",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "Con páginas de 4 KiB, ¿qué número de página y qué desplazamiento corresponden a la dirección lógica 9000?",
+      "options": [
+        "Página 2, desplazamiento 808",
+        "Página 2, desplazamiento 9000",
+        "Página 9, desplazamiento 0",
+        "Página 3, desplazamiento 808"
+      ],
+      "correct": 0,
+      "explanation": "4 KiB son 4096 bytes. 9000 / 4096 da cociente 2 (página) y resto 9000 − 8192 = 808 (desplazamiento). El desplazamiento nunca puede ser mayor que el tamaño de la página, y la página 3 empezaría en la dirección 12288.",
+      "difficulty": 2,
+      "tags": [
+        "memoria",
+        "paginacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-049",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "¿Qué es un **fallo de página** en un sistema con memoria virtual?",
+      "options": [
+        "Un acceso a una página que no está cargada en memoria física, por lo que el sistema operativo debe traerla del almacenamiento secundario",
+        "Un error de hardware en un módulo de RAM",
+        "Un intento de acceder a una dirección de otro proceso, que siempre termina el programa",
+        "Que la tabla de páginas se ha llenado"
+      ],
+      "correct": 0,
+      "explanation": "El fallo de página es una interrupción normal en memoria virtual: la página es válida pero está en disco, y el sistema la carga (reemplazando otra si hace falta) y reanuda la instrucción. No es una avería de la RAM, no implica acceder a memoria ajena (eso sería una violación de segmento) y no tiene que ver con llenar la tabla de páginas.",
+      "difficulty": 2,
+      "tags": [
+        "memoria",
+        "virtual"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-050",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "Con 3 marcos y el algoritmo de reemplazo **FIFO**, ¿cuántos fallos de página produce la secuencia de referencias 1, 2, 3, 4, 1, 2?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "correct": 3,
+      "explanation": "Los tres primeros accesos (1, 2, 3) son fallos. El 4 provoca fallo y expulsa al 1 (el más antiguo); el 1 provoca fallo y expulsa al 2; el 2 provoca fallo y expulsa al 3. En total 6 fallos: con FIFO, cada página se expulsa justo antes de volver a necesitarse.",
+      "difficulty": 3,
+      "tags": [
+        "memoria",
+        "reemplazo"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-051",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "¿Qué es la **sección crítica** de un proceso o hilo?",
+      "options": [
+        "La parte del código del núcleo que no puede interrumpirse",
+        "El código que se ejecuta al terminar el proceso",
+        "El fragmento de código que accede a recursos compartidos y no debe ejecutarse a la vez por varios procesos",
+        "La zona de memoria reservada a la pila"
+      ],
+      "correct": 2,
+      "explanation": "La sección crítica es el código que manipula datos compartidos; la exclusión mutua garantiza que solo un proceso la ejecute a la vez. No se refiere al núcleo, ni al código de terminación, ni a una zona de memoria.",
+      "difficulty": 2,
+      "tags": [
+        "sincronizacion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-052",
+      "moduleId": "si",
+      "topicId": "so",
+      "stem": "En Linux, ¿qué diferencia hay entre un **enlace duro** y un **enlace simbólico**?",
+      "options": [
+        "El enlace simbólico apunta al mismo inodo y el duro guarda la ruta",
+        "El enlace duro es otra entrada de directorio que apunta al mismo inodo; el simbólico es un fichero que contiene la ruta del destino",
+        "Los enlaces duros pueden apuntar a directorios y cruzar sistemas de ficheros; los simbólicos no",
+        "No hay diferencia práctica"
+      ],
+      "correct": 1,
+      "explanation": "Un enlace duro (`ln`) comparte inodo con el original: si se borra el nombre original, el contenido sigue accesible. Un enlace simbólico (`ln -s`) guarda una ruta y queda roto si el destino desaparece. Son los simbólicos los que pueden cruzar sistemas de ficheros y apuntar a directorios; los duros no.",
+      "difficulty": 1,
+      "tags": [
+        "ficheros"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-053",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué comando de Linux muestra los procesos en ejecución de todos los usuarios?",
+      "options": [
+        "`ls -a`",
+        "`ps aux`",
+        "`df -h`",
+        "`who`"
+      ],
+      "correct": 1,
+      "explanation": "`ps aux` lista todos los procesos con su usuario, PID, consumo de CPU y memoria. `ls -a` lista ficheros (incluidos los ocultos), `df -h` muestra el espacio libre de los sistemas de ficheros y `who` muestra los usuarios conectados.",
+      "difficulty": 1,
+      "tags": [
+        "comandos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-054",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué señal envía por defecto el comando `kill 1234`?",
+      "options": [
+        "SIGTERM (15), que pide al proceso que termine y le permite hacer limpieza",
+        "SIGKILL (9), que lo termina inmediatamente",
+        "SIGSTOP, que lo pausa",
+        "SIGHUP (1), que recarga su configuración"
+      ],
+      "correct": 0,
+      "explanation": "Sin indicar señal, `kill` envía SIGTERM, que el proceso puede capturar para cerrar ordenadamente. SIGKILL (`kill -9`) no se puede capturar ni ignorar, SIGSTOP detiene el proceso sin terminarlo y SIGHUP se usa por convención para pedir a algunos servicios que relean su configuración.",
+      "difficulty": 1,
+      "tags": [
+        "comandos",
+        "procesos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-055",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué hace `ls /noexiste 2> errores.txt`?",
+      "options": [
+        "Redirige la salida estándar al fichero errores.txt",
+        "Añade la salida al final de errores.txt",
+        "Ejecuta el comando dos veces",
+        "Redirige la salida de error estándar al fichero errores.txt"
+      ],
+      "correct": 3,
+      "explanation": "El descriptor 2 es la salida de error (*stderr*); `2>` la redirige a un fichero, sobrescribiéndolo. La salida estándar es el descriptor 1 (`>` o `1>`), añadir al final se hace con `>>` y el número no indica repeticiones.",
+      "difficulty": 2,
+      "tags": [
+        "comandos",
+        "redireccion"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-056",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué muestra `cat /etc/passwd | cut -d: -f1 | sort | head -n 3`?",
+      "options": [
+        "Las tres primeras líneas completas de /etc/passwd",
+        "Los tres usuarios con el UID más bajo",
+        "Los tres primeros nombres de usuario en orden alfabético",
+        "El número de usuarios del sistema"
+      ],
+      "correct": 2,
+      "explanation": "`cut -d: -f1` extrae el primer campo (el nombre de usuario) usando `:` como separador; `sort` los ordena alfabéticamente y `head -n 3` se queda con los tres primeros. No muestra líneas completas, no ordena por UID (habría que usar `sort -t: -k3 -n` sobre el fichero) y no cuenta (eso sería `wc -l`).",
+      "difficulty": 2,
+      "tags": [
+        "comandos",
+        "tuberias"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-057",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué comando de Linux crea un usuario nuevo con su directorio personal?",
+      "options": [
+        "`passwd usuario`",
+        "`chown usuario`",
+        "`useradd -m usuario`",
+        "`su usuario`"
+      ],
+      "correct": 2,
+      "explanation": "`useradd -m` crea la cuenta y su directorio en /home (en Debian y derivados también existe el envoltorio interactivo `adduser`). `passwd` cambia la contraseña, `chown` cambia el propietario de ficheros y `su` abre una sesión como otro usuario ya existente.",
+      "difficulty": 1,
+      "tags": [
+        "usuarios"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-058",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué efecto tiene el permiso especial **sticky bit** en un directorio como `/tmp`?",
+      "options": [
+        "Los ficheros creados heredan el grupo del directorio",
+        "Solo el propietario de un fichero (o del directorio, o root) puede borrarlo o renombrarlo, aunque otros tengan permiso de escritura en el directorio",
+        "Los programas del directorio se ejecutan con los permisos de su propietario",
+        "El directorio no puede borrarse nunca"
+      ],
+      "correct": 1,
+      "explanation": "El sticky bit (`chmod +t`, la `t` en `drwxrwxrwt`) impide que un usuario borre ficheros ajenos en un directorio compartido. Heredar el grupo es el efecto de SGID en directorios, ejecutar con los permisos del propietario es SUID en ficheros, y el sticky bit no impide borrar el propio directorio.",
+      "difficulty": 2,
+      "tags": [
+        "permisos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-059",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "¿Qué hace `find /home -name \"*.log\" -mtime -7`?",
+      "options": [
+        "Busca bajo /home los ficheros terminados en .log modificados en los últimos 7 días",
+        "Busca los ficheros .log de más de 7 días de antigüedad",
+        "Borra los ficheros .log de /home",
+        "Busca en el contenido de los ficheros la cadena «.log»"
+      ],
+      "correct": 0,
+      "explanation": "`-name` filtra por nombre con comodines y `-mtime -7` selecciona los modificados hace menos de 7 días (`+7` serían los de más de 7). `find` no borra nada salvo que se añada `-delete`, y buscar dentro del contenido es tarea de `grep`.",
+      "difficulty": 2,
+      "tags": [
+        "comandos",
+        "busqueda"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-060",
+      "moduleId": "si",
+      "topicId": "linux-windows",
+      "stem": "En Windows, ¿qué comando crea una cuenta de usuario local desde la línea de comandos?",
+      "options": [
+        "`useradd nombre`",
+        "`whoami /add nombre`",
+        "`ipconfig /user nombre`",
+        "`net user nombre contraseña /add`"
+      ],
+      "correct": 3,
+      "explanation": "`net user` gestiona cuentas locales y con `/add` crea una nueva (en PowerShell también existe `New-LocalUser`). `useradd` es de Linux, `whoami` solo muestra el usuario actual e `ipconfig` muestra la configuración de red.",
+      "difficulty": 1,
+      "tags": [
+        "windows",
+        "usuarios"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-061",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿En qué capa del modelo OSI trabaja un **switch** convencional?",
+      "options": [
+        "Capa 1, física",
+        "Capa 3, de red, usando direcciones IP",
+        "Capa 4, de transporte",
+        "Capa 2, de enlace de datos, usando direcciones MAC"
+      ],
+      "correct": 3,
+      "explanation": "Un switch reenvía tramas según la dirección MAC de destino y su tabla de direcciones, lo que corresponde a la capa de enlace. La capa física es la de los concentradores (*hubs*) y repetidores, la capa de red es la de los routers y la de transporte es la de TCP y UDP (existen switches de capa 3, pero no son los convencionales).",
+      "difficulty": 1,
+      "tags": [
+        "osi"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-062",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Qué protocolo obtiene la dirección MAC asociada a una dirección IPv4 dentro de la red local?",
+      "options": [
+        "DNS",
+        "DHCP",
+        "ARP",
+        "ICMP"
+      ],
+      "correct": 2,
+      "explanation": "ARP pregunta por difusión «¿quién tiene esta IP?» y guarda la respuesta en la caché ARP. DNS traduce nombres a IP, DHCP asigna la configuración IP y ICMP transporta mensajes de control y error, como los de `ping`.",
+      "difficulty": 1,
+      "tags": [
+        "protocolos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-063",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Qué máscara de subred en notación decimal corresponde a un prefijo `/20`?",
+      "options": [
+        "255.255.255.240",
+        "255.255.240.0",
+        "255.255.224.0",
+        "255.255.248.0"
+      ],
+      "correct": 1,
+      "explanation": "Un /20 tiene 20 bits a 1: 8 + 8 en los dos primeros octetos y 4 en el tercero (11110000 = 240), así que la máscara es 255.255.240.0. 255.255.255.240 es /28, 255.255.224.0 es /19 y 255.255.248.0 es /21.",
+      "difficulty": 2,
+      "tags": [
+        "subnetting"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-064",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "Se quiere dividir la red `192.168.1.0/24` en subredes de al menos 50 hosts cada una. ¿Qué prefijo se debe usar para obtener el mayor número de subredes?",
+      "options": [
+        "/26",
+        "/25",
+        "/27",
+        "/28"
+      ],
+      "correct": 0,
+      "explanation": "Un /26 deja 6 bits de host: 2⁶ − 2 = 62 hosts, suficientes, y permite 4 subredes. Un /27 solo admite 30 hosts, que no llega, y un /28, 14. Un /25 también cumple (126 hosts), pero da solo 2 subredes.",
+      "difficulty": 2,
+      "tags": [
+        "subnetting"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-065",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Pertenecen a la misma subred los equipos `10.0.5.20/23` y `10.0.4.200/23`?",
+      "options": [
+        "Sí: ambos están en la red 10.0.4.0/23, que va de 10.0.4.0 a 10.0.5.255",
+        "No, porque el tercer octeto es distinto",
+        "No, porque una /23 solo abarca un valor del tercer octeto",
+        "Solo si comparten la puerta de enlace"
+      ],
+      "correct": 0,
+      "explanation": "Un /23 agrupa dos valores consecutivos del tercer octeto empezando en un número par: 10.0.4.0 a 10.0.5.255. Ambas direcciones están dentro de ese rango, así que pertenecen a la misma subred. Que el tercer octeto sea distinto no importa con prefijos menores de /24, y la puerta de enlace no determina la subred.",
+      "difficulty": 2,
+      "tags": [
+        "subnetting"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-066",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Qué puerto TCP utiliza por defecto el protocolo RDP (Escritorio remoto de Windows)?",
+      "options": [
+        "22",
+        "23",
+        "5900",
+        "3389"
+      ],
+      "correct": 3,
+      "explanation": "RDP escucha en el puerto 3389. El 22 es de SSH, el 23 de Telnet y el 5900 de VNC, otro protocolo de escritorio remoto.",
+      "difficulty": 1,
+      "tags": [
+        "puertos"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-067",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Cuál es la secuencia del establecimiento de una conexión TCP (*three-way handshake*)?",
+      "options": [
+        "SYN, ACK, FIN",
+        "ACK, SYN, SYN-ACK",
+        "SYN, SYN-ACK, ACK",
+        "SYN, SYN, ACK"
+      ],
+      "correct": 2,
+      "explanation": "El cliente envía SYN, el servidor responde con SYN-ACK (su propio SYN y la confirmación del recibido) y el cliente confirma con ACK. FIN se usa para cerrar la conexión, no para abrirla, y las otras secuencias no se corresponden con el protocolo.",
+      "difficulty": 2,
+      "tags": [
+        "tcp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-068",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Cuántos bits tiene una dirección IPv6?",
+      "options": [
+        "32",
+        "128",
+        "64",
+        "48"
+      ],
+      "correct": 1,
+      "explanation": "IPv6 usa direcciones de 128 bits, escritas en ocho grupos de cuatro dígitos hexadecimales. IPv4 usa 32 bits, una dirección MAC tiene 48 y 64 bits es el tamaño habitual del identificador de interfaz dentro de una dirección IPv6, no de la dirección completa.",
+      "difficulty": 2,
+      "tags": [
+        "ipv6"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-069",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Para qué sirve NAT en un router doméstico?",
+      "options": [
+        "Para asignar direcciones IP automáticamente a los equipos",
+        "Para que varios equipos con direcciones privadas salgan a Internet compartiendo una dirección IP pública",
+        "Para traducir nombres de dominio a direcciones IP",
+        "Para cifrar el tráfico de la red local"
+      ],
+      "correct": 1,
+      "explanation": "NAT (en concreto PAT o NAT con sobrecarga) traduce las direcciones privadas a la IP pública del router y usa los puertos para distinguir las conexiones. Asignar direcciones es tarea de DHCP, traducir nombres es de DNS, y NAT no cifra nada.",
+      "difficulty": 1,
+      "tags": [
+        "nat"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "si-070",
+      "moduleId": "si",
+      "topicId": "redes",
+      "stem": "¿Qué protocolo utilizan los comandos `ping` y `traceroute` (`tracert` en Windows)?",
+      "options": [
+        "ICMP",
+        "TCP",
+        "ARP",
+        "SNMP"
+      ],
+      "correct": 0,
+      "explanation": "`ping` envía mensajes ICMP *echo request* y espera *echo reply*; `traceroute` se basa en los mensajes ICMP de «tiempo excedido» que devuelven los routers al agotarse el TTL (la versión de Linux envía por defecto datagramas UDP, pero las respuestas siguen siendo ICMP). No usan TCP, ARP resuelve direcciones MAC y SNMP sirve para gestionar dispositivos.",
+      "difficulty": 2,
+      "tags": [
+        "icmp"
+      ],
+      "status": "unverified"
     }
   ]
 }
