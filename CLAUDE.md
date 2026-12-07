@@ -152,7 +152,7 @@ src/features/                      pantallas
   no relacionan el ancho del bus de direcciones con la memoria direccionable), `si-053` (no dicen
   que `ps aux` muestre los procesos de todos los usuarios) y `si-067` (solo nombran el saludo en
   tres pasos, sin SYN, SYN-ACK y ACK). `fragmentos.json` está actualizado en el repositorio de
-  apuntes, pero falta subirlo al almacén con `--only-fragments`.
+  apuntes (rama `claude/epic-cray-zskivc`) y subido al almacén.
 - Pendiente: contrastar con los apuntes las 197 nuevas de los demás módulos y añadir sus
   fragmentos; las 34 antiguas sin verificar, con el uso normal.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
