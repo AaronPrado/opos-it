@@ -147,7 +147,13 @@ src/features/                      pantallas
 - Banco ampliado a 443 preguntas (07/12/2026): 230 nuevas, repartidas por todos los módulos con
   más peso en SI, BD y Programación, todas `unverified` y sin fragmento en `fragmentos.json`. Los
   fragmentos de código Java y JavaScript se comprobaron ejecutándolos.
-- Pendiente: revisar las 264 preguntas sin verificar (contrastar las nuevas con los apuntes y
-  añadir sus fragmentos; el resto, con el uso normal).
+- Contrastadas con los apuntes las 33 nuevas de SI (`si-038` a `si-070`): 30 verificadas y las
+  33 con fragmento (244 en total en `fragmentos.json`). Siguen sin verificar `si-040` (los apuntes
+  no relacionan el ancho del bus de direcciones con la memoria direccionable), `si-053` (no dicen
+  que `ps aux` muestre los procesos de todos los usuarios) y `si-067` (solo nombran el saludo en
+  tres pasos, sin SYN, SYN-ACK y ACK). `fragmentos.json` está actualizado en el repositorio de
+  apuntes, pero falta subirlo al almacén con `--only-fragments`.
+- Pendiente: contrastar con los apuntes las 197 nuevas de los demás módulos y añadir sus
+  fragmentos; las 34 antiguas sin verificar, con el uso normal.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins
   dependen de la variable global `Prism` y el orden se rompe: «Prism is not defined»).

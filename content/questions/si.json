@@ -873,7 +873,12 @@
       "tags": [
         "cpu"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-039",
@@ -893,7 +898,12 @@
         "cpu",
         "registros"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-040",
@@ -931,7 +941,12 @@
       "tags": [
         "raid"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-042",
@@ -950,7 +965,12 @@
       "tags": [
         "almacenamiento"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-043",
@@ -969,7 +989,12 @@
       "tags": [
         "firmware"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-044",
@@ -989,7 +1014,12 @@
         "memoria",
         "cache"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-045",
@@ -1008,7 +1038,12 @@
       "tags": [
         "procesos"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-046",
@@ -1027,7 +1062,12 @@
       "tags": [
         "planificacion"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-047",
@@ -1046,7 +1086,12 @@
       "tags": [
         "planificacion"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-048",
@@ -1066,7 +1111,12 @@
         "memoria",
         "paginacion"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-049",
@@ -1086,7 +1136,12 @@
         "memoria",
         "virtual"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-050",
@@ -1106,7 +1161,12 @@
         "memoria",
         "reemplazo"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-051",
@@ -1125,7 +1185,12 @@
       "tags": [
         "sincronizacion"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-052",
@@ -1144,7 +1209,12 @@
       "tags": [
         "ficheros"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-053",
@@ -1183,7 +1253,12 @@
         "comandos",
         "procesos"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-055",
@@ -1203,7 +1278,12 @@
         "comandos",
         "redireccion"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-056",
@@ -1223,7 +1303,12 @@
         "comandos",
         "tuberias"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-057",
@@ -1242,7 +1327,12 @@
       "tags": [
         "usuarios"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-058",
@@ -1261,7 +1351,12 @@
       "tags": [
         "permisos"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-059",
@@ -1281,7 +1376,12 @@
         "comandos",
         "busqueda"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-060",
@@ -1301,7 +1401,12 @@
         "windows",
         "usuarios"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-061",
@@ -1320,7 +1425,12 @@
       "tags": [
         "osi"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-062",
@@ -1339,7 +1449,12 @@
       "tags": [
         "protocolos"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-063",
@@ -1358,7 +1473,12 @@
       "tags": [
         "subnetting"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-064",
@@ -1377,7 +1497,12 @@
       "tags": [
         "subnetting"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-065",
@@ -1396,7 +1521,12 @@
       "tags": [
         "subnetting"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-066",
@@ -1415,7 +1545,12 @@
       "tags": [
         "puertos"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-067",
@@ -1453,7 +1588,12 @@
       "tags": [
         "ipv6"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-069",
@@ -1472,7 +1612,12 @@
       "tags": [
         "nat"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     },
     {
       "id": "si-070",
@@ -1491,7 +1636,12 @@
       "tags": [
         "icmp"
       ],
-      "status": "unverified"
+      "status": "verified",
+      "review": {
+        "by": "Apuntes",
+        "at": "2026-12-07",
+        "note": "Verificada con los apuntes"
+      }
     }
   ]
 }
