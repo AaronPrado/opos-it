@@ -82,7 +82,7 @@
       "stem": "En un depurador, ¿qué hace la acción **step over** (paso por encima)?",
       "options": [
         "Entra dentro del método que se llama en la línea actual",
-        "Ejecuta la línea actual completa, incluidas las llamadas a métodos, sin entrar en ellos",
+        "Ejecuta la línea entera sin entrar en los métodos",
         "Continúa la ejecución hasta el siguiente punto de ruptura",
         "Sale del método actual y vuelve al que lo llamó"
       ],
@@ -105,10 +105,10 @@
       "topicId": "git",
       "stem": "¿Qué hace `git fetch origin`?",
       "options": [
-        "Descarga los cambios y los fusiona en la rama actual",
-        "Envía los commits locales al remoto",
-        "Descarga los commits y las referencias del remoto sin modificar la rama de trabajo",
-        "Descarta los cambios locales no confirmados"
+        "Descarga los cambios del remoto y los fusiona en la rama actual",
+        "Envía al remoto los commits locales que aún no están publicados",
+        "Descarga los commits del remoto sin tocar la rama de trabajo",
+        "Descarta los cambios locales que todavía no se han confirmado"
       ],
       "correct": 2,
       "explanation": "`fetch` actualiza las ramas de seguimiento remoto (por ejemplo, `origin/main`) para que se puedan revisar antes de integrarlas. `git pull` equivale a `fetch` seguido de `merge` (o de `rebase` si se configura así). Enviar commits es `git push`, y descartar cambios se hace con `git restore` o `git reset --hard`.",
@@ -130,10 +130,10 @@
       "topicId": "git",
       "stem": "¿Por qué se desaconseja hacer `git rebase` de commits que ya se han publicado en una rama compartida?",
       "options": [
-        "Porque borra los commits del remoto sin dejar rastro",
-        "Porque solo funciona con ramas locales",
-        "Porque convierte la rama en un commit de *merge*",
-        "Porque reescribe la historia y crea commits nuevos con hashes distintos, lo que descoloca a quien ya tenía los originales"
+        "Porque borra los commits del remoto sin dejar ningún rastro",
+        "Porque solo funciona con ramas que nunca se han publicado",
+        "Porque convierte toda la rama en un único commit de *merge*",
+        "Porque reescribe la historia y cambia los hashes de los commits"
       ],
       "correct": 3,
       "explanation": "`rebase` vuelve a aplicar los commits sobre una base nueva, y cada commit reaplicado tiene otro hash. Si otras personas trabajaban sobre los commits originales, sus historias divergen y hacen falta *push* forzados e integraciones complicadas. El *rebase* no genera commits de *merge* y se puede usar con cualquier rama; el problema es solo la reescritura de historia compartida.",
@@ -149,10 +149,10 @@
       "topicId": "pruebas",
       "stem": "¿En qué se basan las pruebas de **caja negra**?",
       "options": [
-        "En la especificación: se comprueban las salidas para unas entradas dadas sin mirar el código",
-        "En recorrer todos los caminos del código fuente",
-        "En medir la cobertura de sentencias",
-        "En revisar el código sin ejecutarlo"
+        "En comprobar salidas para unas entradas, sin mirar el código",
+        "En recorrer todos los caminos posibles del código fuente",
+        "En medir qué porcentaje de sentencias se ha ejecutado",
+        "En revisar el código fuente sin llegar a ejecutarlo"
       ],
       "correct": 0,
       "explanation": "La caja negra trata el sistema como opaco y usa técnicas como las particiones de equivalencia o el análisis de valores límite. Recorrer caminos y medir la cobertura es propio de la caja blanca, y revisar el código sin ejecutarlo es una prueba estática, como una inspección o una revisión de código.",
@@ -247,8 +247,8 @@
       "options": [
         "Comprobar el rendimiento con muchos usuarios simultáneos",
         "Validar el sistema con el usuario final antes de la entrega",
-        "Probar cada clase de forma aislada",
-        "Comprobar que un cambio no ha estropeado funcionalidades que antes funcionaban"
+        "Probar cada clase de forma aislada de sus dependencias",
+        "Comprobar que un cambio no ha roto lo que ya funcionaba"
       ],
       "correct": 3,
       "explanation": "Las pruebas de regresión vuelven a ejecutar pruebas ya existentes después de una modificación, y por eso conviene automatizarlas. La carga con muchos usuarios es una prueba de rendimiento o estrés, la validación con el usuario es la prueba de aceptación y probar cada clase por separado son las pruebas unitarias.",
@@ -269,10 +269,10 @@
       "topicId": "refactorizacion",
       "stem": "¿Qué significa **refactorizar** código?",
       "options": [
-        "Añadir funcionalidades nuevas",
-        "Corregir errores detectados en las pruebas",
-        "Cambiar su estructura interna para mejorarla sin alterar su comportamiento externo",
-        "Traducir el programa a otro lenguaje"
+        "Añadir funcionalidades nuevas al código existente",
+        "Corregir los errores detectados en las pruebas",
+        "Mejorar su estructura sin cambiar su comportamiento",
+        "Traducir el programa a otro lenguaje más moderno"
       ],
       "correct": 2,
       "explanation": "Refactorizar es mejorar la legibilidad, eliminar duplicidades o reducir el acoplamiento manteniendo el mismo comportamiento, que se comprueba con las pruebas. Algunos ejemplos son extraer un método, renombrar o mover un método. Añadir funciones o corregir errores sí cambia el comportamiento, así que no es refactorizar.",
@@ -317,10 +317,10 @@
       "topicId": "uml",
       "stem": "En un diagrama de casos de uso, ¿qué diferencia hay entre las relaciones `<<include>>` y `<<extend>>`?",
       "options": [
-        "`<<include>>` incorpora un comportamiento siempre; `<<extend>>` añade un comportamiento opcional o condicional",
-        "`<<extend>>` es siempre obligatoria; `<<include>>` es opcional",
-        "Las dos expresan herencia entre actores",
-        "`<<include>>` solo puede relacionar actores"
+        "`<<include>>` se incorpora siempre; `<<extend>>`, solo en ciertos casos",
+        "`<<extend>>` se incorpora siempre; `<<include>>`, solo en ciertos casos",
+        "Las dos expresan una relación de herencia entre dos actores distintos",
+        "`<<include>>` solo puede relacionar actores y `<<extend>>`, casos de uso"
       ],
       "correct": 0,
       "explanation": "Con `<<include>>`, el caso base siempre ejecuta el caso incluido, como «Realizar pago» que incluye «Validar tarjeta». Con `<<extend>>`, el caso extensor solo se añade en determinadas condiciones, en un punto de extensión. La herencia entre actores o casos de uso es la generalización.",
@@ -365,9 +365,9 @@
       "topicId": "uml",
       "stem": "En un diagrama de actividad UML, ¿qué representa un **rombo**?",
       "options": [
-        "Una acción que se ejecuta",
-        "Un nodo de decisión o de fusión entre flujos alternativos",
-        "El inicio de la actividad",
+        "Una acción que se ejecuta en ese punto",
+        "Un nodo de decisión o de fusión",
+        "El nodo inicial de la actividad",
         "La división del flujo en ramas concurrentes"
       ],
       "correct": 1,
@@ -414,10 +414,10 @@
       "topicId": "uml",
       "stem": "¿Para qué sirven las **calles** (particiones) en un diagrama de actividad?",
       "options": [
-        "Para indicar qué actor, rol o departamento realiza cada acción",
+        "Para indicar quién realiza cada acción",
         "Para marcar el orden temporal de los mensajes",
-        "Para separar los estados de un objeto",
-        "Para agrupar las clases en paquetes"
+        "Para separar los estados por los que pasa un objeto",
+        "Para agrupar las clases relacionadas en paquetes"
       ],
       "correct": 0,
       "explanation": "Las particiones dividen el diagrama en franjas, una por responsable, y cada acción se coloca en la franja de quien la ejecuta. El orden temporal de los mensajes es propio del diagrama de secuencia, los estados de un objeto del diagrama de estados, y los paquetes agrupan elementos en los diagramas estructurales.",
@@ -480,7 +480,7 @@
       "options": [
         "El diagrama de actividad",
         "El diagrama de casos de uso",
-        "El diagrama de estados (máquina de estados)",
+        "El diagrama de estados",
         "El diagrama de secuencia"
       ],
       "correct": 2,
@@ -560,9 +560,9 @@
       "stem": "¿Qué caracteriza a **Kanban** como método de trabajo?",
       "options": [
         "Trabajar en iteraciones de duración fija con roles definidos",
-        "Visualizar el flujo en un tablero y limitar el trabajo en curso (WIP) de cada columna",
-        "Programar siempre en parejas",
-        "Documentar todos los requisitos antes de empezar"
+        "Visualizar el flujo en un tablero y limitar el trabajo en curso",
+        "Programar siempre en parejas y escribir antes las pruebas",
+        "Documentar todos los requisitos antes de empezar el desarrollo"
       ],
       "correct": 1,
       "explanation": "Kanban se basa en un tablero con columnas por estado y límites WIP que evitan acumular tareas a medio hacer; el flujo es continuo, sin iteraciones obligatorias. Las iteraciones fijas y los roles son de Scrum, la programación en parejas es de XP y documentarlo todo al principio corresponde a la cascada.",
@@ -578,10 +578,10 @@
       "topicId": "ides",
       "stem": "¿Qué diferencia hay entre un lenguaje **compilado** y uno **interpretado**?",
       "options": [
-        "El compilado se traduce entero a código máquina antes de ejecutarse; el interpretado se traduce y ejecuta instrucción a instrucción en tiempo de ejecución",
-        "El interpretado siempre es más rápido",
-        "El compilado no necesita sistema operativo",
-        "No hay diferencia en la forma de ejecutarse"
+        "El compilado se traduce entero antes; el interpretado, al ejecutarse",
+        "El interpretado siempre se ejecuta más rápido que el compilado",
+        "El compilado no necesita ningún sistema operativo para ejecutarse",
+        "No hay diferencia en la forma de ejecutarse, solo en la sintaxis"
       ],
       "correct": 0,
       "explanation": "El compilador genera un ejecutable que después corre sin él; el intérprete lee y ejecuta el código cada vez. Por eso el código compilado suele ser más rápido, no más lento. Ambos se ejecutan sobre un sistema operativo, salvo casos especiales. Java combina las dos cosas: compila a *bytecode* que la JVM interpreta y compila en tiempo de ejecución (JIT).",
@@ -617,9 +617,9 @@
       "stem": "¿Qué es un **punto de ruptura condicional** en un depurador?",
       "options": [
         "Un punto de ruptura que se elimina tras detenerse una vez",
-        "Una instrucción `if` que se añade al código para depurar",
-        "Un punto de ruptura que solo detiene la ejecución cuando se cumple una expresión, por ejemplo `i == 50`",
-        "Un punto en el que el programa termina con error"
+        "Una instrucción `if` que se añade al código para depurarlo",
+        "Un punto de ruptura que solo para si se cumple una condición",
+        "Un punto del programa en el que la ejecución termina con error"
       ],
       "correct": 2,
       "explanation": "Los puntos de ruptura condicionales evitan detenerse en cada iteración de un bucle: el depurador evalúa la condición y solo para si es verdadera. El que se borra tras usarse es temporal, añadir un `if` modifica el código y no es una función del depurador, y no tiene nada que ver con errores.",
@@ -635,10 +635,10 @@
       "topicId": "git",
       "stem": "¿Qué hace `git add fichero.txt`?",
       "options": [
-        "Crea un commit con el fichero",
+        "Crea un commit que incluye el fichero",
         "Sube el fichero al repositorio remoto",
-        "Añade los cambios del fichero al área de preparación (*staging*) para el próximo commit",
-        "Crea el fichero vacío"
+        "Prepara los cambios del fichero para el próximo commit",
+        "Crea el fichero vacío en el directorio de trabajo"
       ],
       "correct": 2,
       "explanation": "`git add` prepara los cambios; después `git commit` los registra en el historial local y `git push` los envía al remoto. `git add` no crea ficheros.",
@@ -655,9 +655,9 @@
       "stem": "¿Qué ocurre al hacer `git merge` cuando las dos ramas han modificado las mismas líneas de un fichero de forma distinta?",
       "options": [
         "Git se queda automáticamente con la versión de la rama actual",
-        "Se produce un conflicto que hay que resolver a mano antes de completar el commit de fusión",
+        "Se produce un conflicto que hay que resolver a mano",
         "Git se queda automáticamente con la versión más reciente",
-        "La fusión se cancela y se borra la rama"
+        "La fusión se cancela y se borra la rama que se fusionaba"
       ],
       "correct": 1,
       "explanation": "Git marca el conflicto con `<<<<<<<`, `=======` y `>>>>>>>`; hay que editar el fichero, marcarlo como resuelto con `git add` y completar la fusión con `git commit`. No elige automáticamente ninguna versión (salvo que se le pida con estrategias como `-X ours`), y no borra ramas.",
@@ -673,10 +673,10 @@
       "topicId": "git",
       "stem": "¿Qué diferencia hay entre `git revert` y `git reset --hard`?",
       "options": [
-        "`revert` crea un commit nuevo que deshace otro, sin reescribir el historial; `reset --hard` mueve la rama a otro commit y descarta los cambios posteriores",
-        "`revert` borra el commit del historial y `reset` crea uno nuevo",
-        "Ambos son equivalentes",
-        "`reset --hard` solo afecta al repositorio remoto"
+        "`revert` añade un commit que deshace otro; `reset --hard` reescribe la rama",
+        "`revert` borra el commit del historial y `reset --hard` crea uno nuevo",
+        "Son equivalentes: los dos deshacen el último commit de la misma forma",
+        "`reset --hard` solo afecta al remoto y `revert` solo al repositorio local"
       ],
       "correct": 0,
       "explanation": "`git revert` es seguro en ramas compartidas porque añade historia en lugar de quitarla. `git reset --hard` reescribe la rama local y descarta los cambios del directorio de trabajo, por lo que no conviene usarlo sobre commits ya publicados. Ninguno de los dos actúa directamente sobre el remoto.",
@@ -693,10 +693,10 @@
       "topicId": "git",
       "stem": "¿Para qué sirve el fichero `.gitignore`?",
       "options": [
-        "Para borrar ficheros del historial",
+        "Para borrar ficheros que ya están en el historial",
         "Para impedir que otros usuarios clonen el repositorio",
-        "Para ignorar los conflictos durante una fusión",
-        "Para indicar qué ficheros no rastreados debe ignorar Git, como binarios compilados o dependencias"
+        "Para que Git no proponga añadir ciertos ficheros",
+        "Para ignorar los conflictos durante una fusión"
       ],
       "correct": 3,
       "explanation": "`.gitignore` contiene patrones de ficheros que Git no debe proponer añadir. No afecta a ficheros que ya están versionados (habría que quitarlos con `git rm --cached`), no reescribe el historial ni controla permisos, y no tiene relación con los conflictos.",
@@ -712,10 +712,10 @@
       "topicId": "pruebas",
       "stem": "¿Qué verifican las **pruebas de integración**?",
       "options": [
-        "Que cada método funciona aislado",
+        "Que cada método funciona aislado del resto",
         "Que el sistema satisface al cliente final",
-        "El rendimiento bajo carga",
-        "Que varios módulos o componentes funcionan correctamente juntos"
+        "El rendimiento del sistema bajo mucha carga",
+        "Que varios componentes funcionan bien juntos"
       ],
       "correct": 3,
       "explanation": "Las pruebas de integración comprueban las interfaces e interacciones entre componentes. Probar cada unidad aislada es la prueba unitaria, la conformidad del cliente es la prueba de aceptación y el comportamiento bajo carga es una prueba de rendimiento o de carga.",
@@ -750,9 +750,9 @@
       "topicId": "pruebas",
       "stem": "Un campo «edad» acepta enteros entre 18 y 65. Según la técnica de **clases de equivalencia**, ¿cuántas clases se identifican como mínimo?",
       "options": [
-        "Dos: válida y no válida",
-        "Tres: una válida (18 a 65) y dos no válidas (menor que 18 y mayor que 65)",
-        "Una por cada valor posible",
+        "Dos: una válida y otra no válida",
+        "Tres: una válida y dos no válidas",
+        "Una por cada valor posible del rango",
         "Cuatro: los dos límites y dos valores intermedios"
       ],
       "correct": 1,
@@ -769,10 +769,10 @@
       "topicId": "pruebas",
       "stem": "¿Cuál es el ciclo del desarrollo guiado por pruebas (TDD)?",
       "options": [
-        "Escribir una prueba que falle, escribir el código mínimo para que pase y refactorizar (rojo, verde, refactorizar)",
-        "Escribir todo el código y después todas las pruebas",
-        "Escribir las pruebas solo cuando aparece un error",
-        "Probar manualmente antes de cada entrega"
+        "Prueba que falla, código mínimo que la pasa y refactorización",
+        "Escribir todo el código primero y después todas las pruebas",
+        "Escribir las pruebas solo cuando aparece un error en producción",
+        "Probar manualmente toda la aplicación antes de cada entrega"
       ],
       "correct": 0,
       "explanation": "En TDD la prueba va antes que el código: primero falla (rojo), luego se hace pasar con la implementación mínima (verde) y después se mejora el diseño sin romperla. Escribir las pruebas al final, solo ante errores o manualmente no es TDD.",
@@ -788,10 +788,10 @@
       "topicId": "pruebas",
       "stem": "En pruebas unitarias, ¿para qué se usa un objeto simulado (*mock*), por ejemplo con Mockito?",
       "options": [
-        "Para sustituir una dependencia (una base de datos, un servicio remoto…) y aislar el código que se prueba",
-        "Para medir la cobertura de código",
-        "Para generar datos de prueba aleatorios",
-        "Para ejecutar las pruebas en paralelo"
+        "Para sustituir una dependencia y aislar el código probado",
+        "Para medir la cobertura de código que alcanzan las pruebas",
+        "Para generar datos de prueba aleatorios en cada ejecución",
+        "Para ejecutar las pruebas en paralelo en varios hilos"
       ],
       "correct": 0,
       "explanation": "Un *mock* imita una dependencia con respuestas programadas y permite verificar cómo se ha usado, de modo que la prueba no depende de sistemas externos. La cobertura la miden herramientas como JaCoCo, y generar datos aleatorios o paralelizar son cuestiones distintas.",
@@ -807,10 +807,10 @@
       "topicId": "refactorizacion",
       "stem": "¿Qué refactorización corresponde al mal olor «método demasiado largo»?",
       "options": [
-        "Renombrar la clase",
-        "Añadir comentarios a cada línea",
+        "Renombrar la clase que contiene el método",
+        "Añadir un comentario a cada línea del método",
         "Convertir el método en estático",
-        "Extraer método: mover un fragmento con sentido propio a un método nuevo con un nombre descriptivo"
+        "Extraer partes del método a métodos nuevos"
       ],
       "correct": 3,
       "explanation": "Extraer método divide el código en piezas con nombre, más legibles y reutilizables. Renombrar la clase no reduce el método, los comentarios no resuelven el problema de estructura y convertirlo en estático tampoco lo acorta.",
@@ -826,10 +826,10 @@
       "topicId": "refactorizacion",
       "stem": "¿Qué es el mal olor de código llamado **código duplicado** y cómo se suele corregir?",
       "options": [
-        "Dos variables con el mismo nombre en ámbitos distintos",
-        "Un método con demasiados parámetros",
-        "La misma lógica repetida en varios sitios; se extrae a un método o clase común",
-        "Una clase que usa demasiado los datos de otra"
+        "Dos variables con el mismo nombre en ámbitos distintos; se renombra una",
+        "Un método con demasiados parámetros; se agrupan en un objeto",
+        "La misma lógica repetida en varios sitios; se extrae a un método común",
+        "Una clase que usa demasiado los datos de otra; se mueve el método"
       ],
       "correct": 2,
       "explanation": "El código duplicado obliga a cambiar lo mismo en varios lugares y es fuente de errores; se corrige extrayendo la parte común. Muchos parámetros es la «lista larga de parámetros» y usar demasiado los datos de otra clase es la «envidia de características» (*feature envy*).",
@@ -865,9 +865,9 @@
       "stem": "En un diagrama de clases, ¿cómo se representa que una clase **implementa** una interfaz?",
       "options": [
         "Con una línea continua acabada en un triángulo hueco",
-        "Con una línea discontinua acabada en un triángulo hueco (realización)",
-        "Con una línea con un rombo hueco",
-        "Con una flecha discontinua abierta"
+        "Con una línea discontinua acabada en un triángulo hueco",
+        "Con una línea continua acabada en un rombo hueco",
+        "Con una línea discontinua acabada en una flecha abierta"
       ],
       "correct": 1,
       "explanation": "La realización se dibuja con línea discontinua y triángulo hueco. La línea continua con triángulo es la generalización (herencia entre clases), el rombo hueco es la agregación y la flecha discontinua abierta es una dependencia.",
@@ -884,9 +884,9 @@
       "topicId": "uml",
       "stem": "En una asociación entre PEDIDO y LINEA_PEDIDO, ¿qué indica la multiplicidad `1..*` en el extremo de LINEA_PEDIDO?",
       "options": [
-        "Que cada pedido tiene al menos una línea y puede tener muchas",
+        "Que cada pedido tiene una o más líneas",
         "Que cada pedido tiene exactamente una línea",
-        "Que un pedido puede no tener líneas",
+        "Que un pedido puede no tener ninguna línea",
         "Que cada línea pertenece a varios pedidos"
       ],
       "correct": 0,

@@ -7,10 +7,10 @@
       "topicId": "erp-crm",
       "stem": "¿Qué caracteriza a un sistema ERP?",
       "options": [
-        "Integra los procesos de negocio de la empresa (finanzas, compras, ventas, inventario, RR. HH.…) sobre una base de datos común",
-        "Gestiona únicamente la relación con los clientes",
-        "Es una herramienta de análisis de datos históricos",
-        "Es un sistema operativo para servidores empresariales"
+        "Integra los procesos de la empresa sobre una base de datos común",
+        "Gestiona únicamente la relación con los clientes de la empresa",
+        "Es una herramienta para analizar los datos históricos del negocio",
+        "Es un sistema operativo pensado para servidores empresariales"
       ],
       "correct": 0,
       "explanation": "Un ERP (*Enterprise Resource Planning*) se organiza en módulos que comparten datos, de modo que se evitan duplicidades y la información está integrada. La relación con los clientes es el ámbito del CRM, que a menudo es un módulo más del ERP, y el análisis de datos históricos corresponde al BI.",
@@ -31,10 +31,10 @@
       "topicId": "erp-crm",
       "stem": "¿Cuál es el objetivo principal de un sistema CRM?",
       "options": [
-        "Planificar la producción en fábrica",
-        "Gestionar la relación con los clientes: contactos, oportunidades, ventas y servicio posventa",
-        "Llevar la contabilidad general",
-        "Gestionar las nóminas"
+        "Planificar la producción en la fábrica",
+        "Gestionar la relación con los clientes",
+        "Llevar la contabilidad general de la empresa",
+        "Gestionar las nóminas de los empleados"
       ],
       "correct": 1,
       "explanation": "CRM significa *Customer Relationship Management*: centraliza la información de clientes y clientes potenciales y el seguimiento comercial. La producción (MRP), la contabilidad y las nóminas son áreas propias de otros módulos de un ERP.",
@@ -177,9 +177,9 @@
       "stem": "¿Qué diferencia hay entre los sistemas OLTP y OLAP?",
       "options": [
         "OLAP procesa las transacciones del día a día; OLTP sirve para el análisis",
-        "Son sinónimos",
-        "OLTP solo funciona con bases de datos NoSQL",
-        "OLTP procesa muchas transacciones cortas del día a día; OLAP sirve para el análisis multidimensional de grandes volúmenes de datos históricos"
+        "Son sinónimos: los dos procesan y analizan las transacciones del día",
+        "OLTP solo funciona con bases de datos NoSQL y OLAP con relacionales",
+        "OLTP procesa las transacciones del día a día; OLAP sirve para el análisis"
       ],
       "correct": 3,
       "explanation": "Un sistema OLTP, como la base de datos de un ERP, está normalizado y optimizado para inserciones y actualizaciones. Un sistema OLAP, como un almacén de datos o un cubo, suele estar desnormalizado y optimizado para consultas de agregación por dimensiones como el tiempo, el producto o la región.",
@@ -251,9 +251,9 @@
       "stem": "¿Qué ventaja tiene un ERP en modalidad SaaS (en la nube) frente a uno instalado en servidores propios (*on-premise*)?",
       "options": [
         "Control total sobre el código fuente y los servidores",
-        "No necesita conexión a Internet",
-        "Menor inversión inicial en infraestructura, porque el proveedor gestiona servidores, copias y actualizaciones",
-        "Los datos nunca salen de la empresa"
+        "Funciona aunque no haya conexión a Internet",
+        "Menor inversión inicial en infraestructura",
+        "Los datos de la empresa nunca salen de sus instalaciones"
       ],
       "correct": 2,
       "explanation": "En SaaS se paga una suscripción y el proveedor se encarga de la infraestructura y el mantenimiento. El control total, el funcionamiento sin Internet y la permanencia de los datos en la empresa son precisamente ventajas del modelo *on-premise*.",
@@ -290,10 +290,10 @@
       "topicId": "odoo",
       "stem": "¿Qué diferencia hay entre las ediciones Community y Enterprise de Odoo?",
       "options": [
-        "Community es de código abierto (LGPL) y gratuita; Enterprise es de pago y añade módulos y servicios propietarios",
-        "Community solo funciona en Windows",
-        "Enterprise no permite personalizar módulos",
-        "Son iguales y solo cambia el logotipo"
+        "Community es libre y gratuita; Enterprise es de pago y añade módulos",
+        "Community solo funciona en Windows y Enterprise también en Linux",
+        "Enterprise no permite personalizar los módulos y Community sí",
+        "Son iguales: solo cambian el logotipo y el nombre de la edición"
       ],
       "correct": 0,
       "explanation": "Odoo Community se publica con licencia LGPLv3; Enterprise se construye sobre ella con módulos adicionales (como algunas aplicaciones de contabilidad o de estudio), soporte y alojamiento. Ambas son multiplataforma y personalizables con módulos propios.",
@@ -329,10 +329,10 @@
       "topicId": "odoo",
       "stem": "En Odoo, ¿cómo se define un campo cuyo valor se calcula a partir de otros campos?",
       "options": [
-        "Con un trigger en PostgreSQL",
-        "Escribiendo el cálculo en la vista XML",
-        "Con el parámetro `required=True`",
-        "Con el parámetro `compute` apuntando a un método decorado con `@api.depends` que indica los campos de los que depende"
+        "Con un trigger en PostgreSQL que actualiza la columna",
+        "Escribiendo la fórmula del cálculo en la vista XML",
+        "Con el parámetro `required=True` en la definición del campo",
+        "Con el parámetro `compute` y un método con `@api.depends`"
       ],
       "correct": 3,
       "explanation": "Un campo calculado declara `compute=\"_metodo\"` y `@api.depends(...)` indica cuándo recalcularlo; por defecto no se almacena, salvo que se añada `store=True`. No hace falta programar *triggers*, las vistas solo muestran campos y `required` solo obliga a rellenar el campo.",
@@ -368,9 +368,9 @@
       "topicId": "bi",
       "stem": "¿Qué es un KPI en Business Intelligence?",
       "options": [
-        "Un tipo de base de datos analítica",
-        "Un indicador clave de rendimiento que mide el grado de cumplimiento de un objetivo",
-        "Un proceso de carga de datos",
+        "Un tipo de base de datos para el análisis",
+        "Un indicador del cumplimiento de un objetivo",
+        "Un proceso de carga de datos en el almacén",
         "Un lenguaje de consultas multidimensionales"
       ],
       "correct": 1,

@@ -7,10 +7,10 @@
       "topicId": "servidores-web",
       "stem": "En Apache HTTP Server, ¿para qué sirve un fichero `.htaccess`?",
       "options": [
-        "Para guardar las contraseñas de MySQL",
-        "Para definir los puertos de escucha del servidor",
-        "Para configurar Nginx",
-        "Para aplicar configuración a un directorio y sus subdirectorios sin modificar la configuración principal, si `AllowOverride` lo permite"
+        "Para guardar las contraseñas de acceso a MySQL del sitio",
+        "Para definir los puertos en los que escucha el servidor",
+        "Para configurar un Nginx que funcione junto a Apache",
+        "Para aplicar configuración a un directorio concreto"
       ],
       "correct": 3,
       "explanation": "Con `.htaccess` se pueden definir reglas como `mod_rewrite`, autenticación o cabeceras para un directorio concreto, siempre que la directiva `AllowOverride` lo permita. Apache lo lee en cada petición, así que tiene un coste de rendimiento. Los puertos se configuran con `Listen` en la configuración principal, y Nginx no usa ficheros `.htaccess`.",
@@ -151,10 +151,10 @@
       "topicId": "ftp",
       "stem": "¿Cuál de las siguientes afirmaciones sobre SFTP es correcta?",
       "options": [
-        "Es FTP con cifrado TLS",
-        "Funciona sobre SSH y usa por defecto el puerto TCP 22",
-        "Usa los puertos 20 y 21",
-        "Envía las credenciales en claro"
+        "Es FTP con cifrado TLS sobre el puerto 990",
+        "Funciona sobre SSH, en el puerto TCP 22",
+        "Usa los puertos 20 y 21, como FTP",
+        "Envía las credenciales en claro por la red"
       ],
       "correct": 1,
       "explanation": "SFTP (*SSH File Transfer Protocol*) es un protocolo distinto de FTP que se ejecuta dentro de una sesión SSH, con una sola conexión cifrada. FTP sobre TLS es **FTPS**, y los puertos 20 y 21 (datos y control) son los de FTP clásico, que transmite las credenciales en claro.",
@@ -176,9 +176,9 @@
       "topicId": "contenedores",
       "stem": "En Docker, ¿qué relación hay entre una imagen y un contenedor?",
       "options": [
-        "Un contenedor es una instancia en ejecución, con su propia capa escribible, creada a partir de una imagen",
-        "Son lo mismo",
-        "Una imagen es un contenedor detenido",
+        "Un contenedor es una instancia en ejecución de una imagen",
+        "Son lo mismo: el nombre depende de si está en un registro",
+        "Una imagen es un contenedor que se ha detenido",
         "Un contenedor es una máquina virtual con su propio kernel"
       ],
       "correct": 0,
@@ -202,9 +202,9 @@
       "stem": "Un `Dockerfile` incluye `EXPOSE 8080`. ¿Qué hace falta para acceder a la aplicación desde el puerto 80 del anfitrión?",
       "options": [
         "Nada: `EXPOSE` ya publica el puerto en el anfitrión",
-        "Cambiar a `EXPOSE 80:8080`",
-        "Reiniciar el demonio de Docker",
-        "Publicar el puerto al lanzar el contenedor, por ejemplo con `docker run -p 80:8080 imagen`"
+        "Cambiar la instrucción a `EXPOSE 80:8080` y reconstruir",
+        "Reiniciar el demonio de Docker para que lea el `EXPOSE`",
+        "Lanzarlo con `docker run -p 80:8080 imagen`"
       ],
       "correct": 3,
       "explanation": "`EXPOSE` solo documenta qué puerto usa el contenedor y no publica nada. La publicación se hace con `-p puerto_anfitrión:puerto_contenedor`, o con `-P` para publicar todos los puertos expuestos en puertos aleatorios. `EXPOSE` no admite la sintaxis `80:8080`.",
@@ -226,10 +226,10 @@
       "topicId": "cicd",
       "stem": "¿En qué consiste la **integración continua** (CI)?",
       "options": [
-        "En desplegar en producción una vez al año",
-        "En integrar los cambios en la rama principal con frecuencia, y que cada integración se compile y se pruebe automáticamente",
-        "En que cada desarrollador trabaje en su rama durante meses antes de fusionar",
-        "En probar manualmente antes de cada entrega"
+        "En desplegar en producción una sola vez al final del proyecto",
+        "En integrar cambios a menudo, compilando y probando cada vez",
+        "En que cada desarrollador trabaje meses en su rama antes de fusionar",
+        "En probar manualmente toda la aplicación antes de cada entrega"
       ],
       "correct": 1,
       "explanation": "La CI detecta pronto los errores de integración gracias a que un servidor (GitHub Actions, GitLab CI, Jenkins…) ejecuta la compilación, el *lint* y los tests en cada *push* o *pull request*. La entrega y el despliegue continuos (CD) amplían esa automatización hasta producción. Las ramas de larga duración y las pruebas solo manuales son justo lo que la CI intenta evitar.",
@@ -250,9 +250,9 @@
       "topicId": "servidores-web",
       "stem": "En Apache HTTP Server, ¿qué permiten los *virtual hosts*?",
       "options": [
-        "Ejecutar Apache dentro de una máquina virtual",
-        "Servir varios sitios web distintos desde un mismo servidor, distinguidos por nombre de dominio, IP o puerto",
-        "Crear usuarios virtuales del sistema operativo",
+        "Ejecutar Apache dentro de una máquina virtual aislada",
+        "Servir varios sitios distintos desde un mismo servidor",
+        "Crear usuarios virtuales del sistema para cada sitio",
         "Balancear la carga entre varios servidores físicos"
       ],
       "correct": 1,
@@ -269,10 +269,10 @@
       "topicId": "servidores-web",
       "stem": "¿Qué es un **proxy inverso** como Nginx delante de una aplicación?",
       "options": [
-        "Un servidor que recibe las peticiones de los clientes y las reenvía a uno o varios servidores internos, y puede terminar TLS, servir estáticos o repartir la carga",
-        "Un servidor que usan los empleados para salir a Internet",
-        "Un cortafuegos que bloquea los puertos",
-        "Un servidor DNS secundario"
+        "Un servidor que recibe las peticiones y las reenvía a los servidores internos",
+        "Un servidor que usan los empleados de la empresa para salir a Internet",
+        "Un cortafuegos que bloquea los puertos que no usa la aplicación",
+        "Un servidor DNS secundario que replica la zona del dominio principal"
       ],
       "correct": 0,
       "explanation": "El proxy inverso actúa en nombre de los servidores: los clientes solo ven al proxy. El que usan los clientes para salir a Internet es un proxy directo (*forward proxy*); un cortafuegos filtra tráfico y el DNS secundario replica zonas.",
@@ -289,8 +289,8 @@
       "topicId": "http",
       "stem": "¿Qué indica un código de estado HTTP **301**?",
       "options": [
-        "Que el recurso se ha movido de forma permanente a otra URL, indicada en la cabecera `Location`",
-        "Que el recurso no existe",
+        "Que el recurso se ha movido de forma permanente",
+        "Que el recurso no existe en el servidor",
         "Que la petición se ha procesado correctamente",
         "Que el servidor ha tenido un error interno"
       ],
@@ -308,10 +308,10 @@
       "topicId": "http",
       "stem": "¿Qué garantiza a un navegador un certificado TLS emitido por una autoridad de certificación de confianza?",
       "options": [
-        "Que la web no contiene malware",
-        "Que el servidor está en el país indicado",
-        "Que la conexión no usa cifrado",
-        "Que la clave pública del servidor pertenece realmente al dominio al que se conecta"
+        "Que la web no contiene malware ni enlaces peligrosos",
+        "Que el servidor está en el país que indica el certificado",
+        "Que la conexión se hace sin cifrado para ir más rápido",
+        "Que la clave pública es realmente la de ese dominio"
       ],
       "correct": 3,
       "explanation": "La autoridad de certificación firma un certificado que vincula el dominio con su clave pública, y el navegador verifica la cadena hasta una raíz de confianza. No dice nada sobre el contenido de la web ni sobre su ubicación, y su objetivo es precisamente permitir la conexión cifrada.",
@@ -327,10 +327,10 @@
       "topicId": "http",
       "stem": "¿Qué consigue la cabecera HTTP `Strict-Transport-Security` (HSTS)?",
       "options": [
-        "Que la web no se pueda mostrar dentro de un iframe",
-        "Que el navegador no guarde la página en caché",
-        "Que el navegador use siempre HTTPS con ese dominio durante el tiempo indicado, aunque se escriba `http://`",
-        "Que solo se carguen scripts del mismo origen"
+        "Que la web no se pueda mostrar dentro de un iframe de otro sitio",
+        "Que el navegador no guarde la página en su caché",
+        "Que el navegador use siempre HTTPS con ese dominio",
+        "Que solo se carguen scripts procedentes del mismo origen"
       ],
       "correct": 2,
       "explanation": "HSTS impide que un atacante fuerce una conexión HTTP sin cifrar. Impedir los iframes es tarea de `X-Frame-Options` o `frame-ancestors`, la caché se controla con `Cache-Control` y el origen de los scripts con la política de seguridad de contenido (`Content-Security-Policy`).",
@@ -346,10 +346,10 @@
       "topicId": "servidores-app",
       "stem": "¿Qué es Apache Tomcat?",
       "options": [
-        "Un servidor de bases de datos",
-        "Un contenedor de servlets y JSP (implementación de Jakarta Servlet) para aplicaciones web Java",
-        "Un servidor web exclusivo para PHP",
-        "Un sistema de control de versiones"
+        "Un servidor de bases de datos relacionales para Java",
+        "Un contenedor de servlets y JSP para aplicaciones Java",
+        "Un servidor web exclusivo para aplicaciones PHP",
+        "Un sistema de control de versiones para proyectos web"
       ],
       "correct": 1,
       "explanation": "Tomcat ejecuta servlets y páginas JSP, y despliega aplicaciones empaquetadas como WAR; escucha por defecto en el puerto 8080. No es un SGBD ni un servidor para PHP (aunque puede servir ficheros estáticos), ni un sistema de control de versiones.",
@@ -384,10 +384,10 @@
       "topicId": "dns",
       "stem": "¿Qué hace un servidor DNS **recursivo** (por ejemplo, el de un proveedor de Internet) cuando recibe una consulta que no tiene en caché?",
       "options": [
-        "Consulta en orden a los servidores raíz, a los del dominio de primer nivel y a los autoritativos hasta obtener la respuesta, y la guarda en caché",
-        "Responde siempre que el dominio no existe",
-        "Reenvía la consulta al cliente para que la resuelva él",
-        "Consulta solo el fichero hosts local"
+        "Pregunta a los servidores raíz, del TLD y autoritativos y guarda la respuesta",
+        "Responde que el dominio no existe hasta que alguien lo añada a su caché",
+        "Devuelve al cliente la dirección de los servidores raíz para que siga él",
+        "Consulta solo el fichero hosts local del servidor y responde con lo que haya"
       ],
       "correct": 0,
       "explanation": "El resolutor recursivo hace el trabajo completo de resolución y guarda la respuesta durante su TTL. No responde que el dominio no existe sin comprobarlo, no devuelve el trabajo al cliente y el fichero `hosts` lo consulta el sistema operativo del cliente antes de preguntar al DNS.",
@@ -403,10 +403,10 @@
       "topicId": "ftp",
       "stem": "En FTP, ¿qué diferencia hay entre el modo **activo** y el **pasivo**?",
       "options": [
-        "En pasivo no se pueden subir ficheros",
-        "El modo activo cifra los datos y el pasivo no",
-        "En activo solo se usa una conexión",
-        "En activo el servidor abre la conexión de datos hacia el cliente; en pasivo la abre el cliente hacia un puerto que le indica el servidor, lo que funciona mejor con NAT y cortafuegos"
+        "En pasivo no se pueden subir ficheros, solo descargarlos",
+        "El modo activo cifra los datos y el pasivo los envía en claro",
+        "En activo se usa una sola conexión para control y datos",
+        "En pasivo es el cliente quien abre la conexión de datos"
       ],
       "correct": 3,
       "explanation": "FTP usa una conexión de control (puerto 21) y otra de datos. En modo activo el servidor se conecta desde su puerto 20 al cliente, algo que suelen bloquear los cortafuegos del cliente; en pasivo es el cliente quien inicia ambas conexiones. Ninguno de los dos cifra, ambos permiten subir y bajar y ambos usan dos conexiones.",
@@ -422,10 +422,10 @@
       "topicId": "contenedores",
       "stem": "¿Para qué se usan los **volúmenes** en Docker?",
       "options": [
-        "Para limitar la memoria del contenedor",
-        "Para exponer puertos al anfitrión",
-        "Para guardar datos de forma persistente fuera del ciclo de vida del contenedor, de modo que sobrevivan al borrarlo o recrearlo",
-        "Para construir imágenes más rápido"
+        "Para limitar la memoria que puede usar el contenedor",
+        "Para exponer los puertos del contenedor al anfitrión",
+        "Para que los datos sobrevivan al borrar el contenedor",
+        "Para construir imágenes más rápido gracias a la caché"
       ],
       "correct": 2,
       "explanation": "La capa de escritura de un contenedor se pierde al eliminarlo; los volúmenes (`-v datos:/var/lib/mysql`) mantienen los datos, por ejemplo los de una base de datos. La memoria se limita con `--memory`, los puertos se publican con `-p` y la velocidad de construcción depende de la caché de capas.",
@@ -443,8 +443,8 @@
       "options": [
         "Para construir una única imagen a partir de un Dockerfile",
         "Para orquestar contenedores en un clúster de cientos de nodos",
-        "Para definir y arrancar en un fichero YAML una aplicación formada por varios contenedores, con sus redes y volúmenes",
-        "Para convertir una máquina virtual en contenedor"
+        "Para definir y arrancar una aplicación de varios contenedores",
+        "Para convertir una máquina virtual existente en un contenedor"
       ],
       "correct": 2,
       "explanation": "Con `compose.yaml` (o `docker-compose.yml`) se describen servicios como la web y la base de datos y se levantan con `docker compose up`. Construir una imagen es `docker build`, los clústeres grandes se orquestan con Kubernetes y no existe una conversión directa de máquina virtual a contenedor.",
@@ -460,9 +460,9 @@
       "topicId": "cicd",
       "stem": "¿Qué diferencia hay entre **entrega continua** y **despliegue continuo**?",
       "options": [
-        "Son sinónimos",
-        "En la entrega continua cada cambio queda listo para producción, pero el paso final es manual; en el despliegue continuo se publica en producción automáticamente si supera las pruebas",
-        "La entrega continua no ejecuta pruebas",
+        "Son sinónimos: los dos publican cada cambio automáticamente",
+        "En la entrega continua la puesta en producción es manual",
+        "La entrega continua no ejecuta pruebas automáticas",
         "El despliegue continuo solo se aplica a aplicaciones móviles"
       ],
       "correct": 1,
@@ -479,10 +479,10 @@
       "topicId": "cicd",
       "stem": "En GitHub Actions, ¿dónde se definen los flujos de trabajo (*workflows*)?",
       "options": [
-        "En ficheros YAML dentro de `.github/workflows/` del repositorio",
-        "En el fichero `README.md`",
-        "En la configuración del servidor web",
-        "En un fichero `Makefile` en la raíz"
+        "En ficheros YAML dentro de `.github/workflows/`",
+        "En una sección especial del fichero `README.md`",
+        "En la configuración del servidor web del repositorio",
+        "En un fichero `Makefile` situado en la raíz"
       ],
       "correct": 0,
       "explanation": "Cada fichero YAML de `.github/workflows/` define disparadores (`on: push`…), trabajos y pasos. El README es documentación y la configuración del servidor web o un Makefile no los ejecuta GitHub Actions por sí mismos (aunque un paso puede llamar a `make`).",

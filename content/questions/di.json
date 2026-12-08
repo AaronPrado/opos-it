@@ -33,8 +33,8 @@
       "stem": "En el modelo de delegación de eventos de Java, ¿qué tres elementos intervienen?",
       "options": [
         "El hilo principal, el recolector de basura y el evento",
-        "La fuente del evento, el objeto evento y el oyente (*listener*) registrado en la fuente",
-        "El controlador, la vista y el modelo",
+        "La fuente, el objeto evento y el oyente",
+        "El controlador, la vista y el modelo de datos",
         "El *layout*, el contenedor y el componente"
       ],
       "correct": 1,
@@ -51,10 +51,10 @@
       "topicId": "componentes-eventos",
       "stem": "En Swing, ¿en qué hilo deben hacerse las modificaciones de los componentes de la interfaz?",
       "options": [
-        "En el hilo `main`",
+        "En el hilo `main` que arranca la aplicación",
         "En cualquier hilo, porque Swing es *thread-safe*",
-        "En el *Event Dispatch Thread* (EDT), por ejemplo con `SwingUtilities.invokeLater`",
-        "En un hilo nuevo por cada componente"
+        "En el *Event Dispatch Thread* (EDT)",
+        "En un hilo nuevo creado para cada componente"
       ],
       "correct": 2,
       "explanation": "La mayoría de los componentes Swing no son seguros con hilos, así que se deben crear y modificar en el EDT. Las tareas largas se ejecutan fuera de él, por ejemplo con `SwingWorker`, para no congelar la interfaz, y los resultados se publican de vuelta en el EDT. En JavaFX ocurre lo mismo con el *JavaFX Application Thread* y `Platform.runLater`.",
@@ -90,10 +90,10 @@
       "topicId": "diseno-gui",
       "stem": "En JavaFX, ¿qué ventaja aporta definir la interfaz en un fichero FXML?",
       "options": [
-        "Separa la descripción de la vista (XML) de la lógica, que va en una clase controladora",
-        "Hace que la aplicación funcione sin la JVM",
-        "Sustituye a las hojas de estilo CSS",
-        "Compila la interfaz a código nativo"
+        "Separa la descripción de la vista de la lógica",
+        "Hace que la aplicación funcione sin necesidad de la JVM",
+        "Sustituye a las hojas de estilo CSS de la interfaz",
+        "Compila la interfaz a código nativo de cada plataforma"
       ],
       "correct": 0,
       "explanation": "FXML es un lenguaje XML que se carga con `FXMLLoader`. Se enlaza con un controlador mediante `fx:controller`, `fx:id` y `@FXML`, y se puede editar con herramientas como Scene Builder. Se combina con CSS, no lo sustituye, y la aplicación sigue necesitando la JVM.",
@@ -167,7 +167,7 @@
         "Que el tiempo de decisión crece con el número de opciones",
         "Que la memoria de trabajo retiene unos siete elementos",
         "Que los usuarios leen siguiendo un patrón en forma de F",
-        "Que el tiempo para alcanzar un objetivo depende de la distancia a la que está y de su tamaño"
+        "Que el tiempo de apuntar depende de la distancia y el tamaño"
       ],
       "correct": 3,
       "explanation": "Según la ley de Fitts, los objetivos grandes y cercanos se alcanzan antes, y por eso los botones principales deben ser grandes y los bordes de la pantalla son fáciles de alcanzar. Que el tiempo de decisión crezca con las opciones es la ley de Hick-Hyman, los «siete elementos» proceden del trabajo de Miller sobre la memoria de trabajo y el patrón en F es un hallazgo sobre cómo se lee en la web.",
@@ -279,10 +279,10 @@
       "topicId": "distribucion",
       "stem": "Para que un `.jar` se pueda ejecutar con `java -jar app.jar`, ¿qué debe incluir su `META-INF/MANIFEST.MF`?",
       "options": [
-        "La entrada `Class-Path` obligatoriamente",
-        "La lista de todos los ficheros `.class`",
-        "La versión mínima del sistema operativo",
-        "La entrada `Main-Class` con la clase que contiene el método `main`"
+        "La entrada `Class-Path`, que es obligatoria siempre",
+        "La lista de todos los ficheros `.class` del JAR",
+        "La versión mínima del sistema operativo que necesita",
+        "La entrada `Main-Class` con la clase principal"
       ],
       "correct": 3,
       "explanation": "`Main-Class: es.ejemplo.App` indica el punto de entrada. `Class-Path` es opcional y sirve para referenciar otros JAR de los que depende. El *manifest* no enumera las clases ni fija ninguna versión del sistema operativo.",
@@ -367,10 +367,10 @@
       "topicId": "componentes-eventos",
       "stem": "En Swing/AWT, ¿para qué sirven las clases adaptadoras como `MouseAdapter` o `WindowAdapter`?",
       "options": [
-        "Convierten eventos de ratón en eventos de teclado",
-        "Adaptan componentes de AWT para que funcionen en JavaFX",
-        "Ajustan el tamaño de los componentes a la ventana",
-        "Implementan la interfaz de escucha con métodos vacíos para que solo haya que sobrescribir los que interesan"
+        "Convierten eventos de ratón en eventos de teclado equivalentes",
+        "Adaptan componentes de AWT para que funcionen dentro de JavaFX",
+        "Ajustan el tamaño de los componentes cuando cambia la ventana",
+        "Dan métodos vacíos para sobrescribir solo los que interesan"
       ],
       "correct": 3,
       "explanation": "`MouseListener` tiene cinco métodos; heredando de `MouseAdapter` basta con sobrescribir, por ejemplo, `mouseClicked`. No convierten tipos de eventos, no sirven de puente con JavaFX y el tamaño de los componentes lo gestionan los *layout managers*.",
@@ -387,10 +387,10 @@
       "topicId": "componentes-eventos",
       "stem": "En JavaFX, ¿qué relación hay entre `Stage`, `Scene` y los nodos?",
       "options": [
-        "La `Scene` contiene varios `Stage`",
-        "Los nodos contienen a la `Scene`",
-        "El `Stage` es la ventana, contiene una `Scene` y la escena contiene el grafo de nodos (controles y contenedores)",
-        "`Stage` y `Scene` son sinónimos"
+        "La `Scene` es la ventana y contiene varios `Stage`",
+        "Los nodos son las ventanas y cada uno contiene una `Scene`",
+        "El `Stage` es la ventana y la `Scene`, su contenido",
+        "`Stage` y `Scene` son sinónimos y se usan indistintamente"
       ],
       "correct": 2,
       "explanation": "JavaFX usa la metáfora del teatro: el escenario (`Stage`) es la ventana, la escena (`Scene`) es el contenido que se muestra en ella y su nodo raíz encabeza el grafo de escena con los controles y los contenedores.",
@@ -406,10 +406,10 @@
       "topicId": "componentes-eventos",
       "stem": "En JavaFX, ¿qué permite el *binding* de propiedades, por ejemplo `etiqueta.textProperty().bind(campo.textProperty())`?",
       "options": [
-        "Copiar el texto una sola vez",
-        "Que la etiqueta se actualice automáticamente cada vez que cambia el texto del campo",
+        "Copiar el texto del campo a la etiqueta una sola vez",
+        "Que la etiqueta siga siempre el texto del campo",
         "Que el campo se actualice al cambiar la etiqueta",
-        "Asociar un evento de clic a la etiqueta"
+        "Asociar un evento de clic de la etiqueta al campo"
       ],
       "correct": 1,
       "explanation": "`bind` crea una dependencia unidireccional: la propiedad destino sigue siempre a la de origen. Copiar una vez sería `setText(campo.getText())`; la sincronización en ambos sentidos se hace con `bindBidirectional`, y los eventos de clic se gestionan con manejadores, no con *bindings*.",
@@ -523,9 +523,9 @@
       "stem": "En un generador de informes, ¿cuándo conviene usar un **subinforme**?",
       "options": [
         "Para dividir un informe largo en varias páginas",
-        "Para incluir dentro de cada registro datos relacionados de otra consulta, como las líneas de cada factura",
-        "Para cambiar el tamaño del papel",
-        "Para exportar el informe a PDF"
+        "Para mostrar los detalles de cada registro maestro",
+        "Para cambiar el tamaño del papel en una sección",
+        "Para exportar solo una parte del informe a PDF"
       ],
       "correct": 1,
       "explanation": "Un subinforme es un informe incrustado que recibe parámetros del principal, típico en relaciones maestro-detalle. La paginación es automática, el tamaño de papel es una propiedad del informe y la exportación no requiere subinformes.",
@@ -563,8 +563,8 @@
       "options": [
         "El código queda cifrado y no se puede descompilar",
         "Funciona en cualquier sistema operativo con un único instalador",
-        "La aplicación pasa a ser una aplicación web",
-        "El usuario no necesita tener instalado Java, porque el instalador incluye un entorno reducido con los módulos necesarios"
+        "La aplicación pasa a ejecutarse como una aplicación web",
+        "El usuario no necesita tener Java instalado"
       ],
       "correct": 3,
       "explanation": "`jlink` crea un entorno de ejecución con solo los módulos necesarios y `jpackage` lo empaqueta con la aplicación en un instalador nativo. No cifra el código, cada instalador es específico de un sistema operativo (`.msi`, `.deb`, `.dmg`…) y la aplicación sigue siendo de escritorio.",

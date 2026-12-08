@@ -8,9 +8,9 @@
       "stem": "¿Qué comparten entre sí los hilos de un mismo proceso?",
       "options": [
         "Nada: cada hilo tiene su propio espacio de memoria",
-        "Solo la pila de llamadas",
-        "El espacio de memoria del proceso (montículo o *heap*, código y datos globales), aunque cada hilo tiene su propia pila y sus propios registros",
-        "Solo los registros de la CPU"
+        "Solo la pila de llamadas, que es común a todos",
+        "La memoria del proceso, pero no la pila ni los registros",
+        "Solo los registros de la CPU en los que se ejecutan"
       ],
       "correct": 2,
       "explanation": "Los hilos son flujos de ejecución dentro de un mismo proceso. Comparten la memoria y los recursos, como los ficheros abiertos, y por eso pueden comunicarse con facilidad, pero también necesitan sincronizarse. Cada hilo mantiene su pila, su contador de programa y sus registros. Tener espacios de memoria separados es lo que distingue a los procesos.",
@@ -56,10 +56,10 @@
       "topicId": "concurrencia",
       "stem": "¿Qué diferencia hay entre llamar a `hilo.start()` y a `hilo.run()` sobre un objeto `Thread`?",
       "options": [
-        "`start()` crea un hilo nuevo que ejecuta `run()`; llamar a `run()` directamente lo ejecuta en el hilo actual",
-        "No hay diferencia",
-        "`run()` crea el hilo y `start()` lo detiene",
-        "`start()` solo funciona si se ha implementado `Runnable`"
+        "`start()` lanza un hilo nuevo; `run()` se ejecuta en el actual",
+        "No hay diferencia: `start()` es solo un alias de `run()`",
+        "`run()` crea el hilo nuevo y `start()` lo detiene después",
+        "`start()` solo funciona si la clase implementa `Runnable`"
       ],
       "correct": 0,
       "explanation": "Si se llama a `run()` directamente, se ejecuta como cualquier otro método, de forma síncrona y sin concurrencia. `start()` pide a la JVM que cree un hilo nuevo y ejecute `run()` en él, y solo se puede llamar una vez por objeto (una segunda llamada lanza `IllegalThreadStateException`). Funciona igual heredando de `Thread` que pasando un `Runnable`.",
@@ -138,10 +138,10 @@
       "topicId": "concurrencia",
       "stem": "Varios hilos ejecutan `contador++` sobre un atributo `volatile int contador`. ¿Es correcto el resultado final?",
       "options": [
-        "No siempre: `volatile` garantiza la visibilidad, pero `contador++` no es atómico; hay que usar `AtomicInteger` o sincronización",
+        "No siempre, porque `contador++` no es atómico",
         "Sí, porque `volatile` hace atómicas todas las operaciones",
         "Sí, porque los `int` siempre se incrementan de forma atómica",
-        "No compila, porque `volatile` no se puede usar con `int`"
+        "No compila, porque `volatile` no se puede usar con un `int`"
       ],
       "correct": 0,
       "explanation": "`contador++` son tres pasos: leer, sumar y escribir. Dos hilos pueden leer el mismo valor y perder un incremento. `volatile` solo garantiza que cada lectura vea la última escritura y evita ciertas reordenaciones. La solución es usar `AtomicInteger.incrementAndGet()`, `synchronized` o un `Lock`.",
@@ -163,9 +163,9 @@
       "topicId": "problemas",
       "stem": "Dos hilos ejecutan cada uno 1000 veces `n++` sobre la misma variable compartida, sin ninguna sincronización y partiendo de 0. ¿Qué valor puede tener `n` al terminar ambos?",
       "options": [
-        "Siempre 2000",
-        "Cualquier valor de 2 a 2000; con frecuencia será menor que 2000",
-        "Siempre 1000",
+        "Siempre 2000, la suma de los incrementos",
+        "Cualquier valor entre 2 y 2000",
+        "Siempre 1000, porque un hilo pisa al otro",
         "Siempre 0, porque las escrituras se anulan"
       ],
       "correct": 1,
@@ -187,10 +187,10 @@
       "topicId": "problemas",
       "stem": "¿Cuál es una técnica habitual para **prevenir** interbloqueos cuando varios hilos necesitan varios cerrojos?",
       "options": [
-        "Añadir más hilos",
+        "Añadir más hilos para repartir mejor los cerrojos",
         "Usar variables `volatile` en lugar de cerrojos",
-        "Que todos los hilos adquieran los cerrojos siempre en el mismo orden global",
-        "Aumentar la prioridad de los hilos"
+        "Adquirir los cerrojos siempre en el mismo orden",
+        "Aumentar la prioridad de los hilos que esperan"
       ],
       "correct": 2,
       "explanation": "Un orden global de adquisición rompe la espera circular, una de las cuatro condiciones de Coffman. También ayuda usar `tryLock` con tiempo de espera. Añadir hilos o cambiar sus prioridades no elimina el ciclo, y `volatile` no proporciona exclusión mutua.",
@@ -212,10 +212,10 @@
       "topicId": "sockets",
       "stem": "En un servidor TCP en Java, ¿qué hace `serverSocket.accept()`?",
       "options": [
-        "Bloquea el hilo hasta que llega una conexión y devuelve un `Socket` para comunicarse con ese cliente",
-        "Envía datos a todos los clientes conectados",
-        "Abre el puerto y vuelve inmediatamente",
-        "Acepta datagramas UDP"
+        "Espera una conexión y devuelve un `Socket` para ese cliente",
+        "Envía los datos pendientes a todos los clientes conectados",
+        "Abre el puerto de escucha y vuelve inmediatamente sin esperar",
+        "Acepta los datagramas UDP que llegan al puerto del servidor"
       ],
       "correct": 0,
       "explanation": "`accept()` es bloqueante. Devuelve un `Socket` nuevo por cada cliente, y lo habitual es atender cada uno en un hilo o en un *pool* para poder seguir aceptando conexiones. El puerto se abre al crear el `ServerSocket`, no con `accept()`, y para UDP se usa `DatagramSocket`.",
@@ -286,9 +286,9 @@
       "topicId": "seguridad",
       "stem": "¿Qué propiedad caracteriza a una función hash criptográfica como SHA-256?",
       "options": [
-        "Se puede invertir con la clave adecuada",
-        "Es unidireccional: a partir del resumen no se puede obtener en la práctica la entrada original",
-        "La longitud del resumen depende de la longitud del mensaje",
+        "Se puede invertir si se conoce la clave adecuada",
+        "Es unidireccional: no se puede obtener la entrada",
+        "La longitud del resumen depende de la del mensaje",
         "Sirve para cifrar datos de forma confidencial"
       ],
       "correct": 1,
@@ -378,10 +378,10 @@
       "topicId": "procesos-hilos",
       "stem": "¿Cuáles son las dos formas clásicas de definir la tarea de un hilo en Java?",
       "options": [
-        "Implementar `Serializable` o `Cloneable`",
-        "Usar `synchronized` o `volatile`",
-        "Extender `Thread` y sobrescribir `run()`, o implementar `Runnable` y pasarlo al constructor de `Thread`",
-        "Llamar a `main()` desde otro método o usar `System.exit()`"
+        "Implementar `Serializable` o implementar `Cloneable`",
+        "Usar bloques `synchronized` o variables `volatile`",
+        "Extender `Thread` o implementar `Runnable`",
+        "Llamar a `main()` desde otro método o a `System.exit()`"
       ],
       "correct": 2,
       "explanation": "Se puede heredar de `Thread` o implementar `Runnable` (preferible, porque deja libre la herencia y separa la tarea del hilo); también existe `Callable` para tareas que devuelven un resultado. `Serializable` y `Cloneable` no tienen relación con los hilos, y `synchronized` y `volatile` sirven para sincronizar.",
@@ -398,9 +398,9 @@
       "stem": "¿Qué hace `t.join()` cuando lo llama el hilo principal?",
       "options": [
         "Une los dos hilos en uno solo",
-        "El hilo principal espera a que termine el hilo `t`",
-        "Arranca el hilo `t`",
-        "Interrumpe el hilo `t`"
+        "Espera a que termine el hilo `t`",
+        "Arranca la ejecución del hilo `t`",
+        "Interrumpe el hilo `t` si sigue activo"
       ],
       "correct": 1,
       "explanation": "`join` bloquea al hilo que lo llama hasta que `t` finaliza (o hasta que pase el tiempo máximo, si se indica). No fusiona hilos, el arranque se hace con `start()` y la interrupción con `interrupt()`.",
@@ -435,8 +435,8 @@
       "topicId": "concurrencia",
       "stem": "¿Qué clase de `java.util.concurrent.atomic` permite que varios hilos incrementen un contador de forma segura sin `synchronized`?",
       "options": [
-        "`AtomicInteger`, con `incrementAndGet()`",
-        "`Integer`",
+        "`AtomicInteger`",
+        "`Integer`, con `valueOf()`",
         "`volatile int`",
         "`ThreadLocal<Integer>`"
       ],
@@ -454,10 +454,10 @@
       "topicId": "concurrencia",
       "stem": "¿Qué diferencia hay entre `Runnable` y `Callable` en Java?",
       "options": [
-        "`Runnable` devuelve un resultado y `Callable` no",
-        "`Callable` solo se usa con la clase `Thread`",
-        "Son idénticas",
-        "`Callable` devuelve un resultado y puede lanzar excepciones comprobadas; `Runnable` no devuelve nada"
+        "`Runnable` devuelve un resultado y `Callable` no devuelve nada",
+        "`Callable` solo se puede usar con la clase `Thread`",
+        "Son idénticas: `Callable` es el nombre nuevo de `Runnable`",
+        "`Callable` devuelve un resultado y `Runnable` no"
       ],
       "correct": 3,
       "explanation": "`Callable<V>` define `V call() throws Exception`; al enviarla a un `ExecutorService` se obtiene un `Future<V>` del que se lee el resultado con `get()`. `Runnable` define `void run()` sin excepciones comprobadas. `Thread` solo acepta `Runnable`; `Callable` se usa con ejecutores.",
@@ -493,10 +493,10 @@
       "topicId": "concurrencia",
       "stem": "En el problema productor-consumidor con un monitor, ¿por qué se recomienda comprobar la condición con `while` y no con `if` antes de llamar a `wait()`?",
       "options": [
-        "Porque `wait()` solo funciona dentro de un `while`",
-        "Porque el hilo puede despertar sin que la condición se cumpla (despertares espurios u otro hilo que se adelanta), y hay que volver a comprobarla",
-        "Porque con `if` se produce siempre un interbloqueo",
-        "Por estilo, no tiene efecto práctico"
+        "Porque `wait()` solo funciona dentro de un bucle `while`",
+        "Porque el hilo puede despertar sin que se cumpla la condición",
+        "Porque con un `if` se produce siempre un interbloqueo",
+        "Por estilo: el comportamiento del programa es el mismo"
       ],
       "correct": 1,
       "explanation": "Tras `notify` o `notifyAll`, otro hilo puede consumir el elemento antes que el despertado, y la JVM permite despertares espurios. El `while` vuelve a evaluar la condición y, si no se cumple, espera de nuevo. `wait()` funciona en cualquier bloque `synchronized` sobre el objeto, y el `if` no causa interbloqueos, sino estados incorrectos.",
@@ -512,10 +512,10 @@
       "topicId": "problemas",
       "stem": "¿Qué es la **inanición** (*starvation*) en programación concurrente?",
       "options": [
-        "Que dos hilos se bloquean esperándose mutuamente",
-        "Que un hilo no consigue nunca el recurso que necesita porque otros se lo adelantan continuamente",
-        "Que el programa se queda sin memoria",
-        "Que un hilo termina antes de tiempo"
+        "Que dos hilos se bloquean esperándose el uno al otro",
+        "Que un hilo nunca obtiene el recurso porque otros se adelantan",
+        "Que el programa se queda sin memoria para crear más hilos",
+        "Que un hilo termina antes de completar su tarea"
       ],
       "correct": 1,
       "explanation": "En la inanición el hilo podría avanzar, pero la política de asignación (por ejemplo, de prioridades) siempre favorece a otros. Esperarse mutuamente es el interbloqueo; quedarse sin memoria y terminar antes de tiempo son problemas distintos.",
@@ -531,10 +531,10 @@
       "topicId": "problemas",
       "stem": "Dos hilos ejecutan este código a la vez sobre los mismos objetos `a` y `b`. ¿Qué puede ocurrir?\n\n```java\n// Hilo 1\nsynchronized (a) { synchronized (b) { ... } }\n// Hilo 2\nsynchronized (b) { synchronized (a) { ... } }\n```",
       "options": [
-        "Un interbloqueo: cada hilo tiene un cerrojo y espera el que tiene el otro",
+        "Un interbloqueo entre los dos hilos",
         "Nada: `synchronized` impide los interbloqueos",
         "Una condición de carrera sobre los datos protegidos",
-        "Un error de compilación"
+        "Un error de compilación por anidar bloques"
       ],
       "correct": 0,
       "explanation": "Si el hilo 1 toma `a` y el hilo 2 toma `b` antes de que el otro avance, ambos esperan para siempre. Se evita adquiriendo los cerrojos siempre en el mismo orden. `synchronized` evita las condiciones de carrera sobre lo protegido, pero no los interbloqueos, y el código compila sin problema.",
@@ -569,9 +569,9 @@
       "topicId": "sockets",
       "stem": "En Java, ¿con qué clases se envía un datagrama UDP?",
       "options": [
-        "Con `ServerSocket` y `Socket`",
-        "Con `HttpURLConnection`",
-        "Con `DatagramSocket`, enviando un `DatagramPacket` que lleva los datos, la dirección y el puerto de destino",
+        "Con `ServerSocket` y `Socket`, sin abrir conexión",
+        "Con `HttpURLConnection` configurada en modo UDP",
+        "Con `DatagramSocket` y `DatagramPacket`",
         "Con `ObjectOutputStream` sobre un `Socket`"
       ],
       "correct": 2,
@@ -589,9 +589,9 @@
       "stem": "¿Cómo atiende habitualmente un servidor TCP en Java a varios clientes a la vez?",
       "options": [
         "Abriendo un `ServerSocket` por cada cliente en el mismo puerto",
-        "Llamando a `accept()` una única vez",
-        "Tras cada `accept()`, delega el `Socket` del cliente en un hilo nuevo o en un *pool* de hilos y vuelve a esperar conexiones",
-        "No es posible: TCP solo admite un cliente por servidor"
+        "Llamando a `accept()` una única vez y leyendo de todos los clientes",
+        "Atendiendo cada `Socket` aceptado en otro hilo",
+        "No es posible: TCP solo admite un cliente a la vez por servidor"
       ],
       "correct": 2,
       "explanation": "El hilo principal solo acepta conexiones y cada cliente se atiende en paralelo en otro hilo. No se puede abrir varios `ServerSocket` en el mismo puerto, una sola llamada a `accept()` solo atiende a un cliente, y TCP admite muchas conexiones simultáneas a un mismo puerto, distinguidas por la dirección y el puerto del cliente.",
@@ -666,10 +666,10 @@
       "topicId": "seguridad",
       "stem": "¿Por qué se añade una **sal** (*salt*) aleatoria antes de calcular el hash de una contraseña?",
       "options": [
-        "Para poder descifrar después la contraseña",
-        "Para que el hash sea más corto",
-        "Para que el hash se calcule más rápido",
-        "Para que dos contraseñas iguales den hashes distintos e inutilizar las tablas precalculadas (*rainbow tables*)"
+        "Para poder descifrar después la contraseña original",
+        "Para que el hash resultante ocupe menos espacio",
+        "Para que el hash se calcule más rápido al iniciar sesión",
+        "Para que contraseñas iguales den hashes distintos"
       ],
       "correct": 3,
       "explanation": "La sal, distinta para cada usuario y guardada junto al hash, obliga al atacante a atacar cada contraseña por separado. Un hash no se descifra, la sal no cambia la longitud de la salida y lo deseable es que el cálculo sea lento (bcrypt, Argon2), no rápido.",

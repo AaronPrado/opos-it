@@ -7,10 +7,10 @@
       "topicId": "arquitectura",
       "stem": "Un usuario visita una página `.php`. ¿Qué recibe su navegador?",
       "options": [
-        "El código PHP, que el navegador interpreta",
-        "Un fichero binario que ejecuta el navegador",
-        "El resultado generado por el servidor (normalmente HTML), no el código PHP",
-        "El código PHP y el HTML por separado"
+        "El código PHP, que interpreta el propio navegador",
+        "Un fichero binario compilado que ejecuta el navegador",
+        "El resultado que genera el servidor, normalmente HTML",
+        "El código PHP y el HTML por separado, en dos respuestas"
       ],
       "correct": 2,
       "explanation": "PHP se ejecuta en el servidor (a través de PHP-FPM o del módulo del servidor web), y al cliente solo llega la salida que genera. El navegador interpreta HTML, CSS y JavaScript, pero no PHP. Por eso las credenciales de la base de datos que aparecen en un script PHP no se exponen al cliente, salvo que el servidor esté mal configurado.",
@@ -81,10 +81,10 @@
       "topicId": "php",
       "stem": "¿Por qué `setcookie()` debe llamarse antes de enviar cualquier salida, como HTML o un `echo`?",
       "options": [
-        "Porque las cookies se guardan en la base de datos al principio del script",
-        "Porque las cookies se envían en las cabeceras HTTP, y las cabeceras van antes del cuerpo de la respuesta",
-        "Porque `echo` borra las cookies",
-        "Porque el navegador solo lee la primera línea del HTML"
+        "Porque las cookies se guardan en la base de datos al principio",
+        "Porque las cookies van en las cabeceras, antes del cuerpo",
+        "Porque cualquier `echo` borra las cookies que ya se hayan creado",
+        "Porque el navegador solo lee las cookies de la primera línea del HTML"
       ],
       "correct": 1,
       "explanation": "`setcookie()` añade una cabecera `Set-Cookie`. En cuanto se envía el primer byte del cuerpo, las cabeceras ya se han mandado y PHP avisa con «Cannot modify header information - headers already sent». Lo mismo ocurre con `header()` y `session_start()`.",
@@ -108,8 +108,8 @@
       "options": [
         "`$pdo->query(\"SELECT * FROM usuarios WHERE id = $id\");`",
         "`$pdo->exec(\"SELECT * FROM usuarios WHERE id = \" . $id);`",
-        "`$st = $pdo->prepare(\"SELECT * FROM usuarios WHERE id = :id\"); $st->execute(['id' => $id]);`",
-        "`$pdo->query(\"SELECT * FROM usuarios WHERE id = \" . addslashes($id));`"
+        "`$st = $pdo->prepare(\"SELECT * FROM usuarios WHERE id = ?\"); $st->execute([$id]);`",
+        "`$id = addslashes($id); $pdo->query(\"SELECT * FROM usuarios WHERE id = '$id'\");`"
       ],
       "correct": 2,
       "explanation": "Una consulta preparada con parámetros (ya sean con nombre, como `:id`, o posicionales, como `?`) separa los datos del SQL y evita la inyección. Interpolar o concatenar variables es vulnerable, y `addslashes` no es una defensa fiable porque depende del juego de caracteres y del contexto. Además, `exec` devuelve el número de filas afectadas, no un resultado que se pueda recorrer.",
@@ -202,9 +202,9 @@
       "topicId": "seguridad",
       "stem": "¿Cuál es la forma recomendada de almacenar y comprobar contraseñas en PHP?",
       "options": [
-        "Con `md5()` y comparando las cadenas",
-        "Con `base64_encode()`",
-        "Con `password_hash()` al guardarlas y `password_verify()` al comprobarlas",
+        "Con `md5()` al guardarlas y comparando los hashes",
+        "Con `base64_encode()` al guardarlas y al comprobarlas",
+        "Con `password_hash()` y `password_verify()`",
         "Con `sha1()` y una sal fija para todos los usuarios"
       ],
       "correct": 2,
@@ -226,9 +226,9 @@
       "topicId": "seguridad",
       "stem": "Para mostrar en una página HTML un comentario escrito por un usuario sin exponerse a un ataque **XSS**, ¿qué se debe hacer en PHP?",
       "options": [
-        "Escapar la salida con `htmlspecialchars($texto, ENT_QUOTES, 'UTF-8')`",
-        "Usar consultas preparadas al guardarlo",
-        "Guardarlo con `password_hash()`",
+        "Escapar la salida con `htmlspecialchars()` al mostrarlo",
+        "Usar consultas preparadas cuando se guarda el comentario",
+        "Guardar el comentario procesado con `password_hash()`",
         "Validar que su longitud sea menor de 255 caracteres"
       ],
       "correct": 0,
@@ -251,8 +251,8 @@
       "stem": "En la arquitectura cliente-servidor web, ¿qué significa que HTTP sea un protocolo **sin estado**?",
       "options": [
         "Que el servidor no guarda nunca datos en la base de datos",
-        "Cada petición es independiente y el servidor no recuerda las anteriores por sí mismo; para mantener el estado se usan cookies o sesiones",
-        "Que las respuestas no llevan código de estado",
+        "Que cada petición es independiente de las anteriores",
+        "Que las respuestas no llevan ningún código de estado",
         "Que la conexión TCP se mantiene siempre abierta"
       ],
       "correct": 1,
@@ -269,10 +269,10 @@
       "topicId": "arquitectura",
       "stem": "¿Por qué no se deben enviar contraseñas en un formulario con `method=\"get\"`?",
       "options": [
-        "Porque GET no permite enviar datos",
-        "Porque los datos viajan en la URL y quedan en el historial, los registros del servidor y la cabecera Referer",
-        "Porque GET cifra los datos de forma débil",
-        "Porque GET solo admite números"
+        "Porque con GET no se pueden enviar datos al servidor",
+        "Porque los datos viajan en la URL y quedan registrados",
+        "Porque GET cifra los datos con un algoritmo débil",
+        "Porque GET solo admite valores numéricos en la URL"
       ],
       "correct": 1,
       "explanation": "Con GET los parámetros forman parte de la URL (`?clave=...`), que se guarda y se muestra en muchos sitios. POST los envía en el cuerpo de la petición; en ambos casos hace falta HTTPS para que viajen cifrados. GET sí envía datos, no cifra nada y admite texto.",
@@ -308,10 +308,10 @@
       "topicId": "php",
       "stem": "En PHP, ¿qué diferencia hay entre `==` y `===`?",
       "options": [
-        "`==` compara también el tipo",
-        "`===` solo sirve para cadenas",
-        "No hay diferencia",
-        "`===` compara valor y tipo sin conversiones; `==` convierte los tipos antes de comparar"
+        "`==` compara valor y tipo; `===` convierte los tipos antes",
+        "`===` solo sirve para comparar cadenas de texto",
+        "No hay diferencia: `===` es un alias de `==`",
+        "`===` compara valor y tipo; `==` convierte los tipos antes"
       ],
       "correct": 3,
       "explanation": "`1 == \"1\"` es verdadero porque se convierten los tipos, pero `1 === \"1\"` es falso porque uno es entero y otro cadena. Por eso se recomienda `===` para evitar sorpresas, por ejemplo al comprobar el resultado de `strpos`, que puede devolver 0 o `false`.",
@@ -327,10 +327,10 @@
       "topicId": "php",
       "stem": "¿Qué diferencia hay entre `include` y `require` en PHP?",
       "options": [
-        "`include` solo carga clases",
-        "`require` carga el fichero una sola vez",
-        "Si el fichero no existe, `require` provoca un error fatal y detiene el script; `include` emite un aviso y continúa",
-        "No hay diferencia"
+        "`include` solo puede cargar ficheros que definen clases",
+        "`require` carga el fichero una sola vez aunque se repita",
+        "Si falta el fichero, `require` detiene el script e `include` no",
+        "No hay diferencia: los dos se comportan igual ante un error"
       ],
       "correct": 2,
       "explanation": "Ambas insertan y ejecutan el fichero; cambian en cómo reaccionan si falta: `require` es para ficheros imprescindibles. Cargar el fichero una sola vez es lo que hacen `require_once` e `include_once`, y ninguna está limitada a clases.",
@@ -365,9 +365,9 @@
       "topicId": "pdo",
       "stem": "Con PDO, ¿cómo se ejecutan dos sentencias dentro de una transacción?",
       "options": [
-        "Basta con ejecutarlas seguidas",
-        "`$pdo->beginTransaction()`, ejecutar las sentencias y `$pdo->commit()`, o `$pdo->rollBack()` si se produce una excepción",
-        "Con `$pdo->setAutoCommit(true)`",
+        "Basta con ejecutarlas seguidas con `exec()`",
+        "Con `beginTransaction()` y después `commit()` o `rollBack()`",
+        "Con `$pdo->setAutoCommit(true)` antes de ejecutarlas",
         "Con `$pdo->transaction()` y un array de sentencias"
       ],
       "correct": 1,
@@ -384,9 +384,9 @@
       "topicId": "pdo",
       "stem": "¿Qué consigue `$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)`?",
       "options": [
-        "Que los errores de base de datos lancen excepciones `PDOException`, que se pueden capturar con `try-catch`",
-        "Que se oculten todos los errores",
-        "Que los errores se escriban en un fichero de registro automáticamente",
+        "Que los errores lancen una `PDOException`",
+        "Que se oculten todos los errores de la base de datos",
+        "Que los errores se escriban solos en un registro",
         "Que se cierre la conexión al producirse un error"
       ],
       "correct": 0,
@@ -403,10 +403,10 @@
       "topicId": "mvc",
       "stem": "En el patrón MVC, ¿qué responsabilidad tiene el **modelo**?",
       "options": [
-        "Mostrar la interfaz al usuario",
+        "Mostrar la interfaz al usuario y recoger sus datos",
         "Recibir las peticiones y decidir qué vista mostrar",
-        "Definir los estilos CSS",
-        "Gestionar los datos y la lógica de negocio, incluido el acceso a la base de datos"
+        "Definir los estilos CSS y la plantilla de las vistas",
+        "Gestionar los datos y la lógica de negocio"
       ],
       "correct": 3,
       "explanation": "El modelo encapsula los datos y las reglas de negocio, independientemente de cómo se muestren. La presentación es responsabilidad de la vista, la recepción de peticiones y la coordinación son del controlador, y los estilos forman parte de la vista.",
@@ -441,10 +441,10 @@
       "topicId": "rest",
       "stem": "¿Qué diferencia hay entre los códigos de estado HTTP **401** y **403**?",
       "options": [
-        "401 es «no encontrado» y 403 «error del servidor»",
-        "403 significa que hay que iniciar sesión y 401 que el recurso no existe",
-        "401 indica que falta autenticación o no es válida; 403 que el usuario está identificado pero no tiene permiso",
-        "Son equivalentes"
+        "401 es «no encontrado» y 403 es «error del servidor»",
+        "403 pide iniciar sesión y 401 indica que el recurso no existe",
+        "401 es falta de autenticación y 403 es falta de permiso",
+        "Son equivalentes y cada servidor usa uno de los dos"
       ],
       "correct": 2,
       "explanation": "401 (*Unauthorized*, en realidad «no autenticado») pide credenciales válidas; 403 (*Forbidden*) se devuelve cuando, aun sabiendo quién es el usuario, no tiene acceso. «No encontrado» es 404 y los errores del servidor son 5xx.",
@@ -460,10 +460,10 @@
       "topicId": "rest",
       "stem": "¿Qué es un JWT (JSON Web Token) usado en la autenticación de una API?",
       "options": [
-        "Un fichero de configuración de la API",
-        "Un *token* firmado que contiene datos (*claims*) del usuario y que el servidor puede verificar sin consultar una sesión",
-        "Un formato de cifrado de contraseñas",
-        "Una cookie que solo contiene el identificador de sesión"
+        "Un fichero de configuración que describe los métodos de la API",
+        "Un *token* firmado con datos del usuario, verificable sin sesión",
+        "Un formato para guardar las contraseñas cifradas en la base de datos",
+        "Una cookie que solo contiene el identificador de la sesión"
       ],
       "correct": 1,
       "explanation": "Un JWT tiene cabecera, carga útil y firma, codificadas en Base64URL; la firma garantiza que no se ha alterado, pero la carga no está cifrada, así que no debe contener secretos. No es configuración, no sirve para guardar contraseñas y, a diferencia de una sesión, lleva la información en el propio *token*.",
@@ -479,10 +479,10 @@
       "topicId": "seguridad",
       "stem": "¿Qué ataque se mitiga con un *token* anti-CSRF incluido en los formularios?",
       "options": [
-        "Que una web maliciosa haga que el navegador del usuario envíe peticiones a otra en la que tiene sesión iniciada, sin que lo sepa",
-        "La inyección SQL",
-        "El robo de contraseñas por fuerza bruta",
-        "La denegación de servicio"
+        "Que una web ajena envíe peticiones con la sesión del usuario",
+        "Que se inyecte código SQL a través de los campos del formulario",
+        "Que se adivinen contraseñas probando miles de combinaciones",
+        "Que se sature el servidor con peticiones hasta dejarlo sin servicio"
       ],
       "correct": 0,
       "explanation": "En CSRF el navegador adjunta automáticamente las cookies de sesión; el *token* aleatorio, que la web atacante no puede conocer, demuestra que el formulario procede del sitio legítimo. También ayuda el atributo `SameSite` de las cookies. La inyección SQL se evita con consultas preparadas y la fuerza bruta con límites de intentos.",
@@ -498,10 +498,10 @@
       "topicId": "seguridad",
       "stem": "¿Qué efecto tiene marcar una cookie de sesión como `HttpOnly`?",
       "options": [
-        "Que JavaScript no puede leerla con `document.cookie`, lo que dificulta su robo mediante XSS",
+        "Que JavaScript no puede leerla",
         "Que solo se envía por HTTPS",
         "Que caduca al cerrar el navegador",
-        "Que solo se envía a peticiones del mismo sitio"
+        "Que solo se envía al mismo sitio"
       ],
       "correct": 0,
       "explanation": "`HttpOnly` oculta la cookie al código de la página. Enviarla solo por HTTPS es el atributo `Secure`, la caducidad depende de `Expires` o `Max-Age`, y limitarla al mismo sitio es `SameSite`.",

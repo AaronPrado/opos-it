@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateContent, type ContentInput } from './validate';
+import { correctOptionStandsOut, validateContent, type ContentInput } from './validate';
 import { makeQuestion } from '../test/factories';
 import type { Question } from '../schemas/content';
 
@@ -116,6 +116,21 @@ describe('validateContent', () => {
     const q: Question = makeQuestion({ status: 'verified' });
     expect(errorsFor([q]).join()).toMatch(/IA solo puede estar verificada/);
     expect(errorsFor([{ ...q, review: { by: 'ana', at: '2026-12-01' } }])).toEqual([]);
+  });
+
+  it('warns when the correct option is much longer than the others', () => {
+    const long = makeQuestion({
+      options: [
+        'Sí',
+        'No',
+        'Solo a veces, cuando se cumplen ciertas condiciones concretas',
+        'Nunca',
+      ],
+      correct: 2,
+    });
+    expect(validateContent(input([long])).warnings.join()).toMatch(/mucho más larga/);
+    expect(correctOptionStandsOut(['A', 'AAAA', 'MX', 'PTR'], 1)).toBe(false);
+    expect(correctOptionStandsOut(['uno largo de verdad', 'dos', 'tres'], 1)).toBe(false);
   });
 
   it('warns about repeated stems', () => {

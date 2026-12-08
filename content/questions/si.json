@@ -163,9 +163,9 @@
       "stem": "¿Qué componente se encarga de traducir direcciones lógicas (virtuales) a direcciones físicas?",
       "options": [
         "La MMU (unidad de gestión de memoria)",
-        "La ALU",
-        "El controlador DMA",
-        "La unidad de control"
+        "La ALU (unidad aritmético-lógica)",
+        "El controlador DMA (acceso directo a memoria)",
+        "La unidad de control del procesador"
       ],
       "correct": 0,
       "explanation": "La **MMU** traduce direcciones virtuales a físicas usando las tablas de páginas (con ayuda de la TLB) y aplica la protección de memoria. La ALU hace operaciones aritméticas y lógicas, el controlador DMA transfiere datos entre dispositivos y memoria sin pasar por la CPU, y la unidad de control decodifica y secuencia las instrucciones.",
@@ -262,8 +262,8 @@
       "options": [
         "Cuando solicita una operación de E/S",
         "Cuando termina la operación de E/S que esperaba",
-        "Cuando crea un proceso hijo",
-        "Cuando agota su quantum o lo expulsa un proceso más prioritario"
+        "Cuando crea un proceso hijo con `fork`",
+        "Cuando agota su quantum o lo expulsan"
       ],
       "correct": 3,
       "explanation": "Pasar de ejecución a listo es una expulsión: el proceso puede seguir ejecutándose, pero pierde la CPU. Al solicitar E/S pasa a **bloqueado**; al terminar la E/S pasa de bloqueado a listo, no desde ejecución; crear un hijo no obliga a abandonar la CPU.",
@@ -711,9 +711,9 @@
       "topicId": "numeracion",
       "stem": "¿Por qué el rango del complemento a dos con 8 bits es asimétrico, de −128 a 127?",
       "options": [
-        "Porque el bit de signo no forma parte del valor",
+        "Porque el bit de signo no forma parte del valor representado",
         "Porque el cero tiene dos representaciones, +0 y −0",
-        "Porque el cero tiene una sola representación y queda un patrón más para los negativos",
+        "Porque el cero tiene una sola representación",
         "Porque el patrón `1000 0000` se reserva para indicar errores"
       ],
       "correct": 2,
@@ -863,9 +863,9 @@
       "stem": "¿Qué componente de la CPU realiza las operaciones aritméticas y lógicas?",
       "options": [
         "La unidad aritmético-lógica (ALU)",
-        "La unidad de control",
-        "El contador de programa",
-        "El bus de direcciones"
+        "La unidad de control (UC)",
+        "El contador de programa (PC)",
+        "El bus de direcciones del sistema"
       ],
       "correct": 0,
       "explanation": "La ALU ejecuta sumas, restas, comparaciones y operaciones lógicas. La unidad de control interpreta las instrucciones y coordina al resto de componentes, el contador de programa es un registro que guarda la dirección de la siguiente instrucción y el bus de direcciones transporta direcciones de memoria, no realiza cálculos.",
@@ -1027,10 +1027,10 @@
       "topicId": "so",
       "stem": "¿Qué diferencia hay entre un **programa** y un **proceso**?",
       "options": [
-        "Son sinónimos",
-        "Un proceso es el código fuente y el programa es el código compilado",
-        "Un programa solo puede ejecutarse como un único proceso a la vez",
-        "Un programa es un fichero ejecutable pasivo; un proceso es un programa en ejecución con su propio estado y recursos"
+        "Son sinónimos: los dos nombran el código que se ejecuta",
+        "Un proceso es el código fuente y el programa, el compilado",
+        "Un programa solo puede ejecutarse como un proceso a la vez",
+        "Un proceso es un programa en ejecución, con su estado"
       ],
       "correct": 3,
       "explanation": "El programa es la secuencia de instrucciones almacenada; el proceso es una instancia en ejecución, con su contador de programa, registros, memoria y recursos asignados. Un mismo programa puede ejecutarse en varios procesos a la vez, y la distinción no tiene que ver con código fuente o compilado.",
@@ -1124,10 +1124,10 @@
       "topicId": "so",
       "stem": "¿Qué es un **fallo de página** en un sistema con memoria virtual?",
       "options": [
-        "Un acceso a una página que no está cargada en memoria física, por lo que el sistema operativo debe traerla del almacenamiento secundario",
-        "Un error de hardware en un módulo de RAM",
-        "Un intento de acceder a una dirección de otro proceso, que siempre termina el programa",
-        "Que la tabla de páginas se ha llenado"
+        "Un acceso a una página que no está en la memoria física",
+        "Un error de hardware en uno de los módulos de RAM",
+        "Un acceso a la memoria de otro proceso, que siempre lo termina",
+        "Que la tabla de páginas del proceso se ha llenado"
       ],
       "correct": 0,
       "explanation": "El fallo de página es una interrupción normal en memoria virtual: la página es válida pero está en disco, y el sistema la carga (reemplazando otra si hace falta) y reanuda la instrucción. No es una avería de la RAM, no implica acceder a memoria ajena (eso sería una violación de segmento) y no tiene que ver con llenar la tabla de páginas.",
@@ -1175,9 +1175,9 @@
       "stem": "¿Qué es la **sección crítica** de un proceso o hilo?",
       "options": [
         "La parte del código del núcleo que no puede interrumpirse",
-        "El código que se ejecuta al terminar el proceso",
-        "El fragmento de código que accede a recursos compartidos y no debe ejecutarse a la vez por varios procesos",
-        "La zona de memoria reservada a la pila"
+        "El código que se ejecuta justo antes de terminar el proceso",
+        "El código que accede a recursos compartidos en exclusión mutua",
+        "La zona de memoria del proceso reservada para la pila"
       ],
       "correct": 2,
       "explanation": "La sección crítica es el código que manipula datos compartidos; la exclusión mutua garantiza que solo un proceso la ejecute a la vez. No se refiere al núcleo, ni al código de terminación, ni a una zona de memoria.",
@@ -1198,10 +1198,10 @@
       "topicId": "so",
       "stem": "En Linux, ¿qué diferencia hay entre un **enlace duro** y un **enlace simbólico**?",
       "options": [
-        "El enlace simbólico apunta al mismo inodo y el duro guarda la ruta",
-        "El enlace duro es otra entrada de directorio que apunta al mismo inodo; el simbólico es un fichero que contiene la ruta del destino",
-        "Los enlaces duros pueden apuntar a directorios y cruzar sistemas de ficheros; los simbólicos no",
-        "No hay diferencia práctica"
+        "El simbólico apunta al mismo inodo y el duro guarda la ruta",
+        "El duro apunta al mismo inodo y el simbólico guarda la ruta",
+        "Solo los duros pueden apuntar a directorios y cruzar sistemas de ficheros",
+        "No hay diferencia práctica: los dos se crean con `ln`"
       ],
       "correct": 1,
       "explanation": "Un enlace duro (`ln`) comparte inodo con el original: si se borra el nombre original, el contenido sigue accesible. Un enlace simbólico (`ln -s`) guarda una ruta y queda roto si el destino desaparece. Son los simbólicos los que pueden cruzar sistemas de ficheros y apuntar a directorios; los duros no.",
@@ -1241,9 +1241,9 @@
       "topicId": "linux-windows",
       "stem": "¿Qué señal envía por defecto el comando `kill 1234`?",
       "options": [
-        "SIGTERM (15), que pide al proceso que termine y le permite hacer limpieza",
+        "SIGTERM (15), que le pide terminar",
         "SIGKILL (9), que lo termina inmediatamente",
-        "SIGSTOP, que lo pausa",
+        "SIGSTOP (19), que lo deja en pausa",
         "SIGHUP (1), que recarga su configuración"
       ],
       "correct": 0,
@@ -1341,9 +1341,9 @@
       "stem": "¿Qué efecto tiene el permiso especial **sticky bit** en un directorio como `/tmp`?",
       "options": [
         "Los ficheros creados heredan el grupo del directorio",
-        "Solo el propietario de un fichero (o del directorio, o root) puede borrarlo o renombrarlo, aunque otros tengan permiso de escritura en el directorio",
-        "Los programas del directorio se ejecutan con los permisos de su propietario",
-        "El directorio no puede borrarse nunca"
+        "Cada usuario solo puede borrar sus propios ficheros",
+        "Los programas se ejecutan con los permisos de su propietario",
+        "Nadie, ni siquiera root, puede borrar el directorio"
       ],
       "correct": 1,
       "explanation": "El sticky bit (`chmod +t`, la `t` en `drwxrwxrwt`) impide que un usuario borre ficheros ajenos en un directorio compartido. Heredar el grupo es el efecto de SGID en directorios, ejecutar con los permisos del propietario es SUID en ficheros, y el sticky bit no impide borrar el propio directorio.",
@@ -1364,10 +1364,10 @@
       "topicId": "linux-windows",
       "stem": "¿Qué hace `find /home -name \"*.log\" -mtime -7`?",
       "options": [
-        "Busca bajo /home los ficheros terminados en .log modificados en los últimos 7 días",
-        "Busca los ficheros .log de más de 7 días de antigüedad",
-        "Borra los ficheros .log de /home",
-        "Busca en el contenido de los ficheros la cadena «.log»"
+        "Busca bajo /home los .log modificados en los últimos 7 días",
+        "Busca bajo /home los .log con más de 7 días de antigüedad",
+        "Borra bajo /home los .log modificados en los últimos 7 días",
+        "Busca la cadena «.log» dentro de los ficheros de /home"
       ],
       "correct": 0,
       "explanation": "`-name` filtra por nombre con comodines y `-mtime -7` selecciona los modificados hace menos de 7 días (`+7` serían los de más de 7). `find` no borra nada salvo que se añada `-delete`, y buscar dentro del contenido es tarea de `grep`.",
@@ -1389,9 +1389,9 @@
       "topicId": "linux-windows",
       "stem": "En Windows, ¿qué comando crea una cuenta de usuario local desde la línea de comandos?",
       "options": [
-        "`useradd nombre`",
-        "`whoami /add nombre`",
-        "`ipconfig /user nombre`",
+        "`useradd nombre contraseña`",
+        "`whoami /add nombre contraseña`",
+        "`ipconfig /user nombre contraseña`",
         "`net user nombre contraseña /add`"
       ],
       "correct": 3,
@@ -1414,10 +1414,10 @@
       "topicId": "redes",
       "stem": "¿En qué capa del modelo OSI trabaja un **switch** convencional?",
       "options": [
-        "Capa 1, física",
+        "Capa 1, física, repitiendo la señal",
         "Capa 3, de red, usando direcciones IP",
-        "Capa 4, de transporte",
-        "Capa 2, de enlace de datos, usando direcciones MAC"
+        "Capa 4, de transporte, usando puertos",
+        "Capa 2, de enlace, usando direcciones MAC"
       ],
       "correct": 3,
       "explanation": "Un switch reenvía tramas según la dirección MAC de destino y su tabla de direcciones, lo que corresponde a la capa de enlace. La capa física es la de los concentradores (*hubs*) y repetidores, la capa de red es la de los routers y la de transporte es la de TCP y UDP (existen switches de capa 3, pero no son los convencionales).",
@@ -1602,9 +1602,9 @@
       "stem": "¿Para qué sirve NAT en un router doméstico?",
       "options": [
         "Para asignar direcciones IP automáticamente a los equipos",
-        "Para que varios equipos con direcciones privadas salgan a Internet compartiendo una dirección IP pública",
+        "Para que los equipos salgan a Internet con la IP pública",
         "Para traducir nombres de dominio a direcciones IP",
-        "Para cifrar el tráfico de la red local"
+        "Para cifrar el tráfico que circula por la red local"
       ],
       "correct": 1,
       "explanation": "NAT (en concreto PAT o NAT con sobrecarga) traduce las direcciones privadas a la IP pública del router y usa los puertos para distinguir las conexiones. Asignar direcciones es tarea de DHCP, traducir nombres es de DNS, y NAT no cifra nada.",

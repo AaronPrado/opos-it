@@ -7,10 +7,10 @@
       "topicId": "relacional",
       "stem": "Al pasar al modelo relacional una relación **N:M** entre las entidades ALUMNO y ASIGNATURA, ¿qué se hace normalmente?",
       "options": [
-        "Se añade la clave de ASIGNATURA como clave foránea en ALUMNO",
-        "Se crea una tabla nueva cuya clave primaria combina las claves de ALUMNO y ASIGNATURA",
-        "Se añade la clave de ALUMNO como clave foránea en ASIGNATURA",
-        "Se fusionan ALUMNO y ASIGNATURA en una sola tabla"
+        "Se añade la clave de ASIGNATURA como clave foránea en la tabla ALUMNO",
+        "Se crea una tabla nueva con las claves de ambas entidades",
+        "Se añade la clave de ALUMNO como clave foránea en la tabla ASIGNATURA",
+        "Se fusionan ALUMNO y ASIGNATURA en una sola tabla con todos los atributos"
       ],
       "correct": 1,
       "explanation": "Una relación N:M no se puede representar con una sola clave foránea, porque cada fila tendría que referenciar a varias filas de la otra tabla. Por eso se crea una tabla intermedia (por ejemplo, MATRICULA) con las dos claves foráneas, que juntas forman la clave primaria, más los atributos propios de la relación. Propagar la clave a una de las dos tablas solo sirve en relaciones 1:N o 1:1, y fusionar las tablas provocaría redundancia.",
@@ -32,9 +32,9 @@
       "topicId": "er",
       "stem": "En el modelo entidad/relación, ¿qué es una entidad débil?",
       "options": [
-        "Una entidad cuyas ocurrencias no se identifican solo con sus atributos y dependen de una entidad fuerte",
-        "Una entidad sin ningún atributo",
-        "Una entidad que participa en una sola relación",
+        "Una entidad que depende de otra fuerte para identificarse",
+        "Una entidad que no tiene ningún atributo propio",
+        "Una entidad que participa en una sola relación del modelo",
         "Una entidad cuyos atributos son todos opcionales"
       ],
       "correct": 0,
@@ -82,9 +82,9 @@
       "stem": "¿Qué es una clave foránea (*foreign key*)?",
       "options": [
         "Un atributo que identifica de forma única cada fila de su propia tabla",
-        "Un índice que acelera las búsquedas por una columna",
-        "Un atributo o conjunto de atributos que referencia la clave primaria (o una clave candidata) de otra tabla o de la misma",
-        "Una clave que el SGBD genera automáticamente"
+        "Un índice que el SGBD crea para acelerar las búsquedas por una columna",
+        "Un atributo que referencia la clave primaria de otra tabla",
+        "Una clave numérica que el SGBD genera automáticamente al insertar"
       ],
       "correct": 2,
       "explanation": "La clave foránea establece la integridad referencial: sus valores tienen que existir en la clave referenciada o ser nulos. Lo que identifica de forma única cada fila es la clave primaria o candidata. Un índice es una estructura física de acceso (muchos SGBD crean uno automáticamente, pero no es lo que define una FK), y una clave autogenerada es un mecanismo (AUTO_INCREMENT, IDENTITY o secuencias) que no implica ninguna referencia.",
@@ -154,9 +154,9 @@
       "stem": "¿Qué exige la primera forma normal (1FN)?",
       "options": [
         "Que no haya dependencias parciales respecto a la clave",
-        "Que no haya dependencias transitivas",
-        "Que todo determinante sea clave candidata",
-        "Que todos los atributos tengan valores atómicos, sin grupos repetitivos"
+        "Que no haya dependencias transitivas entre atributos",
+        "Que todo determinante sea una clave candidata",
+        "Que todos los atributos tengan valores atómicos"
       ],
       "correct": 3,
       "explanation": "La 1FN exige atomicidad: cada celda contiene un único valor y no hay grupos repetidos. Eliminar las dependencias parciales corresponde a la 2FN, las transitivas a la 3FN, y que todo determinante sea clave candidata es la FNBC.",
@@ -201,10 +201,10 @@
       "topicId": "normalizacion",
       "stem": "¿Qué condición añade la tercera forma normal (3FN) a la segunda?",
       "options": [
-        "Que todos los atributos sean atómicos",
-        "Que ningún atributo no primo dependa transitivamente de la clave",
+        "Que todos los atributos tengan valores atómicos",
+        "Que no haya dependencias transitivas de la clave",
         "Que no existan dependencias multivaluadas",
-        "Que la clave primaria sea simple"
+        "Que la clave primaria esté formada por un solo atributo"
       ],
       "correct": 1,
       "explanation": "La 3FN prohíbe dependencias del tipo clave → A → B, donde A y B no son primos: B tiene que depender directamente de la clave. La atomicidad es la 1FN, las dependencias multivaluadas se tratan en la 4FN, y la 3FN no exige que la clave sea simple.",
@@ -226,9 +226,9 @@
       "stem": "¿Cuándo está una relación en forma normal de Boyce-Codd (FNBC)?",
       "options": [
         "Cuando está en 3FN y su clave primaria es simple",
-        "Cuando no tiene atributos nulos",
+        "Cuando ninguno de sus atributos admite nulos",
         "Cuando está en 2FN y no tiene dependencias transitivas",
-        "Cuando, en toda dependencia funcional no trivial X → Y, X es superclave"
+        "Cuando todo determinante es superclave"
       ],
       "correct": 3,
       "explanation": "La FNBC exige que todo determinante sea superclave (o, lo que es lo mismo, que contenga una clave candidata). Es más estricta que la 3FN, que permite X → Y con X no superclave si Y es un atributo primo. Estar en 2FN sin dependencias transitivas equivale a la 3FN, no a la FNBC. Los nulos no tienen nada que ver con la normalización.",
@@ -322,10 +322,10 @@
       "topicId": "consultas",
       "stem": "¿Qué devuelve `SELECT ... FROM empleados e LEFT JOIN departamentos d ON e.dept_id = d.id`?",
       "options": [
-        "Solo los empleados que tienen departamento",
+        "Solo los empleados que tienen un departamento asignado",
         "Todos los departamentos, aunque no tengan empleados",
-        "El producto cartesiano de las dos tablas",
-        "Todos los empleados; los que no tienen departamento aparecen con NULL en las columnas de departamentos"
+        "El producto cartesiano de empleados y departamentos",
+        "Todos los empleados, con NULL si no tienen departamento"
       ],
       "correct": 3,
       "explanation": "El `LEFT JOIN` conserva todas las filas de la tabla izquierda (empleados) y rellena con NULL cuando no hay coincidencia. Quedarse solo con las filas que coinciden es el `INNER JOIN`, conservar todos los departamentos sería un `RIGHT JOIN` (o cambiar el orden de las tablas) y el producto cartesiano es un `CROSS JOIN`.",
@@ -371,10 +371,10 @@
       "topicId": "consultas",
       "stem": "¿Cuál es la diferencia entre `WHERE` y `HAVING`?",
       "options": [
-        "`HAVING` filtra filas antes de agrupar; `WHERE` filtra grupos",
-        "`WHERE` filtra filas antes de agrupar; `HAVING` filtra grupos después de `GROUP BY`",
+        "`HAVING` filtra filas antes de agrupar y `WHERE` filtra grupos",
+        "`WHERE` filtra filas antes de agrupar y `HAVING` filtra grupos",
         "Son equivalentes, y `HAVING` solo se usa por legibilidad",
-        "`WHERE` solo admite columnas numéricas"
+        "`WHERE` solo admite condiciones sobre columnas numéricas"
       ],
       "correct": 1,
       "explanation": "El orden lógico de evaluación es FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Por eso en `WHERE` no se pueden usar agregados como `COUNT(*) > 2`, y en `HAVING` sí. No son equivalentes, y `WHERE` admite cualquier tipo de dato.",
@@ -446,7 +446,7 @@
       "topicId": "transacciones",
       "stem": "En las propiedades ACID de una transacción, ¿qué garantiza el **aislamiento** (*isolation*)?",
       "options": [
-        "Que las transacciones concurrentes no vean los efectos intermedios de las demás, según el nivel de aislamiento",
+        "Que las transacciones concurrentes no interfieran entre sí",
         "Que la transacción se ejecute entera o no se ejecute",
         "Que los cambios confirmados sobrevivan a un fallo del sistema",
         "Que la base de datos pase de un estado válido a otro válido"
@@ -494,10 +494,10 @@
       "topicId": "transacciones",
       "stem": "¿Qué efecto tiene, en general, crear un índice sobre una columna muy consultada?",
       "options": [
-        "Acelera todas las operaciones, también INSERT y UPDATE",
-        "Reduce el espacio que ocupa la tabla",
-        "Garantiza que los valores de la columna sean únicos",
-        "Acelera las búsquedas y los filtros por esa columna, pero hace más costosas las inserciones y actualizaciones"
+        "Acelera todas las operaciones, también los INSERT y los UPDATE",
+        "Reduce el espacio que ocupa la tabla en disco al ordenarla",
+        "Garantiza que los valores de la columna no se repitan",
+        "Acelera las búsquedas, pero encarece las escrituras"
       ],
       "correct": 3,
       "explanation": "Un índice (normalmente un árbol B+) permite localizar filas sin recorrer toda la tabla, pero hay que mantenerlo en cada INSERT, UPDATE o DELETE que afecte a la columna, y ocupa espacio adicional. Solo garantiza unicidad si se crea como `UNIQUE`.",
@@ -519,9 +519,9 @@
       "stem": "¿Qué es una vista (no materializada) en SQL?",
       "options": [
         "Una copia física de una tabla que se actualiza cada noche",
-        "Un índice sobre varias tablas",
-        "Una consulta almacenada con nombre que se puede usar como una tabla y no guarda los datos por sí misma",
-        "Un procedimiento que devuelve un número"
+        "Un índice que combina columnas de varias tablas",
+        "Una consulta guardada con nombre que se usa como una tabla",
+        "Un procedimiento almacenado que devuelve un número"
       ],
       "correct": 2,
       "explanation": "La vista se define con `CREATE VIEW nombre AS SELECT ...`, y su contenido se calcula al consultarla. Sirve para simplificar consultas y restringir el acceso a columnas o filas. Las vistas materializadas sí guardan el resultado físicamente, pero eso las distingue precisamente de las vistas normales.",
@@ -566,9 +566,9 @@
       "topicId": "programacion-bd",
       "stem": "¿Cuál es una diferencia habitual entre una función y un procedimiento almacenado?",
       "options": [
-        "La función devuelve un valor y puede usarse dentro de una expresión o un SELECT; el procedimiento se invoca con CALL o EXECUTE",
+        "La función devuelve un valor y se puede usar en un SELECT",
         "El procedimiento siempre devuelve un valor y la función nunca",
-        "Solo los procedimientos admiten parámetros",
+        "Solo los procedimientos admiten parámetros de entrada",
         "Las funciones no pueden contener sentencias condicionales"
       ],
       "correct": 0,
@@ -635,8 +635,8 @@
       "topicId": "er",
       "stem": "¿Qué es un **atributo derivado** en el modelo E/R?",
       "options": [
-        "Un atributo cuyo valor se calcula a partir de otros, como la edad a partir de la fecha de nacimiento",
-        "Un atributo que puede tomar varios valores para la misma ocurrencia",
+        "Un atributo que se calcula a partir de otros",
+        "Un atributo que toma varios valores para la misma ocurrencia",
         "Un atributo formado por varios subatributos, como la dirección",
         "El atributo que identifica de forma única cada ocurrencia"
       ],
@@ -654,10 +654,10 @@
       "topicId": "er",
       "stem": "¿Cómo se modela en E/R que un EMPLEADO puede ser jefe de otros empleados?",
       "options": [
-        "Con una entidad débil JEFE",
-        "Con un atributo multivaluado «subordinados»",
+        "Con una entidad débil JEFE que depende de EMPLEADO",
+        "Con un atributo multivaluado «subordinados» en EMPLEADO",
         "Con una relación N:M entre EMPLEADO y DEPARTAMENTO",
-        "Con una relación reflexiva 1:N de EMPLEADO consigo misma, con los roles «jefe» y «subordinado»"
+        "Con una relación reflexiva de EMPLEADO consigo misma"
       ],
       "correct": 3,
       "explanation": "Cuando ambas partes de la relación son la misma entidad se usa una relación reflexiva (o recursiva), y los roles distinguen el papel de cada extremo. Al pasar a tablas se convierte en una clave foránea `jefe_id` que referencia a la propia tabla. Una entidad débil, un atributo multivaluado o una relación con DEPARTAMENTO no expresan esa jerarquía.",
@@ -730,10 +730,10 @@
       "topicId": "relacional",
       "stem": "Al pasar a tablas una relación **1:1** entre EMPLEADO y PUESTO_TRABAJO en la que ambos lados son obligatorios, ¿qué es lo más habitual?",
       "options": [
-        "Propagar la clave de una entidad como clave foránea, única, en la tabla de la otra (o fusionar ambas tablas)",
+        "Poner la clave de una como clave foránea única en la otra",
         "Crear siempre una tabla intermedia con las dos claves",
-        "Duplicar todos los atributos en ambas tablas",
-        "No se puede representar en el modelo relacional"
+        "Duplicar todos los atributos en ambas tablas para enlazarlas",
+        "No se puede representar directamente en el modelo relacional"
       ],
       "correct": 0,
       "explanation": "En una 1:1 basta con una clave foránea con restricción `UNIQUE` en una de las tablas, y si la participación es total en ambos lados también pueden fusionarse en una sola tabla. La tabla intermedia es la solución típica de las N:M; duplicar atributos introduce redundancia.",
@@ -787,10 +787,10 @@
       "topicId": "normalizacion",
       "stem": "La tabla EMPLEADO(**dni**, nombre, cod_dpto, nombre_dpto) tiene la dependencia cod_dpto → nombre_dpto. ¿Cómo se lleva a 3FN?",
       "options": [
-        "Añadiendo nombre_dpto a la clave primaria",
-        "Eliminando la columna cod_dpto",
-        "Separando DEPARTAMENTO(cod_dpto, nombre_dpto) y dejando EMPLEADO(dni, nombre, cod_dpto) con cod_dpto como clave foránea",
-        "Ya está en 3FN porque la clave es simple"
+        "Añadiendo nombre_dpto a la clave primaria de EMPLEADO",
+        "Eliminando la columna cod_dpto de la tabla EMPLEADO",
+        "Llevando cod_dpto y nombre_dpto a una tabla DEPARTAMENTO",
+        "No hace falta: ya está en 3FN porque la clave es simple"
       ],
       "correct": 2,
       "explanation": "nombre_dpto depende transitivamente de dni a través de cod_dpto, lo que viola la 3FN. Se descompone llevando la dependencia a su propia tabla y manteniendo cod_dpto como clave foránea. Ampliar la clave no elimina la redundancia, eliminar cod_dpto pierde información, y una clave simple garantiza la 2FN, pero no la 3FN.",
@@ -806,10 +806,10 @@
       "topicId": "normalizacion",
       "stem": "¿Qué problema intenta evitar principalmente la normalización?",
       "options": [
-        "La lentitud de todas las consultas",
-        "La redundancia y las anomalías de inserción, actualización y borrado",
-        "El uso de claves foráneas",
-        "La necesidad de índices"
+        "La lentitud de las consultas que combinan varias tablas",
+        "La redundancia y las anomalías al modificar datos",
+        "El uso de claves foráneas entre las tablas del modelo",
+        "La necesidad de crear índices en las columnas consultadas"
       ],
       "correct": 1,
       "explanation": "Una tabla mal normalizada repite datos, y eso provoca anomalías: no poder insertar un dato sin otro, tener que actualizar muchas filas o perder información al borrar. La normalización suele aumentar el número de JOIN, así que no acelera todas las consultas; y genera claves foráneas, no las evita.",
@@ -826,9 +826,9 @@
       "stem": "La relación R(Alumno, Asignatura, Profesor) tiene la clave {Alumno, Asignatura} y la dependencia Profesor → Asignatura (cada profesor imparte una sola asignatura). ¿En qué forma normal está?",
       "options": [
         "En 3FN, pero no en FNBC",
-        "En FNBC",
-        "Solo en 1FN",
-        "Solo en 2FN"
+        "En FNBC, y por tanto también en 3FN",
+        "Solo en 1FN, por una dependencia parcial",
+        "Solo en 2FN, por una dependencia transitiva"
       ],
       "correct": 0,
       "explanation": "Asignatura es un atributo primo (forma parte de una clave candidata), así que la dependencia Profesor → Asignatura no viola la 3FN. Pero Profesor no es superclave, así que no cumple la FNBC, que exige que todo determinante sea superclave. No hay dependencias parciales de atributos no primos, por lo que cumple la 2FN.",
@@ -939,10 +939,10 @@
       "topicId": "consultas",
       "stem": "¿Qué diferencia hay entre `UNION` y `UNION ALL`?",
       "options": [
-        "`UNION` elimina las filas duplicadas del resultado; `UNION ALL` las conserva",
-        "`UNION ALL` elimina duplicados y `UNION` no",
+        "`UNION` elimina las filas duplicadas y `UNION ALL` las conserva",
+        "`UNION ALL` elimina las filas duplicadas y `UNION` las conserva",
         "`UNION` exige el mismo número de columnas y `UNION ALL` no",
-        "`UNION ALL` combina columnas y `UNION` combina filas"
+        "`UNION ALL` combina columnas de las consultas y `UNION`, filas"
       ],
       "correct": 0,
       "explanation": "`UNION` aplica un `DISTINCT` al resultado, lo que tiene un coste; `UNION ALL` simplemente concatena. Ambas exigen que las consultas tengan el mismo número de columnas con tipos compatibles, y ambas combinan filas, no columnas.",
@@ -996,10 +996,10 @@
       "topicId": "consultas",
       "stem": "¿Qué devuelve esta consulta?\n\n```sql\nSELECT dept, COUNT(*) FROM empleados\nGROUP BY dept\nHAVING COUNT(*) > 5\nORDER BY 2 DESC;\n```",
       "options": [
-        "Los 5 departamentos con más empleados",
-        "Los departamentos con más de 5 empleados y su número de empleados, de mayor a menor",
+        "Los 5 departamentos con más empleados, de mayor a menor",
+        "Los departamentos con más de 5 empleados y cuántos tienen",
         "Los empleados de los departamentos con más de 5 personas",
-        "Da error porque `ORDER BY` no admite un número"
+        "Da error, porque `ORDER BY` no admite un número de columna"
       ],
       "correct": 1,
       "explanation": "`GROUP BY` agrupa por departamento, `HAVING` filtra los grupos con más de 5 filas y `ORDER BY 2 DESC` ordena por la segunda columna del `SELECT`, el recuento. No limita a 5 resultados (eso sería `LIMIT` o `FETCH FIRST`), devuelve una fila por departamento y no por empleado, y ordenar por posición es válido.",
@@ -1073,9 +1073,9 @@
       "topicId": "transacciones",
       "stem": "¿Para qué sirve `SAVEPOINT` dentro de una transacción?",
       "options": [
-        "Para confirmar parcialmente los cambios hechos hasta ese punto",
+        "Para confirmar los cambios hechos hasta ese punto",
         "Para hacer una copia de seguridad de la base de datos",
-        "Para marcar un punto al que se puede volver con `ROLLBACK TO` sin deshacer toda la transacción",
+        "Para poder deshacer solo hasta ese punto",
         "Para bloquear la tabla hasta el final de la transacción"
       ],
       "correct": 2,
@@ -1092,10 +1092,10 @@
       "topicId": "transacciones",
       "stem": "¿Qué anomalía de concurrencia evita el nivel `REPEATABLE READ` y no evita `READ COMMITTED`?",
       "options": [
-        "La lectura sucia",
+        "La lectura sucia de datos no confirmados",
         "La pérdida de cambios confirmados tras un fallo",
-        "La lectura no repetible: leer dos veces la misma fila y obtener valores distintos",
-        "El interbloqueo"
+        "La lectura no repetible",
+        "El interbloqueo entre dos transacciones"
       ],
       "correct": 2,
       "explanation": "Con `READ COMMITTED` otra transacción puede modificar y confirmar una fila entre dos lecturas; `REPEATABLE READ` lo impide. La lectura sucia ya la evita `READ COMMITTED`, la pérdida tras un fallo depende de la durabilidad y los interbloqueos pueden darse en cualquier nivel con bloqueos.",
@@ -1111,9 +1111,9 @@
       "topicId": "transacciones",
       "stem": "¿En qué caso es **menos** útil crear un índice?",
       "options": [
-        "En una columna usada con frecuencia en condiciones `WHERE` de una tabla grande",
-        "En una columna con muy pocos valores distintos, como un campo booleano, en una tabla que se modifica mucho",
-        "En una clave foránea usada en JOIN",
+        "En una columna muy usada en el `WHERE` de una tabla grande",
+        "En una columna booleana de una tabla que se modifica mucho",
+        "En una clave foránea que se usa en muchos JOIN",
         "En una columna por la que se ordenan a menudo los resultados"
       ],
       "correct": 1,
@@ -1130,10 +1130,10 @@
       "topicId": "programacion-bd",
       "stem": "¿Qué diferencia hay entre un trigger `BEFORE` y uno `AFTER`?",
       "options": [
-        "`BEFORE` se ejecuta antes de aplicar el cambio y puede modificar o validar los valores nuevos; `AFTER` se ejecuta cuando el cambio ya se ha hecho",
-        "`BEFORE` solo sirve para `INSERT` y `AFTER` solo para `DELETE`",
-        "`AFTER` se ejecuta tras el `COMMIT` de la transacción",
-        "No hay diferencia, es solo una convención de nombres"
+        "`BEFORE` actúa antes del cambio y puede ajustar `NEW`; `AFTER`, después",
+        "`BEFORE` solo sirve para `INSERT` y `AFTER` solo sirve para `DELETE`",
+        "`AFTER` se ejecuta cuando ya se ha hecho el `COMMIT` de la transacción",
+        "No hay diferencia en la ejecución: es solo una convención de nombres"
       ],
       "correct": 0,
       "explanation": "Un trigger `BEFORE` es el lugar para validar o ajustar `NEW` antes de escribir; uno `AFTER` es adecuado para auditoría o para actualizar otras tablas. Ambos pueden definirse para `INSERT`, `UPDATE` y `DELETE`, y los dos se ejecutan dentro de la transacción, no después del `COMMIT`.",

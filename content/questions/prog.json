@@ -209,9 +209,9 @@
       "stem": "¿Cuál de las siguientes afirmaciones sobre las clases abstractas en Java es correcta?",
       "options": [
         "Deben tener al menos un método abstracto",
-        "No pueden tener atributos",
+        "No pueden tener atributos de instancia",
         "Una clase puede extender varias clases abstractas",
-        "Pueden tener constructores, aunque no se pueden instanciar directamente"
+        "Pueden tener constructores, aunque no se instancien"
       ],
       "correct": 3,
       "explanation": "El constructor de una clase abstracta lo invocan las subclases con `super(...)`. Una clase puede ser abstracta sin tener métodos abstractos, puede tener atributos y métodos concretos, y en Java solo hay herencia simple de clases (la herencia múltiple se consigue con interfaces).",
@@ -232,10 +232,10 @@
       "topicId": "poo",
       "stem": "Desde Java 8, ¿qué puede contener una interfaz?",
       "options": [
-        "Atributos de instancia modificables",
+        "Atributos de instancia que se pueden modificar",
         "Métodos `default` con implementación y métodos `static`",
-        "Constructores",
-        "Métodos abstractos `protected`"
+        "Constructores para inicializar las clases que la implementan",
+        "Métodos abstractos `protected` que solo ven las subclases"
       ],
       "correct": 1,
       "explanation": "Desde Java 8 las interfaces admiten métodos `default` y `static`, y desde Java 9 también métodos `private`. Sus atributos son siempre `public static final` (constantes), no tienen constructores y sus métodos abstractos son implícitamente `public`.",
@@ -480,10 +480,10 @@
       "topicId": "ficheros",
       "stem": "¿Qué requisito debe cumplir un objeto para declararse en un `try`-con-recursos (*try-with-resources*)?",
       "options": [
-        "Implementar `Serializable`",
-        "Heredar de `InputStream` u `OutputStream`",
-        "Implementar `AutoCloseable` (o `Closeable`, que la extiende)",
-        "Tener un método `finalize()`"
+        "Implementar la interfaz `Serializable`",
+        "Heredar de `InputStream` o de `OutputStream`",
+        "Implementar la interfaz `AutoCloseable`",
+        "Tener un método `finalize()` que lo libere"
       ],
       "correct": 2,
       "explanation": "Al salir del bloque, el `try`-con-recursos llama automáticamente a `close()` de cada recurso, en orden inverso a su declaración. Para eso basta con que implemente `AutoCloseable`. No hace falta que sea un *stream*, `Serializable` no tiene relación con esto y `finalize()` está obsoleto.",
@@ -553,10 +553,10 @@
       "topicId": "lambdas",
       "stem": "¿Qué es una interfaz funcional en Java?",
       "options": [
-        "Una interfaz sin métodos",
-        "Cualquier interfaz con métodos `default`",
+        "Una interfaz sin ningún método, que sirve de marca",
+        "Cualquier interfaz que tenga métodos `default`",
         "Una clase que solo contiene métodos estáticos",
-        "Una interfaz con exactamente un método abstracto, que se puede implementar con una lambda"
+        "Una interfaz con un único método abstracto"
       ],
       "correct": 3,
       "explanation": "Las lambdas y las referencias a métodos implementan interfaces funcionales, como `Runnable`, `Comparator`, `Function` o `Predicate`. Pueden tener además métodos `default` y `static`; lo que importa es que haya un único método abstracto. La anotación `@FunctionalInterface` es opcional y sirve para que el compilador lo compruebe.",
@@ -767,10 +767,10 @@
       "topicId": "algoritmos",
       "stem": "¿Qué inconveniente tiene **mergesort** frente a quicksort al ordenar arrays?",
       "options": [
-        "Necesita memoria adicional proporcional a n para mezclar",
-        "No es estable",
-        "No funciona con elementos repetidos",
-        "Su peor caso es O(n²)"
+        "Necesita memoria adicional proporcional a n",
+        "No es estable con elementos repetidos",
+        "No funciona si hay elementos repetidos",
+        "Su peor caso es O(n²) con datos ya ordenados"
       ],
       "correct": 0,
       "explanation": "Mezclar dos mitades ordenadas en un array requiere un array auxiliar, O(n) de memoria extra, mientras que quicksort ordena en el sitio (solo usa la pila de la recursión). Mergesort sí es estable, admite repetidos sin problema y su peor caso es O(n log n); el peor caso O(n²) es el de quicksort.",
@@ -1126,9 +1126,9 @@
       "stem": "¿Qué diferencia hay entre **sobrecarga** y **sobrescritura** de métodos en Java?",
       "options": [
         "La sobrecarga ocurre en las subclases y la sobrescritura en la misma clase",
-        "La sobrescritura se resuelve en compilación y la sobrecarga en ejecución",
-        "Son lo mismo con distinto nombre",
-        "La sobrecarga define métodos con el mismo nombre y distintos parámetros; la sobrescritura redefine en una subclase un método heredado con la misma firma"
+        "La sobrescritura se resuelve al compilar y la sobrecarga, al ejecutar",
+        "Son lo mismo: los dos términos se usan como sinónimos en Java",
+        "Sobrecargar cambia los parámetros; sobrescribir redefine un método heredado"
       ],
       "correct": 3,
       "explanation": "La sobrecarga se resuelve en tiempo de compilación según los tipos de los argumentos, y puede darse en la misma clase o entre clase y subclase. La sobrescritura se resuelve en tiempo de ejecución (enlace dinámico) según el objeto real, y exige la misma firma y un tipo de retorno compatible.",
@@ -1221,10 +1221,10 @@
       "topicId": "excepciones",
       "stem": "¿Qué hay de incorrecto en este código?\n\n```java\ntry {\n    leerFichero();\n} catch (Exception e) {\n    System.out.println(\"Error\");\n} catch (IOException e) {\n    System.out.println(\"E/S\");\n}\n```",
       "options": [
-        "Nada: se ejecutará el bloque más específico",
-        "Solo se puede poner un `catch` por cada `try`",
+        "Nada: se ejecutará el bloque más específico de los dos",
+        "Solo se puede poner un `catch` por cada bloque `try`",
         "Compila, pero el segundo `catch` se ejecuta siempre",
-        "No compila: el segundo `catch` es inalcanzable porque `IOException` es subclase de `Exception`"
+        "No compila: el segundo `catch` es inalcanzable"
       ],
       "correct": 3,
       "explanation": "Los bloques `catch` se prueban en orden y el primero que encaja captura la excepción. Como `Exception` es más general, ya captura cualquier `IOException`, y el compilador rechaza el bloque inalcanzable. Hay que poner los tipos más específicos primero. Un `try` admite varios `catch`.",
@@ -1240,10 +1240,10 @@
       "topicId": "excepciones",
       "stem": "¿Qué indica la cláusula `throws IOException` en la cabecera de un método?",
       "options": [
-        "Que el método lanza siempre esa excepción",
+        "Que el método lanza siempre esa excepción al terminar",
         "Que el método captura internamente esa excepción",
         "Que convierte la excepción en una no comprobada",
-        "Que el método puede propagar esa excepción comprobada y quien lo llame debe capturarla o declararla"
+        "Que el método puede propagar esa excepción"
       ],
       "correct": 3,
       "explanation": "`throws` declara las excepciones comprobadas que el método puede dejar escapar; el compilador obliga a quien lo llama a tratarlas o a declararlas a su vez. No implica que se lancen siempre, no las captura (eso sería un `try-catch`) y no cambia su tipo. Lanzar una excepción se hace con `throw`.",
@@ -1376,9 +1376,9 @@
       "stem": "¿Qué significa `List<? extends Number>` como tipo de un parámetro?",
       "options": [
         "Una lista en la que se pueden añadir números de cualquier tipo",
-        "Una lista de algún subtipo de `Number` (como `List<Integer>` o `List<Double>`) de la que se puede leer `Number`, pero en la que no se pueden añadir elementos salvo `null`",
+        "Una lista de algún subtipo de `Number`, de la que solo se lee",
         "Una lista que solo admite objetos de la clase `Number` exacta",
-        "Una lista de supertipos de `Number`"
+        "Una lista de supertipos de `Number`, como `List<Object>`"
       ],
       "correct": 1,
       "explanation": "El comodín con límite superior hace el parámetro covariante: acepta `List<Integer>`, `List<Double>`… y todo lo que se lee es un `Number`. Como el compilador no sabe el tipo exacto, no permite añadir elementos. Para añadir se usa `? super Integer`, que es el comodín con límite inferior (regla PECS: *producer extends, consumer super*).",
@@ -1435,7 +1435,7 @@
         "Para declarar parámetros opcionales en los métodos",
         "Para que un atributo sea opcional al serializar",
         "Para capturar excepciones dentro de una lambda",
-        "Para representar un valor que puede estar ausente sin devolver `null`, obligando a tratar el caso vacío (con `orElse`, `ifPresent`, `map`…)"
+        "Para representar un valor que puede faltar"
       ],
       "correct": 3,
       "explanation": "`Optional` es un contenedor que puede tener un valor o estar vacío; métodos como `findFirst` o `max` de los streams lo devuelven. Java no tiene parámetros opcionales (se usa sobrecarga), la serialización no tiene que ver con `Optional` y las excepciones en lambdas se gestionan con `try-catch` dentro de ellas.",
@@ -1452,9 +1452,9 @@
       "stem": "¿Qué ocurre si en un stream se encadenan `filter` y `map` pero no se llama a ninguna operación terminal?",
       "options": [
         "Se procesan todos los elementos y el resultado se descarta",
-        "Se lanza una excepción",
-        "No se procesa ningún elemento: las operaciones intermedias son perezosas y solo se ejecutan cuando hay una operación terminal",
-        "Se procesa solo el primer elemento"
+        "Se lanza una `IllegalStateException` al terminar la sentencia",
+        "No se procesa ningún elemento, porque son operaciones perezosas",
+        "Se procesa solo el primer elemento para comprobar el tipo"
       ],
       "correct": 2,
       "explanation": "Las operaciones intermedias (`filter`, `map`, `sorted`…) solo construyen el flujo; el trabajo empieza con una operación terminal como `collect`, `forEach`, `count` o `reduce`. Sin ella no se evalúa nada, no hay excepción y no se procesa ningún elemento.",
@@ -1509,10 +1509,10 @@
       "topicId": "algoritmos",
       "stem": "¿Qué ocurre si un método recursivo no tiene un caso base alcanzable?",
       "options": [
-        "Las llamadas se acumulan en la pila hasta lanzar `StackOverflowError`",
+        "Se llena la pila y se lanza `StackOverflowError`",
         "Entra en un bucle infinito que nunca termina",
-        "El compilador da error",
-        "Devuelve 0"
+        "El compilador lo detecta y da un error",
+        "Devuelve 0 cuando se agota la memoria"
       ],
       "correct": 0,
       "explanation": "Cada llamada ocupa un marco en la pila; sin caso base se agota y la JVM lanza `StackOverflowError`. A diferencia de un bucle infinito, la recursión infinita consume memoria y termina con error. El compilador no detecta este problema.",
@@ -1530,8 +1530,8 @@
       "options": [
         "Se comparan elementos adyacentes y se intercambian si están desordenados",
         "Se inserta cada elemento en su posición dentro de la parte ya ordenada",
-        "Se divide el array en mitades, se ordenan y se mezclan",
-        "En cada pasada se busca el menor elemento de la parte no ordenada y se intercambia con el primero de esa parte"
+        "Se divide el array en mitades, se ordena cada una y después se mezclan",
+        "Se busca el menor de la parte sin ordenar y se coloca al principio"
       ],
       "correct": 3,
       "explanation": "La selección hace siempre O(n²) comparaciones, pero como mucho n − 1 intercambios. Comparar e intercambiar adyacentes es la burbuja, insertar en la parte ordenada es la inserción y dividir y mezclar es mergesort.",

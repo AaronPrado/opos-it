@@ -31,10 +31,10 @@
       "topicId": "ficheros",
       "stem": "Al serializar un objeto Java con `ObjectOutputStream`, ¿qué ocurre con un atributo declarado `transient`?",
       "options": [
-        "Se serializa cifrado",
-        "Provoca una `NotSerializableException`",
-        "Se serializa solo si es de tipo primitivo",
-        "No se serializa y, al deserializar, toma el valor por defecto de su tipo"
+        "Se serializa cifrado con la clave de la JVM",
+        "Provoca una `NotSerializableException` al escribir",
+        "Se serializa solo si es de un tipo primitivo",
+        "No se serializa y al leerlo vale el valor por defecto"
       ],
       "correct": 3,
       "explanation": "`transient` excluye el atributo de la serialización. Se usa, por ejemplo, para contraseñas o datos que se pueden recalcular. Al deserializar queda a 0, `false` o `null`. `NotSerializableException` aparece cuando un atributo no `transient` es de una clase que no implementa `Serializable`.",
@@ -55,10 +55,10 @@
       "topicId": "ficheros",
       "stem": "¿Qué diferencia principal hay entre los analizadores XML **DOM** y **SAX**?",
       "options": [
-        "DOM carga todo el documento en memoria como un árbol; SAX lo recorre secuencialmente y genera eventos",
-        "SAX carga todo el documento en memoria; DOM genera eventos",
-        "Solo DOM puede leer atributos",
-        "SAX permite modificar el documento y volver a guardarlo"
+        "DOM carga el documento entero como un árbol; SAX lo recorre generando eventos",
+        "SAX carga el documento entero como un árbol; DOM lo recorre generando eventos",
+        "Solo DOM puede leer los atributos de los elementos; SAX solo ve el texto",
+        "SAX permite modificar el documento en memoria y volver a guardarlo en disco"
       ],
       "correct": 0,
       "explanation": "DOM construye un árbol navegable y modificable, cómodo de usar pero costoso en memoria con documentos grandes. SAX va notificando eventos como `startElement`, `characters` o `endElement` mientras lee, y consume poca memoria, pero no permite navegar hacia atrás ni modificar el documento. Ambos pueden leer atributos.",
@@ -81,10 +81,10 @@
       "topicId": "ficheros",
       "stem": "Según el estándar JSON (RFC 8259), ¿cuál de estas afirmaciones es correcta?",
       "options": [
-        "Las cadenas pueden ir entre comillas simples",
-        "Las claves de los objetos son cadenas entre comillas dobles",
-        "Admite comentarios con `//`",
-        "Tiene un tipo nativo para fechas"
+        "Las cadenas pueden ir entre comillas simples o dobles",
+        "Las claves de los objetos van entre comillas dobles",
+        "Admite comentarios de una línea con `//`",
+        "Tiene un tipo nativo para fechas y horas"
       ],
       "correct": 1,
       "explanation": "En JSON estricto, claves y cadenas van siempre entre comillas dobles. No se admiten comillas simples ni comentarios, aunque algunos formatos derivados, como JSON5, sí los permiten. Los tipos son: cadena, número, booleano, null, objeto y array. Las fechas suelen representarse como cadenas en formato ISO 8601.",
@@ -105,10 +105,10 @@
       "topicId": "jdbc",
       "stem": "¿Cuál es la principal ventaja de `PreparedStatement` frente a construir una consulta concatenando cadenas en un `Statement`?",
       "options": [
-        "Permite ejecutar sentencias DDL",
-        "Devuelve los resultados ya ordenados",
-        "Separa el SQL de los datos mediante parámetros, lo que evita la inyección SQL y permite reutilizar la sentencia",
-        "No necesita una conexión abierta"
+        "Permite ejecutar también sentencias DDL como `CREATE TABLE`",
+        "Devuelve los resultados ya ordenados por la clave primaria",
+        "Pasa los datos como parámetros, lo que evita la inyección SQL",
+        "Puede ejecutarse sin tener una conexión abierta con la base de datos"
       ],
       "correct": 2,
       "explanation": "Los parámetros `?` se envían como datos y nunca se interpretan como código SQL, así que una entrada maliciosa como `' OR '1'='1` no altera la consulta. Además, el SGBD puede precompilar la sentencia. Un `Statement` también ejecuta DDL, el orden lo determina el `ORDER BY` y cualquier sentencia necesita una conexión.",
@@ -154,10 +154,10 @@
       "topicId": "jdbc",
       "stem": "¿Cómo se agrupan varias sentencias en una transacción con JDBC?",
       "options": [
-        "Con `con.setAutoCommit(false)`, ejecutando las sentencias y terminando con `con.commit()`, o con `con.rollback()` si hay un error",
-        "Ejecutando cada sentencia con `executeBatch()`, que siempre es transaccional",
-        "Llamando a `con.beginTransaction()`",
-        "No se puede: JDBC confirma siempre cada sentencia"
+        "Con `setAutoCommit(false)` y después `commit()` o `rollback()`",
+        "Ejecutando las sentencias con `executeBatch()`, que siempre es transaccional",
+        "Llamando a `con.beginTransaction()` antes de la primera sentencia",
+        "No se puede: JDBC confirma siempre cada sentencia por separado"
       ],
       "correct": 0,
       "explanation": "Por defecto, la conexión está en modo *autocommit* y cada sentencia se confirma por separado. Al desactivarlo, los cambios quedan pendientes hasta `commit()`, y `rollback()` los deshace. `executeBatch` agrupa envíos por rendimiento, pero no garantiza por sí mismo que sea una transacción, y `beginTransaction()` no existe en `java.sql.Connection`.",
@@ -202,10 +202,10 @@
       "topicId": "jdbc",
       "stem": "Tras ejecutar `ResultSet rs = st.executeQuery(sql);`, ¿dónde está situado inicialmente el cursor?",
       "options": [
-        "En la primera fila",
-        "En la última fila",
-        "Antes de la primera fila, por lo que hay que llamar a `rs.next()` antes de leer",
-        "Fuera del conjunto, y solo se puede avanzar con `rs.first()`"
+        "En la primera fila del resultado",
+        "En la última fila del resultado",
+        "Antes de la primera fila: hay que llamar a `next()`",
+        "Fuera del conjunto: solo se avanza con `rs.first()`"
       ],
       "correct": 2,
       "explanation": "El cursor empieza antes de la primera fila. Cada `next()` avanza una fila y devuelve `false` cuando no quedan más, de ahí el bucle `while (rs.next())`. Leer una columna sin haber llamado a `next()` lanza una `SQLException`.",
@@ -226,10 +226,10 @@
       "topicId": "orm",
       "stem": "En JPA, ¿qué anotaciones son imprescindibles para que una clase se mapee como entidad?",
       "options": [
-        "`@Entity` en la clase y `@Id` en el atributo identificador",
-        "`@Table` y `@Column` en todos los atributos",
-        "`@Entity` y `@GeneratedValue`",
-        "`@Repository` y `@Id`"
+        "`@Entity` en la clase e `@Id` en el identificador",
+        "`@Table` en la clase y `@Column` en cada atributo",
+        "`@Entity` en la clase y `@GeneratedValue` en la clave",
+        "`@Repository` en la clase e `@Id` en el identificador"
       ],
       "correct": 0,
       "explanation": "Una entidad necesita `@Entity` y una clave primaria marcada con `@Id`. `@Table` y `@Column` son opcionales: sin ellas se usan nombres por defecto. `@GeneratedValue` solo hace falta si el id se genera automáticamente, y `@Repository` es una anotación de Spring, no de JPA.",
@@ -253,8 +253,8 @@
       "options": [
         "Que se cargan siempre junto a la entidad principal",
         "Que la relación no se guarda en la base de datos",
-        "Que se cargan en un hilo en segundo plano",
-        "Que los datos relacionados se cargan solo cuando se accede a ellos por primera vez"
+        "Que se cargan en un hilo en segundo plano al arrancar",
+        "Que se cargan la primera vez que se accede a ellos"
       ],
       "correct": 3,
       "explanation": "Con LAZY, Hibernate pone un *proxy* o una colección perezosa y lanza la consulta al acceder a ella. Si eso ocurre con la sesión o el `EntityManager` ya cerrados, se produce `LazyInitializationException`. Cargar siempre los datos relacionados es EAGER, que es el valor por defecto en `@ManyToOne` y `@OneToOne`, mientras que `@OneToMany` y `@ManyToMany` son LAZY por defecto.",
@@ -276,10 +276,10 @@
       "topicId": "orm",
       "stem": "¿Sobre qué se escriben las consultas JPQL?",
       "options": [
-        "Directamente sobre las tablas de la base de datos",
-        "Sobre ficheros XML de mapeo",
-        "Sobre las entidades y sus atributos, no sobre las tablas y columnas",
-        "Solo sobre vistas"
+        "Directamente sobre las tablas y columnas de la base de datos",
+        "Sobre los ficheros XML de mapeo de cada clase",
+        "Sobre las entidades y sus atributos",
+        "Solo sobre las vistas definidas en la base de datos"
       ],
       "correct": 2,
       "explanation": "Por ejemplo, `SELECT c FROM Cliente c WHERE c.ciudad = :ciudad` usa el nombre de la entidad (`Cliente`) y de su atributo, y el proveedor JPA lo traduce al SQL del SGBD. Para escribir SQL directamente se usan las consultas nativas (`createNativeQuery`).",
@@ -300,10 +300,10 @@
       "topicId": "orm",
       "stem": "En una relación bidireccional `@OneToMany` / `@ManyToOne` entre Departamento y Empleado, ¿para qué sirve `mappedBy`?",
       "options": [
-        "Para indicar el nombre de la tabla intermedia",
-        "Para indicar el lado no propietario de la relación, de modo que la clave foránea la gestiona el otro lado",
-        "Para activar el borrado en cascada",
-        "Para indicar el nombre de la columna de la clave primaria"
+        "Para indicar el nombre de la tabla intermedia de la relación",
+        "Para marcar el lado no propietario de la relación",
+        "Para activar el borrado en cascada de los empleados",
+        "Para indicar la columna de la clave primaria en la otra tabla"
       ],
       "correct": 1,
       "explanation": "Se escribe `@OneToMany(mappedBy = \"departamento\")` en Departamento: la FK la gestiona el atributo `departamento` de Empleado, el lado `@ManyToOne` y propietario. Sin `mappedBy`, JPA trataría las dos anotaciones como dos relaciones distintas y podría crear una tabla de unión. La cascada se configura con `cascade` y las columnas con `@JoinColumn`.",
@@ -350,10 +350,10 @@
       "topicId": "bd-objetos-nosql",
       "stem": "¿Qué ventaja principal ofrece una base de datos orientada a objetos (como ObjectDB o db4o) frente a una relacional usada desde Java?",
       "options": [
-        "Usa siempre SQL estándar",
-        "No necesita definir clases",
-        "Garantiza mejor rendimiento en cualquier consulta",
-        "Guarda los objetos directamente, sin tener que traducirlos a tablas (sin desajuste de impedancia)"
+        "Usa siempre SQL estándar para consultar los objetos",
+        "No necesita definir clases para los datos que guarda",
+        "Garantiza mejor rendimiento en cualquier tipo de consulta",
+        "Guarda los objetos sin traducirlos a tablas"
       ],
       "correct": 3,
       "explanation": "El desajuste de impedancia (*impedance mismatch*) es la diferencia entre el modelo de objetos y el relacional, que obliga a hacer el mapeo a mano o con un ORM. Una BDOO almacena el grafo de objetos tal cual. Estas bases suelen tener sus propios lenguajes de consulta (como OQL o JDOQL), trabajan sobre clases y no rinden siempre mejor.",
@@ -374,10 +374,10 @@
       "topicId": "ficheros",
       "stem": "En Java, ¿qué diferencia hay entre los flujos de bytes y los de caracteres?",
       "options": [
-        "Los de bytes (`InputStream`/`OutputStream`) manejan datos binarios; los de caracteres (`Reader`/`Writer`) manejan texto aplicando una codificación",
-        "Los de caracteres son siempre más rápidos",
-        "Los de bytes solo sirven para ficheros y los de caracteres para la red",
-        "No hay diferencia, son intercambiables"
+        "Los de bytes manejan datos binarios; los de caracteres, texto con una codificación",
+        "Los de caracteres son siempre más rápidos porque leen varios bytes a la vez",
+        "Los de bytes solo sirven para ficheros y los de caracteres para conexiones de red",
+        "No hay diferencia: son intercambiables y aplican la misma codificación"
       ],
       "correct": 0,
       "explanation": "Los flujos de caracteres convierten bytes en caracteres según una codificación (UTF-8, ISO-8859-1…), por eso son los adecuados para texto; para imágenes o datos binarios se usan los de bytes. Ambos sirven para cualquier origen (ficheros, red, memoria) y no son intercambiables sin un puente como `InputStreamReader`.",
@@ -393,10 +393,10 @@
       "topicId": "ficheros",
       "stem": "¿Qué hace `Files.readAllLines(Path.of(\"datos.txt\"))`?",
       "options": [
-        "Devuelve un `Stream<String>` perezoso con las líneas",
-        "Lee solo la primera línea",
-        "Devuelve el contenido como un único `byte[]`",
-        "Lee todo el fichero y devuelve una `List<String>` con una línea por elemento, en UTF-8 por defecto"
+        "Devuelve un `Stream<String>` perezoso que lee las líneas bajo demanda",
+        "Lee solo la primera línea del fichero y la devuelve como `String`",
+        "Devuelve todo el contenido del fichero como un único `byte[]`",
+        "Lee el fichero entero y devuelve una `List<String>` de líneas"
       ],
       "correct": 3,
       "explanation": "`readAllLines` carga el fichero completo en memoria como lista de líneas, lo que no conviene para ficheros muy grandes. El `Stream` perezoso lo devuelve `Files.lines`, y el `byte[]` lo devuelve `Files.readAllBytes`.",
@@ -431,10 +431,10 @@
       "topicId": "ficheros",
       "stem": "¿Para qué sirve un **XML Schema** (XSD)?",
       "options": [
-        "Para transformar un XML en HTML",
-        "Para definir la estructura, los elementos y los tipos de datos válidos de un documento XML y poder validarlo",
-        "Para consultar nodos de un documento XML",
-        "Para dar estilo visual a un XML"
+        "Para transformar un documento XML en HTML u otro formato",
+        "Para definir qué estructura y tipos son válidos en un XML",
+        "Para consultar y seleccionar nodos de un documento XML",
+        "Para dar estilo visual al documento cuando se muestra"
       ],
       "correct": 1,
       "explanation": "Un XSD describe qué elementos y atributos admite un XML, en qué orden y con qué tipos; un documento que lo cumple es válido. Transformar es la función de XSLT, consultar nodos la de XPath o XQuery, y el estilo visual se da con CSS o XSL-FO.",
@@ -450,9 +450,9 @@
       "topicId": "ficheros",
       "stem": "¿Qué selecciona la expresión XPath `//libro[@año > 2000]/titulo`?",
       "options": [
-        "Solo el primer libro posterior a 2000",
-        "Los elementos `titulo` hijos de cualquier `libro`, en cualquier nivel, cuyo atributo `año` sea mayor que 2000",
-        "Los atributos `año` de todos los libros",
+        "Solo el primer `titulo` de un libro posterior a 2000",
+        "Los `titulo` de los libros con `año` mayor que 2000",
+        "Los atributos `año` de todos los libros del documento",
         "Los elementos `libro` que tienen un hijo `titulo`"
       ],
       "correct": 1,
@@ -508,10 +508,10 @@
       "topicId": "jdbc",
       "stem": "¿Cómo se obtiene con JDBC el valor de la clave autogenerada tras un `INSERT`?",
       "options": [
-        "Ejecutando `SELECT MAX(id)` justo después",
-        "Llamando a `executeUpdate`, que devuelve la clave",
-        "Preparando la sentencia con `Statement.RETURN_GENERATED_KEYS` y leyendo después `getGeneratedKeys()`",
-        "No es posible con JDBC"
+        "Ejecutando `SELECT MAX(id)` justo después del `INSERT`",
+        "Leyendo el valor que devuelve `executeUpdate` tras el `INSERT`",
+        "Con `RETURN_GENERATED_KEYS` y después `getGeneratedKeys()`",
+        "No es posible con JDBC: hay que consultar la secuencia a mano"
       ],
       "correct": 2,
       "explanation": "`con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)` y después `ps.getGeneratedKeys()` devuelven un `ResultSet` con las claves. `SELECT MAX(id)` falla con inserciones concurrentes y `executeUpdate` devuelve el número de filas afectadas, no la clave.",
@@ -547,9 +547,9 @@
       "stem": "¿Qué ventaja principal aporta un ORM como Hibernate?",
       "options": [
         "Que la base de datos deja de necesitar claves primarias",
-        "Mapear clases a tablas para trabajar con objetos en lugar de escribir SQL y convertir resultados a mano",
-        "Que no hace falta ningún SGBD",
-        "Que las consultas son siempre más rápidas que el SQL escrito a mano"
+        "Trabajar con objetos sin escribir el SQL ni convertir filas a mano",
+        "Que la aplicación puede funcionar sin ningún SGBD instalado",
+        "Que las consultas son siempre más rápidas que el SQL a mano"
       ],
       "correct": 1,
       "explanation": "El ORM resuelve el desajuste entre el modelo de objetos y el relacional: genera el SQL y convierte las filas en objetos. Sigue necesitando un SGBD y claves primarias (`@Id`), y no garantiza mejor rendimiento; mal usado puede generar muchas consultas, como en el problema N+1.",
@@ -565,7 +565,7 @@
       "topicId": "orm",
       "stem": "En JPA, ¿en qué estado queda una entidad tras llamar a `entityManager.persist(e)` dentro de una transacción?",
       "options": [
-        "Gestionada (*managed*): sus cambios se sincronizan con la base de datos al confirmar",
+        "Gestionada (*managed*)",
         "Separada (*detached*)",
         "Eliminada (*removed*)",
         "Nueva (*new* o *transient*)"
@@ -585,10 +585,10 @@
       "topicId": "orm",
       "stem": "¿En qué consiste el problema de las **N+1 consultas** en un ORM?",
       "options": [
-        "Se necesitan N+1 tablas para mapear N clases",
-        "El ORM ejecuta cada consulta N+1 veces por seguridad",
-        "Hay N+1 conexiones abiertas a la vez",
-        "Se lanza una consulta para obtener N entidades y otra adicional por cada una al acceder a una relación perezosa"
+        "Se necesitan N+1 tablas para mapear N clases relacionadas entre sí",
+        "El ORM repite cada consulta N+1 veces para asegurar la consistencia",
+        "Se abren N+1 conexiones a la vez, una más que el número de entidades",
+        "Se hace una consulta para la lista y otra más por cada elemento"
       ],
       "correct": 3,
       "explanation": "Al recorrer una lista y acceder a una relación `LAZY` de cada elemento, el ORM hace una consulta por elemento. Se evita con `JOIN FETCH` en JPQL, grafos de entidad o carga por lotes. No tiene relación con el número de tablas, con repetir consultas ni con las conexiones.",
@@ -605,10 +605,10 @@
       "topicId": "orm",
       "stem": "¿Qué hace la anotación `@GeneratedValue(strategy = GenerationType.IDENTITY)` sobre el atributo `@Id`?",
       "options": [
-        "Genera un UUID aleatorio en Java",
-        "Obliga a asignar el id manualmente antes de persistir",
-        "Usa una secuencia de la base de datos",
-        "Delega la generación de la clave en una columna autoincremental de la base de datos"
+        "Genera un UUID aleatorio en Java antes de insertar la fila",
+        "Obliga a asignar el id a mano antes de llamar a `persist`",
+        "Usa una secuencia de la base de datos para obtener cada id",
+        "Usa una columna autoincremental de la base de datos"
       ],
       "correct": 3,
       "explanation": "`IDENTITY` usa columnas `AUTO_INCREMENT` o `IDENTITY` del SGBD, y el id se conoce tras la inserción. `SEQUENCE` usaría una secuencia, los UUID se configuran con `GenerationType.UUID` (JPA 3.1) y, sin `@GeneratedValue`, el id se asigna a mano.",
@@ -626,9 +626,9 @@
       "stem": "En MongoDB, ¿qué hace `db.productos.updateOne({ _id: 5 }, { $set: { precio: 20 } })`?",
       "options": [
         "Sustituye el documento entero por `{ precio: 20 }`",
-        "Inserta un documento nuevo con precio 20",
-        "Cambia a 20 el campo `precio` del documento con `_id` 5 y deja intactos los demás campos",
-        "Actualiza el precio de todos los productos"
+        "Inserta un documento nuevo con `_id` 5 y precio 20",
+        "Cambia solo el campo `precio` del documento con `_id` 5",
+        "Actualiza a 20 el precio de todos los productos"
       ],
       "correct": 2,
       "explanation": "`$set` modifica solo los campos indicados (y los crea si no existen). Sin el operador, `replaceOne` sustituiría el documento completo. `updateOne` modifica como mucho un documento y no inserta salvo que se pase `{ upsert: true }`; para todos los que cumplen el filtro existe `updateMany`.",

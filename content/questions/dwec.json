@@ -156,9 +156,9 @@
       "topicId": "dom",
       "stem": "¿Qué hace `event.stopPropagation()`?",
       "options": [
-        "Impide que el evento siga propagándose a otros elementos (por ejemplo, a los ancestros en la fase de burbuja)",
+        "Impide que el evento llegue a otros elementos",
         "Cancela la acción por defecto del navegador",
-        "Elimina el *listener* del elemento",
+        "Elimina el *listener* del elemento que lo recibe",
         "Detiene todos los temporizadores de la página"
       ],
       "correct": 0,
@@ -205,10 +205,10 @@
       "topicId": "asincronia",
       "stem": "Si una petición `fetch` recibe una respuesta HTTP **404**, ¿qué ocurre con la promesa?",
       "options": [
-        "Se rechaza con un `TypeError`",
-        "Se rechaza con un error 404",
-        "Se resuelve con un objeto `Response` cuyo `ok` es `false`; hay que comprobarlo explícitamente",
-        "No se resuelve nunca"
+        "Se rechaza con un `TypeError` de red",
+        "Se rechaza con un error que lleva el código 404",
+        "Se resuelve con un `Response` cuyo `ok` es `false`",
+        "Se queda pendiente y no se resuelve nunca"
       ],
       "correct": 2,
       "explanation": "`fetch` solo rechaza la promesa ante fallos de red, CORS o abortos. Cualquier respuesta HTTP, incluidas las 4xx y 5xx, la resuelve. Por eso es habitual escribir `if (!res.ok) throw new Error(res.status)`.",
@@ -229,10 +229,10 @@
       "topicId": "almacenamiento",
       "stem": "¿Qué diferencia hay entre `localStorage` y `sessionStorage`?",
       "options": [
-        "`sessionStorage` se borra al cerrar la pestaña; `localStorage` persiste hasta que se elimina",
+        "`sessionStorage` se borra al cerrar la pestaña",
         "`localStorage` se envía al servidor en cada petición",
-        "`sessionStorage` admite objetos y `localStorage` solo números",
-        "No hay diferencia"
+        "`sessionStorage` admite objetos y `localStorage` no",
+        "No hay diferencia: comparten los mismos datos"
       ],
       "correct": 0,
       "explanation": "Las dos APIs guardan pares clave-valor de tipo cadena por origen. Para guardar objetos hay que convertirlos con `JSON.stringify` y recuperarlos con `JSON.parse`. `sessionStorage` está ligado a la pestaña. Ninguna de las dos se envía al servidor: lo que se envía en cada petición son las cookies.",
@@ -368,9 +368,9 @@
       "topicId": "javascript",
       "stem": "¿Qué diferencia hay entre `let` y `const` en JavaScript?",
       "options": [
-        "Ambas tienen ámbito de bloque, pero una variable `const` no se puede reasignar",
-        "`const` hace inmutable el objeto al que apunta",
-        "`let` tiene ámbito de función y `const` de bloque",
+        "Las dos tienen ámbito de bloque, pero `const` no se reasigna",
+        "`const` hace inmutable el objeto al que apunta la variable",
+        "`let` tiene ámbito de función y `const` tiene ámbito de bloque",
         "`const` permite declarar la misma variable dos veces"
       ],
       "correct": 0,
@@ -388,9 +388,9 @@
       "stem": "¿Qué devuelve `document.querySelector(\".item\")`?",
       "options": [
         "Todos los elementos con la clase `item`",
-        "El elemento con id `item`",
-        "Un array con los textos de los elementos `item`",
-        "El primer elemento del documento con la clase `item`, o `null` si no hay ninguno"
+        "El elemento cuyo id es `item`",
+        "Un array con los textos de los `item`",
+        "El primer elemento con la clase `item`"
       ],
       "correct": 3,
       "explanation": "`querySelector` acepta cualquier selector CSS y devuelve solo la primera coincidencia. Para obtener todas se usa `querySelectorAll`, que devuelve una `NodeList`; un id se seleccionaría con `#item`.",
@@ -409,7 +409,7 @@
         "`innerHTML`",
         "`outerHTML`",
         "`document.write`",
-        "`textContent`, porque inserta el texto tal cual, sin interpretarlo como HTML"
+        "`textContent`"
       ],
       "correct": 3,
       "explanation": "`textContent` trata la cadena como texto, así que una etiqueta `<script>` o un atributo `onerror` se muestran literalmente. `innerHTML`, `outerHTML` y `document.write` interpretan el HTML y pueden ejecutar código inyectado.",
@@ -426,10 +426,10 @@
       "topicId": "dom",
       "stem": "¿En qué consiste la **delegación de eventos**?",
       "options": [
-        "En pasar el evento a otro hilo",
-        "En registrar un manejador distinto en cada hijo",
-        "En registrar un único manejador en un elemento padre y usar `event.target` para saber qué hijo originó el evento, aprovechando la propagación",
-        "En cancelar el evento con `preventDefault()`"
+        "En pasar el evento a otro hilo para no bloquear la página",
+        "En registrar un manejador distinto en cada elemento hijo",
+        "En usar un único manejador en el padre para todos los hijos",
+        "En cancelar el evento con `preventDefault()` en el padre"
       ],
       "correct": 2,
       "explanation": "Gracias al burbujeo, los eventos de los hijos llegan al padre; un único manejador sirve para todos, incluidos los elementos añadidos después. JavaScript del navegador no ejecuta manejadores en otros hilos, registrar uno por hijo es justo lo que se evita, y `preventDefault` anula la acción por defecto.",
@@ -484,8 +484,8 @@
       "topicId": "asincronia",
       "stem": "¿Qué hace `Promise.all([p1, p2, p3])`?",
       "options": [
-        "Devuelve una promesa que se resuelve con un array de los tres resultados cuando todas se cumplen, o se rechaza en cuanto una falla",
-        "Devuelve el resultado de la primera promesa que termine",
+        "Espera a todas y se rechaza si alguna falla",
+        "Devuelve el resultado de la primera que termine",
         "Ejecuta las promesas una detrás de otra",
         "Espera a todas y nunca se rechaza"
       ],
@@ -503,10 +503,10 @@
       "topicId": "almacenamiento",
       "stem": "¿Cómo se guarda correctamente un objeto en `localStorage`?",
       "options": [
-        "`localStorage.setItem('k', obj)` directamente",
-        "`localStorage.k = obj` conserva el objeto",
-        "No se pueden guardar objetos de ninguna forma",
-        "`localStorage.setItem('k', JSON.stringify(obj))` y al leer `JSON.parse(localStorage.getItem('k'))`"
+        "`localStorage.setItem('k', obj)` directamente, sin convertirlo",
+        "`localStorage.k = obj`, que conserva el objeto y sus métodos",
+        "No se puede: `localStorage` solo admite números y cadenas",
+        "Con `JSON.stringify` al guardar y `JSON.parse` al leer"
       ],
       "correct": 3,
       "explanation": "`localStorage` solo almacena cadenas: un objeto pasado directamente se convierte en «[object Object]». Hay que serializarlo con `JSON.stringify` y reconstruirlo con `JSON.parse`. Asignar como propiedad también lo convierte en cadena.",
@@ -523,10 +523,10 @@
       "topicId": "frameworks",
       "stem": "¿Qué es una aplicación de una sola página (SPA), como las que se crean con React, Angular o Vue?",
       "options": [
-        "Una web con una única página de contenido",
+        "Una web que tiene una única página de contenido",
         "Una aplicación que solo funciona sin conexión",
-        "Una aplicación que carga un documento HTML inicial y después actualiza la vista con JavaScript sin recargar la página completa",
-        "Una aplicación renderizada siempre en el servidor"
+        "Una aplicación que cambia la vista sin recargar la página",
+        "Una aplicación que se renderiza siempre en el servidor"
       ],
       "correct": 2,
       "explanation": "En una SPA la navegación la gestiona JavaScript en el cliente (enrutado del lado del cliente), pide datos al servidor y actualiza el DOM. Puede tener muchas «páginas» lógicas, no tiene por qué funcionar sin conexión y renderizar en el servidor es el enfoque tradicional (o SSR).",

@@ -107,6 +107,10 @@ src/features/                      pantallas
   sobre ellos (C++, Qt, PLC, Go, Unity, PRL, Navantia…).
 - Si una pregunta depende de una versión concreta (Java 8+, PHP 8…), indícalo en el enunciado.
 - Evita opciones del tipo «todas las anteriores»: dependen del orden y las opciones se barajan.
+- Las opciones deben tener una extensión y un nivel de detalle parecidos: si la correcta es la más
+  larga o la más precisa, se aprende el patrón y no el contenido. Deja la correcta escueta (el
+  matiz va en `explanation`) y da a los distractores la misma concreción. `validate:content`
+  avisa si la correcta es un 30 % y 15 caracteres más larga que todas las demás.
 - Un tema nuevo: añádelo en `content/modules.json`. Un perfil nuevo: crea
   `content/exams/<examId>/exam.json`.
 - Un ejercicio SQL nuevo va en `content/code/sql/exercises.json`; su solución debe ejecutarse en
@@ -153,6 +157,9 @@ src/features/                      pantallas
   que `ps aux` muestre los procesos de todos los usuarios) y `si-067` (solo nombran el saludo en
   tres pasos, sin SYN, SYN-ACK y ACK). `fragmentos.json` está actualizado en el repositorio de
   apuntes (rama `claude/epic-cray-zskivc`) y subido al almacén.
+- Opciones reequilibradas (08/12/2026): la correcta era la más larga en el 57 % de las preguntas;
+  tras reescribir 186, lo es en el 25 % (lo esperable por azar con 4 opciones) y la más corta en
+  el 17 %. Solo cambió la redacción de las opciones, no cuál es la correcta.
 - Pendiente: contrastar con los apuntes las 197 nuevas de los demás módulos y añadir sus
   fragmentos; las 34 antiguas sin verificar, con el uso normal.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins

@@ -25,6 +25,16 @@ export interface ValidationReport {
   questionCount: number;
 }
 
+/**
+ * True when the correct option stands out by its length (at least 30 % and 15 characters longer
+ * than any other): learners then pick the longest option instead of learning the content.
+ */
+export function correctOptionStandsOut(options: readonly string[], correct: number): boolean {
+  const own = options[correct]?.length ?? 0;
+  const longestOther = Math.max(0, ...options.filter((_, i) => i !== correct).map((o) => o.length));
+  return own >= longestOther * 1.3 && own - longestOther >= 15;
+}
+
 /** Case-sensitive on purpose: options such as `java` and `Java` are different answers. */
 const normalize = (s: string) => s.trim().replace(/\s+/g, ' ');
 
@@ -100,6 +110,10 @@ export function validateContent(input: ContentInput): ValidationReport {
       const sameStem = stems.get(stemKey);
       if (sameStem) warnings.push(`${file.path}: ${q.id} tiene el mismo enunciado que ${sameStem}`);
       stems.set(stemKey, q.id);
+      if (correctOptionStandsOut(q.options, q.correct))
+        warnings.push(
+          `${file.path}: ${q.id} tiene la opción correcta mucho más larga que las demás; iguala su extensión`,
+        );
       if (q.options.some((o) => ORDER_DEPENDENT.test(o)))
         warnings.push(
           `${file.path}: ${q.id} tiene una opción que depende del orden; se desordena al presentarla`,

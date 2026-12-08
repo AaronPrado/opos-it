@@ -74,10 +74,10 @@
       "topicId": "css",
       "stem": "¿Qué efecto tiene `box-sizing: border-box`?",
       "options": [
-        "El `width` solo incluye el contenido",
-        "Se elimina el margen exterior",
-        "El `width` y el `height` incluyen el *padding* y el borde",
-        "El elemento pasa a ser un bloque flexible"
+        "El `width` solo incluye el contenido, sin *padding*",
+        "Se elimina el margen exterior del elemento",
+        "El `width` incluye el *padding* y el borde",
+        "El elemento pasa a comportarse como un bloque flexible"
       ],
       "correct": 2,
       "explanation": "Con `border-box`, el tamaño declarado es el de la caja completa sin el margen, y el *padding* y el borde se restan del contenido. Con el valor por defecto, `content-box`, se suman a `width`. No tiene nada que ver con el margen ni con flexbox.",
@@ -122,9 +122,9 @@
       "topicId": "css",
       "stem": "¿Qué produce `grid-template-columns: repeat(3, 1fr);` en un contenedor *grid*?",
       "options": [
-        "Tres columnas que se reparten a partes iguales el espacio disponible",
-        "Tres filas de altura igual",
-        "Una columna de 3 *fr*",
+        "Tres columnas de igual ancho",
+        "Tres filas de la misma altura",
+        "Una sola columna de 3 *fr*",
         "Tres columnas de 1 píxel"
       ],
       "correct": 0,
@@ -171,9 +171,9 @@
       "topicId": "responsive",
       "stem": "¿Para qué sirve `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`?",
       "options": [
-        "Para bloquear el zoom",
-        "Para cargar una hoja de estilos para móviles",
-        "Para que el navegador móvil use el ancho real del dispositivo en lugar de simular una pantalla de escritorio",
+        "Para impedir que el usuario haga zoom",
+        "Para cargar una hoja de estilos móvil",
+        "Para usar el ancho real del dispositivo",
         "Para que la página funcione sin conexión"
       ],
       "correct": 2,
@@ -243,10 +243,10 @@
       "topicId": "html",
       "stem": "¿Qué atributo de `<label>` lo asocia con un campo de formulario?",
       "options": [
-        "`name`",
-        "`href`",
-        "`for`, con el valor del `id` del campo",
-        "`target`"
+        "`name`, con el nombre del campo",
+        "`href`, con el `id` del campo",
+        "`for`, con el `id` del campo",
+        "`target`, con el nombre del campo"
       ],
       "correct": 2,
       "explanation": "`<label for=\"email\">` se asocia con `<input id=\"email\">`: al pulsar la etiqueta se enfoca el campo y los lectores de pantalla la anuncian. También se puede asociar envolviendo el campo dentro del `label`. `name` identifica el dato al enviarlo y `href` y `target` son de los enlaces.",
@@ -281,9 +281,9 @@
       "topicId": "html",
       "stem": "¿Qué hace el atributo `required` en un `<input>`?",
       "options": [
-        "Impide enviar el formulario si el campo está vacío, con la validación nativa del navegador",
-        "Cifra el contenido del campo",
-        "Valida el campo en el servidor",
+        "Impide enviar el formulario con el campo vacío",
+        "Cifra el contenido del campo antes de enviarlo",
+        "Hace que el servidor valide el campo al recibirlo",
         "Hace que el campo sea de solo lectura"
       ],
       "correct": 0,
@@ -301,10 +301,10 @@
       "topicId": "css",
       "stem": "¿Respecto a qué se coloca un elemento con `position: absolute`?",
       "options": [
-        "Siempre respecto a la ventana del navegador, aunque se haga *scroll*",
-        "Respecto a su posición normal en el flujo",
-        "Respecto a su elemento hermano anterior",
-        "Respecto a su ancestro posicionado más cercano (con `position` distinto de `static`) o, si no hay, respecto al bloque contenedor inicial"
+        "Respecto a la ventana del navegador, aunque se haga *scroll*",
+        "Respecto a su propia posición normal en el flujo",
+        "Respecto a su elemento hermano anterior en el HTML",
+        "Respecto a su ancestro posicionado más cercano"
       ],
       "correct": 3,
       "explanation": "Un elemento absoluto sale del flujo y se coloca según su ancestro posicionado más cercano; por eso se suele poner `position: relative` al contenedor. Fijarlo a la ventana es `position: fixed` y desplazarlo respecto a su posición normal es `position: relative`.",
@@ -320,10 +320,10 @@
       "topicId": "css",
       "stem": "Dos reglas con la misma especificidad asignan colores distintos al mismo elemento. ¿Cuál se aplica?",
       "options": [
-        "La primera que aparece",
+        "La primera que aparece en la hoja",
         "La que tenga el color más oscuro",
-        "Ninguna, el navegador usa el color por defecto",
-        "La que aparece en último lugar en el orden de la hoja de estilos"
+        "Ninguna: se usa el color por defecto",
+        "La última que aparece en la hoja"
       ],
       "correct": 3,
       "explanation": "Cuando el origen, la importancia y la especificidad empatan, decide el orden de aparición: gana la última declaración. Por eso el orden en que se cargan las hojas de estilo importa.",
@@ -339,10 +339,10 @@
       "topicId": "css",
       "stem": "¿Qué diferencia hay entre `padding` y `margin`?",
       "options": [
-        "`margin` es interior y `padding` exterior",
-        "`padding` solo se aplica a elementos en línea",
-        "`padding` es el espacio interior entre el contenido y el borde; `margin` es el espacio exterior entre el borde y otros elementos",
-        "Son equivalentes"
+        "`margin` es el espacio interior y `padding`, el exterior",
+        "`padding` solo se aplica a los elementos en línea",
+        "`padding` es el espacio interior y `margin`, el exterior",
+        "Son equivalentes y pueden usarse indistintamente"
       ],
       "correct": 2,
       "explanation": "En el modelo de caja, de dentro afuera hay contenido, relleno (`padding`), borde y margen (`margin`). El fondo del elemento se extiende bajo el `padding` pero no bajo el `margin`, y los márgenes verticales de bloques adyacentes pueden colapsar.",
@@ -377,10 +377,10 @@
       "topicId": "responsive",
       "stem": "¿Para qué sirve el atributo `srcset` de `<img>`?",
       "options": [
-        "Para ofrecer varias versiones de la imagen y que el navegador elija la más adecuada según el ancho de pantalla o la densidad de píxeles",
-        "Para indicar el texto alternativo",
+        "Para indicar el texto alternativo de la imagen",
         "Para cargar la imagen de forma diferida",
-        "Para definir el estilo de la imagen"
+        "Para ofrecer varias versiones según la pantalla",
+        "Para definir el estilo con el que se muestra"
       ],
       "correct": 0,
       "explanation": "Con `srcset` (y `sizes`) el navegador descarga la imagen más apropiada, ahorrando datos en móviles. El texto alternativo va en `alt`, la carga diferida se activa con `loading=\"lazy\"` y el estilo se define con CSS.",
@@ -396,8 +396,8 @@
       "topicId": "accesibilidad",
       "stem": "¿Qué valor de `alt` debe llevar una imagen puramente decorativa?",
       "options": [
-        "`alt=\"\"` (vacío), para que los lectores de pantalla la ignoren",
-        "La palabra «imagen»",
+        "`alt=\"\"`, vacío",
+        "`alt=\"imagen\"`",
         "El nombre del fichero",
         "Ningún atributo `alt`"
       ],
@@ -415,10 +415,10 @@
       "topicId": "accesibilidad",
       "stem": "¿Qué niveles de conformidad define WCAG?",
       "options": [
-        "1, 2 y 3",
+        "1, 2 y 3, de menor a mayor exigencia",
         "Básico, medio y avanzado",
         "Bronce, plata y oro",
-        "A, AA y AAA, de menor a mayor exigencia"
+        "A, AA y AAA"
       ],
       "correct": 3,
       "explanation": "WCAG clasifica cada criterio de éxito en los niveles A (mínimo), AA y AAA. AA es el nivel que suelen exigir las normas, como la europea EN 301 549 aplicable al sector público.",
@@ -435,10 +435,10 @@
       "topicId": "usabilidad",
       "stem": "¿Qué son las «migas de pan» (*breadcrumbs*) en un sitio web?",
       "options": [
-        "Las *cookies* de sesión",
-        "Un historial de las búsquedas",
-        "Una ruta de enlaces que muestra dónde está el usuario dentro de la jerarquía del sitio",
-        "Un menú desplegable de idiomas"
+        "Las *cookies* que guardan la sesión del usuario",
+        "Un historial con las últimas búsquedas del usuario",
+        "Una ruta de enlaces a la posición actual en el sitio",
+        "Un menú desplegable para elegir el idioma del sitio"
       ],
       "correct": 2,
       "explanation": "Las migas de pan (por ejemplo, Inicio › Productos › Portátiles) orientan al usuario y le permiten volver a niveles superiores con un clic. No tienen relación con las *cookies*, el historial de búsquedas ni el selector de idioma.",
