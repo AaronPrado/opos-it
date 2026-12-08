@@ -403,10 +403,10 @@
       "topicId": "ftp",
       "stem": "En FTP, ¿qué diferencia hay entre el modo **activo** y el **pasivo**?",
       "options": [
-        "En pasivo no se pueden subir ficheros, solo descargarlos",
-        "El modo activo cifra los datos y el pasivo los envía en claro",
-        "En activo se usa una sola conexión para control y datos",
-        "En pasivo es el cliente quien abre la conexión de datos"
+        "En pasivo no se pueden subir ficheros al servidor, solo descargarlos",
+        "El modo activo cifra los datos con TLS y el pasivo los envía en claro",
+        "En activo se usa una sola conexión para el control y para los datos",
+        "En activo abre la conexión de datos el servidor; en pasivo, el cliente"
       ],
       "correct": 3,
       "explanation": "FTP usa una conexión de control (puerto 21) y otra de datos. En modo activo el servidor se conecta desde su puerto 20 al cliente, algo que suelen bloquear los cortafuegos del cliente; en pasivo es el cliente quien inicia ambas conexiones. Ninguno de los dos cifra, ambos permiten subir y bajar y ambos usan dos conexiones.",
@@ -460,10 +460,10 @@
       "topicId": "cicd",
       "stem": "¿Qué diferencia hay entre **entrega continua** y **despliegue continuo**?",
       "options": [
-        "Son sinónimos: los dos publican cada cambio automáticamente",
-        "En la entrega continua la puesta en producción es manual",
-        "La entrega continua no ejecuta pruebas automáticas",
-        "El despliegue continuo solo se aplica a aplicaciones móviles"
+        "Son sinónimos: los dos publican cada cambio en producción automáticamente",
+        "En la entrega el paso a producción es manual; en el despliegue, automático",
+        "La entrega continua no ejecuta pruebas y el despliegue continuo sí las ejecuta",
+        "El despliegue continuo solo se aplica a aplicaciones móviles y la entrega, a web"
       ],
       "correct": 1,
       "explanation": "Ambas prácticas parten de la integración continua y automatizan la construcción y las pruebas; la diferencia es si la puesta en producción necesita una aprobación manual. Las dos ejecutan pruebas y se aplican a cualquier tipo de aplicación.",

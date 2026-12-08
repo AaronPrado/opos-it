@@ -159,7 +159,11 @@ src/features/                      pantallas
   apuntes (rama `claude/epic-cray-zskivc`) y subido al almacén.
 - Opciones reequilibradas (08/12/2026): la correcta era la más larga en el 57 % de las preguntas;
   tras reescribir 186, lo es en el 25 % (lo esperable por azar con 4 opciones) y la más corta en
-  el 17 %. Solo cambió la redacción de las opciones, no cuál es la correcta.
+  el 17 %. Solo cambió la redacción de las opciones, no cuál es la correcta. En una segunda
+  revisión se corrigieron dos preguntas en las que el reordenado había movido la correcta
+  (`ed-032` y `diw-018`) y 15 recortes que dejaban la respuesta incompleta o inexacta (por
+  ejemplo `bd-009`, 3FN sin «atributo no primo», y `dwec-023`, `Promise.all`). Al reescribir
+  opciones, comprueba que la correcta sigue en su índice y que no pierde ningún matiz necesario.
 - Pendiente: contrastar con los apuntes las 197 nuevas de los demás módulos y añadir sus
   fragmentos; las 34 antiguas sin verificar, con el uso normal.
 - Ojo con el empaquetado: `prismjs` no puede ir en un grupo de `advancedChunks` (sus plugins

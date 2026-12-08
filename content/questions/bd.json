@@ -8,7 +8,7 @@
       "stem": "Al pasar al modelo relacional una relación **N:M** entre las entidades ALUMNO y ASIGNATURA, ¿qué se hace normalmente?",
       "options": [
         "Se añade la clave de ASIGNATURA como clave foránea en la tabla ALUMNO",
-        "Se crea una tabla nueva con las claves de ambas entidades",
+        "Se crea una tabla cuya clave combina las de ambas entidades",
         "Se añade la clave de ALUMNO como clave foránea en la tabla ASIGNATURA",
         "Se fusionan ALUMNO y ASIGNATURA en una sola tabla con todos los atributos"
       ],
@@ -83,7 +83,7 @@
       "options": [
         "Un atributo que identifica de forma única cada fila de su propia tabla",
         "Un índice que el SGBD crea para acelerar las búsquedas por una columna",
-        "Un atributo que referencia la clave primaria de otra tabla",
+        "Un atributo que referencia la clave de otra tabla (o de la misma)",
         "Una clave numérica que el SGBD genera automáticamente al insertar"
       ],
       "correct": 2,
@@ -201,9 +201,9 @@
       "topicId": "normalizacion",
       "stem": "¿Qué condición añade la tercera forma normal (3FN) a la segunda?",
       "options": [
-        "Que todos los atributos tengan valores atómicos",
-        "Que no haya dependencias transitivas de la clave",
-        "Que no existan dependencias multivaluadas",
+        "Que todos los atributos tengan valores atómicos y no se repitan",
+        "Que ningún atributo no clave dependa transitivamente de la clave",
+        "Que no existan dependencias multivaluadas entre los atributos",
         "Que la clave primaria esté formada por un solo atributo"
       ],
       "correct": 1,
@@ -787,10 +787,10 @@
       "topicId": "normalizacion",
       "stem": "La tabla EMPLEADO(**dni**, nombre, cod_dpto, nombre_dpto) tiene la dependencia cod_dpto → nombre_dpto. ¿Cómo se lleva a 3FN?",
       "options": [
-        "Añadiendo nombre_dpto a la clave primaria de EMPLEADO",
-        "Eliminando la columna cod_dpto de la tabla EMPLEADO",
-        "Llevando cod_dpto y nombre_dpto a una tabla DEPARTAMENTO",
-        "No hace falta: ya está en 3FN porque la clave es simple"
+        "Añadiendo nombre_dpto a la clave primaria, que pasa a ser (dni, nombre_dpto)",
+        "Eliminando la columna cod_dpto de EMPLEADO y conservando nombre_dpto",
+        "Creando DEPARTAMENTO(cod_dpto, nombre_dpto) y dejando cod_dpto en EMPLEADO",
+        "No hace falta: ya está en 3FN porque su clave primaria es un solo atributo"
       ],
       "correct": 2,
       "explanation": "nombre_dpto depende transitivamente de dni a través de cod_dpto, lo que viola la 3FN. Se descompone llevando la dependencia a su propia tabla y manteniendo cod_dpto como clave foránea. Ampliar la clave no elimina la redundancia, eliminar cod_dpto pierde información, y una clave simple garantiza la 2FN, pero no la 3FN.",
@@ -996,9 +996,9 @@
       "topicId": "consultas",
       "stem": "¿Qué devuelve esta consulta?\n\n```sql\nSELECT dept, COUNT(*) FROM empleados\nGROUP BY dept\nHAVING COUNT(*) > 5\nORDER BY 2 DESC;\n```",
       "options": [
-        "Los 5 departamentos con más empleados, de mayor a menor",
-        "Los departamentos con más de 5 empleados y cuántos tienen",
-        "Los empleados de los departamentos con más de 5 personas",
+        "Los 5 departamentos con más empleados y cuántos tiene cada uno",
+        "Los departamentos con más de 5 empleados y cuántos, de mayor a menor",
+        "Los empleados de los departamentos con más de 5 personas, ordenados",
         "Da error, porque `ORDER BY` no admite un número de columna"
       ],
       "correct": 1,
@@ -1075,7 +1075,7 @@
       "options": [
         "Para confirmar los cambios hechos hasta ese punto",
         "Para hacer una copia de seguridad de la base de datos",
-        "Para poder deshacer solo hasta ese punto",
+        "Para poder deshacer solo lo hecho después de ese punto",
         "Para bloquear la tabla hasta el final de la transacción"
       ],
       "correct": 2,

@@ -74,9 +74,9 @@
       "topicId": "css",
       "stem": "¿Qué efecto tiene `box-sizing: border-box`?",
       "options": [
-        "El `width` solo incluye el contenido, sin *padding*",
+        "El `width` y el `height` solo incluyen el contenido",
         "Se elimina el margen exterior del elemento",
-        "El `width` incluye el *padding* y el borde",
+        "El `width` y el `height` incluyen el *padding* y el borde",
         "El elemento pasa a comportarse como un bloque flexible"
       ],
       "correct": 2,
@@ -377,9 +377,9 @@
       "topicId": "responsive",
       "stem": "¿Para qué sirve el atributo `srcset` de `<img>`?",
       "options": [
+        "Para ofrecer varias versiones según la pantalla",
         "Para indicar el texto alternativo de la imagen",
         "Para cargar la imagen de forma diferida",
-        "Para ofrecer varias versiones según la pantalla",
         "Para definir el estilo con el que se muestra"
       ],
       "correct": 0,

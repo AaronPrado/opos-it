@@ -695,8 +695,8 @@
       "options": [
         "Para borrar ficheros que ya están en el historial",
         "Para impedir que otros usuarios clonen el repositorio",
-        "Para que Git no proponga añadir ciertos ficheros",
-        "Para ignorar los conflictos durante una fusión"
+        "Para ignorar los conflictos durante una fusión",
+        "Para que Git no proponga añadir ciertos ficheros"
       ],
       "correct": 3,
       "explanation": "`.gitignore` contiene patrones de ficheros que Git no debe proponer añadir. No afecta a ficheros que ya están versionados (habría que quitarlos con `git rm --cached`), no reescribe el historial ni controla permisos, y no tiene relación con los conflictos.",

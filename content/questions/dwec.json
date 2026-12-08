@@ -484,10 +484,10 @@
       "topicId": "asincronia",
       "stem": "¿Qué hace `Promise.all([p1, p2, p3])`?",
       "options": [
-        "Espera a todas y se rechaza si alguna falla",
-        "Devuelve el resultado de la primera que termine",
-        "Ejecuta las promesas una detrás de otra",
-        "Espera a todas y nunca se rechaza"
+        "Se resuelve con todos los resultados o se rechaza al fallar una",
+        "Se resuelve con el resultado de la primera que termine",
+        "Ejecuta las promesas una detrás de otra y devuelve la última",
+        "Espera a que terminen todas y nunca se rechaza"
       ],
       "correct": 0,
       "explanation": "`Promise.all` espera a todas y conserva el orden de los resultados, pero falla con el primer rechazo. La primera en terminar es `Promise.race`, la que nunca se rechaza y devuelve el estado de cada una es `Promise.allSettled`, y las promesas ya están en marcha cuando se pasan, no se ejecutan en secuencia.",

@@ -254,7 +254,7 @@
         "Que se cargan siempre junto a la entidad principal",
         "Que la relación no se guarda en la base de datos",
         "Que se cargan en un hilo en segundo plano al arrancar",
-        "Que se cargan la primera vez que se accede a ellos"
+        "Que los datos relacionados se cargan al acceder a ellos"
       ],
       "correct": 3,
       "explanation": "Con LAZY, Hibernate pone un *proxy* o una colección perezosa y lanza la consulta al acceder a ella. Si eso ocurre con la sesión o el `EntityManager` ya cerrados, se produce `LazyInitializationException`. Cargar siempre los datos relacionados es EAGER, que es el valor por defecto en `@ManyToOne` y `@OneToOne`, mientras que `@OneToMany` y `@ManyToMany` son LAZY por defecto.",
@@ -588,7 +588,7 @@
         "Se necesitan N+1 tablas para mapear N clases relacionadas entre sí",
         "El ORM repite cada consulta N+1 veces para asegurar la consistencia",
         "Se abren N+1 conexiones a la vez, una más que el número de entidades",
-        "Se hace una consulta para la lista y otra más por cada elemento"
+        "Una consulta para la lista y otra por cada elemento al acceder a su relación"
       ],
       "correct": 3,
       "explanation": "Al recorrer una lista y acceder a una relación `LAZY` de cada elemento, el ORM hace una consulta por elemento. Se evita con `JOIN FETCH` en JPQL, grafos de entidad o carga por lotes. No tiene relación con el número de tablas, con repetir consultas ni con las conexiones.",

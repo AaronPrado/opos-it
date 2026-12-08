@@ -711,10 +711,10 @@
       "topicId": "numeracion",
       "stem": "¿Por qué el rango del complemento a dos con 8 bits es asimétrico, de −128 a 127?",
       "options": [
-        "Porque el bit de signo no forma parte del valor representado",
-        "Porque el cero tiene dos representaciones, +0 y −0",
-        "Porque el cero tiene una sola representación",
-        "Porque el patrón `1000 0000` se reserva para indicar errores"
+        "Porque el bit de signo no forma parte del valor que se representa",
+        "Porque el cero tiene dos representaciones, +0 y −0, y se pierde una",
+        "Porque el cero tiene una sola representación y sobra un patrón negativo",
+        "Porque el patrón `1000 0000` se reserva para indicar desbordamiento"
       ],
       "correct": 2,
       "explanation": "Con 8 bits hay 256 patrones. En complemento a dos el cero solo es `0000 0000`, así que quedan 127 positivos y 128 negativos: `1000 0000` vale −128. Tener dos ceros es lo que pasa en signo-magnitud y en complemento a uno, cuyo rango es simétrico (de −127 a 127). El bit de signo sí aporta valor (pesa −128), y ningún patrón se reserva para errores.",
@@ -1602,7 +1602,7 @@
       "stem": "¿Para qué sirve NAT en un router doméstico?",
       "options": [
         "Para asignar direcciones IP automáticamente a los equipos",
-        "Para que los equipos salgan a Internet con la IP pública",
+        "Para que varios equipos privados compartan una IP pública",
         "Para traducir nombres de dominio a direcciones IP",
         "Para cifrar el tráfico que circula por la red local"
       ],
